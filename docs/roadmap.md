@@ -24,11 +24,11 @@ O ciclo de trabalho será: entender uma ideia, especificar uma pequena mudança,
 
 ### Expansão antes da entrega acadêmica
 
-A expansão começa pelas texturas de parede em M6. Sprites com oclusão e uma fase curta jogável são propostas para a sequência. Os cenários e recursos visuais dessas extensões serão próprios ou terão licença de reutilização.
+A expansão começa pelas texturas de parede em M6. A sequência proposta usa sprites para testar um alvo parado e sua vida em M7. A fase jogável de M8 terá inimigos ativos e giro horizontal pelo mouse. Os cenários e recursos visuais dessas extensões serão próprios ou terão licença de reutilização.
 
 O deslocamento lateral foi antecipado em M3-2 por decisão do desenvolvedor, com implementação, testes e conferência manual concluídos. Uma visualização 2D de depuração pode ajudar a estudar erros durante a implementação.
 
-Minimapa, inimigos, armas, combate e editor visual ficam como opções para uma revisão posterior. Desníveis, mapas originais de Wolfenstein ou Doom e renderização 3D geral ficam fora do escopo inicial.
+Minimapa, editor visual e novos tipos de arma ou inimigo ficam como opções para uma revisão posterior. Desníveis, mapas originais de Wolfenstein ou Doom e renderização 3D geral ficam fora do escopo inicial.
 
 ## 3. Visão dos marcos
 
@@ -41,8 +41,8 @@ Minimapa, inimigos, armas, combate e editor visual ficam como opções para uma 
 | M4 | Dois mapas externos carregados e exploráveis | M3 | Obrigatória | Concluído (tag `M4`) |
 | M5 | Aplicação externa usando a engine | M4 | Obrigatória | Concluído |
 | M6 | Sala e corredor com paredes texturizadas | M5 | Extensão escolhida | Pendente |
-| M7 | Objetos visíveis em perspectiva e ocultados pelas paredes | M6 | Opcional | Proposta |
-| M8 | Uma fase original com chave, porta e saída | M7 | Opcional | Proposta |
+| M7 | Alvo parado em perspectiva, com oclusão e indicador de vida | M6 | Opcional | Proposta |
+| M8 | Fase original com inimigos, chave, porta, saída e giro pelo mouse | M7 | Opcional | Proposta |
 | M9 | Entrega validada, documentada e explicável | M6 e extensões escolhidas | Obrigatória | Pendente |
 
 Testes e documentação acompanham cada marco. M9 reúne essas evidências para a entrega acadêmica.
@@ -187,21 +187,26 @@ Se o raio bate em `(4, 2.25)` na face que vai de `y = 2` a `y = 3`, o impacto es
 
 A entrega é explorar a sala e o corredor com paredes texturizadas. A textura deve permanecer alinhada à face ao girar e se deslocar. Perto da parede, a imagem deve mostrar apenas o trecho visível da textura na escala projetada. A aceitação combina testes com uma textura conhecida e a conferência visual pelo desenvolvedor.
 
-## 11. M7 — Sprites com oclusão (proposta)
+## 11. M7 — Sprites com oclusão e alvo de teste (proposta)
 
 O próximo mecanismo proposto é desenhar objetos em perspectiva usando sprites, imagens associadas a posições no mapa. A engine projeta cada sprite com base na câmera e compara profundidades na imagem. Em uma coluna em que uma parede à profundidade de duas unidades se sobrepõe a um sprite à profundidade de quatro unidades, a parede cobre o sprite.
 
 1. Projetar um sprite estático a partir da sua posição no mundo, verificando tamanho e alinhamento com a câmera.
 2. Usar a profundidade das paredes por coluna para esconder as partes encobertas do sprite e respeitar a transparência da imagem.
-3. Mostrar um objeto no exemplo externo e conferir os casos em que ele está visível, parcialmente oculto e completamente atrás de uma parede.
+3. Mostrar um alvo parado no exemplo externo e conferir os casos em que ele está visível, parcialmente oculto e completamente atrás de uma parede.
+4. Usar as consultas geométricas da engine para comparar o alvo na mira com a primeira parede. A aplicação oferece uma ação de disparo com dano fixo, controla a vida do alvo e desenha seu indicador sobre a cena.
+
+Os casos de aceitação começam com um alvo de 80 pontos de vida. Com o alvo na mira antes da parede, o disparo de 25 pontos leva o indicador a 55. Com uma parede à frente do alvo, o indicador mostra 80 após o disparo bloqueado.
 
 ## 12. M8 — Primeira fase original jogável (proposta)
 
-A proposta usa a engine para uma fase curta com um objetivo completo. A engine oferece a passagem que abre e fecha com efeitos coerentes no desenho e nas colisões. A aplicação externa estabelece onde fica a chave, como abrir a porta e quando o jogador venceu.
+A proposta usa a engine para uma fase curta com inimigos ativos e um objetivo completo. A engine oferece a passagem que abre e fecha com efeitos coerentes no desenho e nas colisões. A aplicação externa define a coleta da chave, a abertura da porta, o comportamento dos inimigos e as condições de vitória e derrota.
 
 1. Implementar uma porta com estados fechado e aberto. Conferir que o mesmo estado determina o que os raios veem e onde o jogador pode passar.
 2. Criar uma fase original em que o jogador recolhe uma chave, abre a passagem e alcança uma saída. Validar proximidade e linha de visão nas interações.
 3. Apresentar o objetivo, indicar a vitória e permitir reinício. Conferir o percurso completo, incluindo a tentativa de passar pela porta antes de obter a chave.
+4. Adicionar giro horizontal da câmera pelo mouse. A aplicação converte o deslocamento em ângulo com uma sensibilidade definida e a sessão aplica o giro ao estado usado no desenho e no movimento. Conferir que o mesmo deslocamento produz o mesmo giro em diferentes ritmos de quadro e que avançar segue a direção vista.
+5. Usar o combate de M7 em inimigos ativos que se movem respeitando as paredes e podem causar e receber dano. A aplicação controla o comportamento, desenha o indicador de vida do jogador e sinaliza a derrota quando a vida chega a zero. Conferir o dano durante a partida e a recuperação do estado inicial ao reiniciar.
 
 ## 13. M9 — Consolidação e entrega acadêmica
 
