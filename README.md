@@ -184,6 +184,8 @@ Em M6-3, a demonstração de exploração passou a aceitar um caminho de imagem 
 
 M7-1 e M7-2 acrescentam texturas por célula e por face. A demonstração pode ler as associações em um TOML complementar com `--materials`. [Exemplo com dois materiais no corredor](examples/exploration/README.md#materiais-de-parede--m7-1-e-m7-2)
 
+M7-3 usa o mesmo TOML para atribuir texturas ao piso de células livres. [Conferência do piso](examples/exploration/README.md#piso-por-célula--m7-3)
+
 ## Verificação
 
 ```sh
@@ -198,4 +200,4 @@ A suíte cobre mundo, sala, raios, câmera, projeção, desenho, loop, comandos,
 
 M6 concluiu as texturas de parede na sala e no corredor, com conferência visual aprovada e medição em 320 × 200. [Validação de M6-4](docs/validacao.md#37-m6-4--navegação-texturizada-e-desempenho)
 
-A próxima tarefa após a integração de M7-1 e M7-2 é M7-3, a projeção das texturas do piso. [Roadmap](docs/roadmap.md)
+A próxima tarefa após a integração de M7-3 é M7-4, a projeção das texturas do teto. [Roadmap](docs/roadmap.md)

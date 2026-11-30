@@ -409,3 +409,11 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Contribuição.** A IA implementou a seleção de imagens por célula e face, ligou o TOML à demonstração e criou o PNG quadriculado. Derivou exemplos numéricos para conferir as faces, o recorte e os dois materiais no mesmo quadro.
 - **Revisão do PR.** O desenvolvedor aprovou a conferência visual e pediu a correção da abertura de caminhos apontada pelo SonarCloud. A IA acrescentou a validação antes de ler o TOML e as imagens que ele referencia e verificou os casos de caminhos fora dos diretórios permitidos.
 - **Verificação.** 573 testes aprovados, Ruff, formatação e `git diff --check`. As contas e o roteiro de conferência visual estão no [registro de validação](validacao.md#38-m7-1-e-m7-2--materiais-de-parede).
+
+
+## 45. Registro — M7-3: projeção do piso
+
+- **Branch.** `feat/m7-3-render-floor-textures`.
+- **Contribuição.** A IA explicou a relação entre profundidade e distância ao horizonte, implementou a amostragem do piso por célula e integrou `[[floors]]` à demonstração.
+- **Exemplo didático.** A mesma amostra em `(2.25, 3.5)` foi derivada a partir de duas posições de câmera. Na demonstração, os dois trechos de piso usam as imagens já presentes no catálogo.
+- **Verificação.** 587 testes aprovados, além de Ruff, formatação e `git diff --check`. As contas e os resultados estão no [registro de M7-3](validacao.md#39-m7-3--projeção-e-materiais-do-piso).
