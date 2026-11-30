@@ -40,7 +40,7 @@ Minimapa, editor visual e novos tipos de arma ou inimigo ficam como opções par
 | M3 | Navegação com colisões no mapa em memória | M2 | Obrigatória | Concluído |
 | M4 | Dois mapas externos carregados e exploráveis | M3 | Obrigatória | Concluído (tag `M4`) |
 | M5 | Aplicação externa usando a engine | M4 | Obrigatória | Concluído |
-| M6 | Sala e corredor com paredes texturizadas | M5 | Extensão escolhida | Em andamento |
+| M6 | Sala e corredor com paredes texturizadas | M5 | Extensão escolhida | Em revisão |
 | M7 | Materiais variados no mesmo mapa, com piso e teto texturizados | M6 | Extensão escolhida | Proposta |
 | M8 | Alvo parado em perspectiva, com oclusão e indicador de vida | M6 | Opcional | Proposta |
 | M9 | Fase original com inimigos, chave, porta, saída e giro pelo mouse | M8 | Opcional | Proposta |
@@ -188,6 +188,8 @@ Se o raio bate em `(4, 2.25)` na face que vai de `y = 2` a `y = 3`, o impacto es
 
 A entrega é explorar a sala e o corredor com paredes texturizadas. A textura deve permanecer alinhada à face ao girar e se deslocar. Perto da parede, a imagem deve mostrar apenas o trecho visível da textura na escala projetada. A aceitação combina testes com uma textura conhecida e a conferência visual pelo desenvolvedor.
 
+A validação automatizada e a medição de M6-4 foram registradas nos dois mapas. [Resultados de M6-4](validacao.md#37-m6-4--navegação-texturizada-e-desempenho)
+
 ## 11. M7 — Materiais e texturas de parede, piso e teto (proposta)
 
 Um material identifica a imagem usada por uma superfície. A cena pode combinar paredes de tijolo e pedra e definir materiais próprios para o piso e o teto de cada área. A aplicação fornece as imagens, enquanto a grade continua sendo a referência para a geometria e as colisões.
@@ -268,4 +270,4 @@ O marco só muda para concluído após a execução das verificações e a expli
 | Desempenho insuficiente | Medir e reduzir resolução interna antes de otimizar a matemática ou adotar bibliotecas |
 | Acúmulo de código incompreendido | Diminuir a tarefa e explicar o componente antes de prosseguir |
 
-O próximo passo é M6-4, a conferência e a medição nos dois mapas. Seus resultados servirão de referência para M7.
+A conferência visual e a revisão fecham M6. A medição de M6-4 servirá de referência para M7.

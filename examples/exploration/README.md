@@ -54,3 +54,19 @@ python examples/exploration/main.py maps/corridor.map --profile large
 2. No corredor, percorra a passagem superior e vire à direita para contornar o obstáculo. Aproxime-se de uma parede na diagonal e confira se o movimento desliza pelo eixo livre.
 3. Confira as dimensões da tabela e a proporção da imagem. Cada perfil amplia a imagem interna por um fator de 2. As faixas pretas acima e abaixo medem 40 pixels em `default` e 50 em `large`.
 4. Em `default`, encerre pelo botão de fechar. Em `large`, encerre com `Escape`. A janela deve se fechar e devolver o controle ao terminal.
+
+## Conferência de M6-4
+
+Abra os dois mapas, um por vez, com a imagem de faixas e o perfil padrão de 320 × 200. [Comandos para abrir os mapas](#textura-de-parede--m6-3)
+
+1. Em cada mapa, olhe para a parede à frente e segure `W` até parar. A parede deve crescer na tela até as faixas do topo e da base saírem do quadro. Ao recuar com `S`, elas devem voltar.
+2. Gire com as setas e use `A` e `D` para se deslocar. As faixas devem permanecer presas à parede. No corredor, siga pela passagem superior, vire à direita no fim e percorra o caminho ao lado do obstáculo. Confira que o movimento para quando encontra uma parede.
+3. Encerre a sala com `Escape` e o corredor pelo botão de fechar. Cada janela deve devolver o controle ao terminal.
+
+Para repetir a medição de M6-4, execute o comando abaixo na raiz do repositório. Ele usa a mesma sequência de movimentos para os dois modos e informa o custo de atualização e desenho por quadro em uma superfície de 320 × 200.
+
+```sh
+python examples/exploration/benchmark.py
+```
+
+O procedimento e os resultados de referência estão no registro de validação. [Medição de M6-4](../../docs/validacao.md#medição-em-320--200)

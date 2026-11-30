@@ -3,6 +3,7 @@
 import runpy
 import subprocess
 import sys
+from math import pi
 from pathlib import Path
 from shutil import copyfile
 from textwrap import dedent
@@ -181,3 +182,58 @@ def test_example_presents_frame_and_closes_for_map_and_profile(
     assert frame.get_at((x, padding))[:3] == CEILING_COLOR
     assert frame.get_at((x, height - padding - 1))[:3] == FLOOR_COLOR
     assert frame.get_at((x, height - padding))[:3] == (0, 0, 0)
+
+
+@pytest.mark.parametrize("filename, east_face", [("room.map", 4), ("corridor.map", 7)])
+def test_textured_exploration_through_collision_and_turn(filename, east_face):
+    scene = retro_fps.load_map(MAPS / filename)
+    texture = pygame.image.load(str(WALL_TEXTURE))
+    session = retro_fps.Session(scene.world, scene.player, wall_texture=texture)
+    frame = pygame.Surface((320, 200))
+    start_y = scene.player.position[1]
+    forward = retro_fps.MovementCommand(forward=1)
+    step = 1 / 30
+
+    session.draw(frame)
+    # As paredes iniciais estão a 1.5 e 5.5 unidades. Nas duas, a altura
+    # projetada fica abaixo de 200 pixels, deixando teto e piso visíveis.
+    assert frame.get_at((160, 0))[:3] == CEILING_COLOR
+    assert frame.get_at((160, 199))[:3] == FLOOR_COLOR
+
+    for _ in range(180):
+        session.update(forward, step)
+    blocked = session.player
+    x, y = blocked.position
+    # O círculo para a até um passo de 1/30 da posição de contato em x.
+    limit = east_face - 0.2
+    assert limit - step - 1e-12 <= x < limit
+    assert y == start_y
+    assert session.update(forward, step) == blocked
+
+    session.draw(frame)
+    # Perto da parede, a projeção passa de 1100 pixels. Do topo à base
+    # da tela, a faixa visível da textura fica nas duas bandas do meio.
+    assert frame.get_at((160, 0))[:3] == (170, 105, 80)
+    assert frame.get_at((160, 199))[:3] == (170, 140, 80)
+
+    turn = retro_fps.MovementCommand(turn=1)
+    for _ in range(30):
+        session.update(turn, step)
+    assert session.player.angle == pytest.approx(pi / 2)
+    assert session.player.position == blocked.position
+    session.draw(frame)
+    # A vista sul amostra x a mais de 3/4 da célula. Lê x em ordem
+    # decrescente, portanto aparece a primeira faixa vermelha, de valor 30.
+    assert frame.get_at((160, 100))[:3] == (30, 140, 80)
+
+    for _ in range(30):
+        session.update(forward, step)
+    assert session.player.position == pytest.approx((x, y + 1))
+    strafe = retro_fps.MovementCommand(strafe=1)
+    for _ in range(15):
+        session.update(strafe, step)
+    # Olhando para sul, a direita aponta para oeste. Meio segundo a
+    # 1 unidade/s desloca x em -0.5, chegando à terceira faixa invertida.
+    assert session.player.position == pytest.approx((x - 0.5, y + 1))
+    session.draw(frame)
+    assert frame.get_at((160, 100))[:3] == (170, 140, 80)
