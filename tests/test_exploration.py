@@ -157,6 +157,19 @@ def test_example_reports_texture_error_before_display(
             STRIPES_TABLE + '[[walls]]\ncell = [true, 2]\nmaterial = "stripes"\n',
             "exige dois inteiros",
         ),
+        (
+            STRIPES_TABLE + '[[floors]]\ncell = [2, 2]\nmaterial = "stripes"\n',
+            "(2, 2) precisa ser livre",
+        ),
+        (
+            STRIPES_TABLE
+            + '[[floors]]\ncell = [2, 1]\nface = "north"\nmaterial = "stripes"\n',
+            "[[floors]] exige somente cell e material",
+        ),
+        (
+            STRIPES_TABLE + '[[floors]]\ncell = [2, 1]\nmaterial = "stripes"\n' * 2,
+            "repetido para (2, 1) em [[floors]]",
+        ),
     ],
 )
 def test_example_rejects_invalid_material_files_before_display(
@@ -282,6 +295,10 @@ def test_example_reuses_images_from_the_toml_and_general_texture(monkeypatch, tm
             cell = [2, 2]
             face = "north"
             material = "alias"
+
+            [[floors]]
+            cell = [2, 1]
+            material = "alias"
             """),
         encoding="utf-8",
     )
@@ -310,9 +327,12 @@ def test_example_reuses_images_from_the_toml_and_general_texture(monkeypatch, tm
     (call,) = calls
     assert call["materials"].walls[(2, 2)] is call["wall_texture"]
     assert call["materials"].wall_faces[(2, 2, "north")] is call["wall_texture"]
+    assert call["materials"].floors[(2, 1)] is call["wall_texture"]
 
 
-def test_example_presents_two_wall_materials_in_the_same_frame(monkeypatch, tmp_path):
+def test_example_presents_wall_and_floor_materials_in_the_same_frame(
+    monkeypatch, tmp_path
+):
     monkeypatch.setenv("SDL_VIDEODRIVER", "dummy")
     monkeypatch.chdir(tmp_path)
     main = runpy.run_path(str(EXPLORATION))["main"]
@@ -322,7 +342,13 @@ def test_example_presents_two_wall_materials_in_the_same_frame(monkeypatch, tmp_
     def inspect_frame():
         screen = pygame.display.get_surface()
         sampled_colors.append(
-            (screen.get_at((320, 240))[:3], screen.get_at((600, 240))[:3])
+            (
+                screen.get_at((320, 240))[:3],
+                screen.get_at((600, 240))[:3],
+                screen.get_at((320, 438))[:3],
+                screen.get_at((320, 400))[:3],
+                screen.get_at((320, 40))[:3],
+            )
         )
         flip()
         pygame.event.post(pygame.event.Event(pygame.QUIT))
@@ -333,7 +359,18 @@ def test_example_presents_two_wall_materials_in_the_same_frame(monkeypatch, tmp_
     # Em 320 × 200, a coluna 160 chega à parede leste (7, 1). A coluna 300
     # cruza y=2 em x≈2.49, na face norte de (2, 2). A janela dobra as
     # colunas e acrescenta 40 pixels de margem acima da imagem.
-    assert sampled_colors == [((170, 140, 80), (18, 90, 150))]
+    # Na coluna 160, as linhas 199 e 180 têm profundidade de cerca de
+    # 1.39 e 1.72. O piso cai em x≈2.89 e x≈3.22, ambos na linha 1 do mapa.
+    # Na textura, as colunas 57 e 14 com linha 32 dão as duas cores abaixo.
+    assert sampled_colors == [
+        (
+            (170, 140, 80),
+            (18, 90, 150),
+            (101, 190, 175),
+            (30, 140, 80),
+            CEILING_COLOR,
+        )
+    ]
     assert not pygame.display.get_init()
 
 
