@@ -526,3 +526,11 @@ O percurso contorna por cima o obstáculo: de (2.5,3.5), norte 1 até (2.5,2.5),
 - **Desenho a partir do estado.** O centro de uma superfície 21 × 21 representa a direção frontal. Da posição inicial da sala, a face leste em x = 4 aparece no centro. Girar por 0,1 s a `5*pi` rad/s dá `pi/2` radianos e mostra a face sul em y = 4, com a cor correspondente. A superfície funciona com o display fechado.
 - **Erros e regressões.** A posição x = 3,75 tem 0,25 unidade de folga até a parede leste. O raio padrão de 0,2 cabe e raio de 0,25 toca a parede, portanto é rejeitado. Campo de visão zero falha na construção. Tempo negativo falha sem substituir o estado atual. Os testes de `run()` continuam cobrindo fundo sólido, cena estática, movimento, visão, colisões, escala e saída.
 - **Resultado.** 495 testes aprovados. Ruff, formatação e `git diff --check` aprovados. A conferência visual da demonstração está prevista em M5-5.
+
+
+## 33. M5-3 e M5-4 — Aplicação externa de exploração
+
+- **Branch.** `feat/m5-3-4-add-external-exploration-demo`, preparada sobre a API em `c5be940` para revisão em sequência.
+- **Composição.** Em outro diretório, caminhos absolutos da sala e do corredor carregam os inícios `(2.5, 2.5)` e `(1.5, 1.5)` definidos nos arquivos. O perfil padrão fornece 640 × 480 e 320 × 200 ao executor. `large` fornece 800 × 600 e 400 × 250. O teste confere também que o mesmo objeto `MovementConfig` chega ao carregador e ao executor.
+- **Falhas antes da janela.** Um processo isolado fora do projeto usa o pacote instalado. `--help` apresenta os controles e sai com código 0. Argumento ausente, perfil inválido e grade irregular saem com código 2. A grade irregular tem uma segunda linha curta na linha 3 do arquivo, que deve aparecer no diagnóstico. Esses casos terminam sem importar Pygame.
+- **Resultado.** 501 testes aprovados. Ruff, formatação e `git diff --check` aprovados. O teste de composição observa os argumentos do executor. A etapa M5-5 executa o desenho e o encerramento nas quatro combinações.

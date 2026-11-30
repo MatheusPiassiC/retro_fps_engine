@@ -312,7 +312,7 @@ Sem configuração explícita, usa `MovementConfig()`. O raio dessa configuraç�
 
 ## 28. Seleção de mapa implementada em M4-5/M4-6
 
-`python -m retro_fps MAPA` usa um argumento de caminho obrigatório, relativo ao diretório de execução ou absoluto. Não presume que os mapas do repositório estejam instalados junto ao pacote. `main(argv=None)` facilita testar argumentos; `--help` descreve uso e controles. O modo anterior sem argumentos foi substituído por seleção explícita, com erro de uso e código 2.
+`python -m retro_fps MAPA` usa um argumento de caminho obrigatório, relativo ao diretório de execução ou absoluto. Os mapas são arquivos do repositório. `main(argv=None)` permite testar argumentos. `--help` mostra o uso do atalho genérico, e as instruções de exploração ficam na demonstração externa descrita na seção 30.
 
 A demonstração cria uma única `MovementConfig`, carrega o mapa com ela e fornece o mundo, jogador e a mesma configuração a `run`. O import do coordenador gráfico acontece somente após sucesso; ajuda, erros de argumento e erros de mapa não importam Pygame. `MapLoadError` vira diagnóstico via argparse, código 2, sem traceback de mapa. Outros erros inesperados não são ocultados.
 
@@ -330,3 +330,10 @@ A sala temporária e o corredor de estudo continuam usados nos testes anteriores
 `draw(surface)` desenha o estado atual na superfície Pygame fornecida e retorna `None`. A aplicação pode desenhar desde o início e escolhe quando apresentar o resultado. A sessão importa o renderizador durante o desenho. Importar a API, carregar o mapa, construir a sessão e atualizar são operações independentes de Pygame.
 
 No modo móvel, `run()` cria a sessão antes de inicializar o display e chama `update` e `draw` a cada quadro. O executor cuida dos eventos, do relógio, da ampliação e da apresentação. `WindowConfig` e `RenderConfig` configuram esse executor. No controle direto, as dimensões da superfície fornecida determinam a resolução de desenho.
+
+
+## 30. Aplicação externa implementada em M5-3 e M5-4
+
+`examples/exploration/main.py` interpreta o caminho e o perfil, usa `load_map` pela API pública e entrega os dados a `retro_fps.engine.run`. Uma única `MovementConfig` determina o volume inicial e o movimento. Os perfis selecionam valores de `WindowConfig` e `RenderConfig`. A ajuda, a seleção de cenário e os perfis pertencem à aplicação. O [README do exemplo](../examples/exploration/README.md) traz os comandos e controles.
+
+O exemplo usa o pacote instalado. Ele pode ser chamado a partir de outro diretório com os caminhos absolutos. A análise dos argumentos e do mapa acontece antes de importar o executor gráfico. `MapLoadError` é apresentado pelo `argparse` com código 2 e o diagnóstico de origem e linha, quando disponíveis.

@@ -1,16 +1,15 @@
-"""Demonstração de navegação em um mapa externo indicado na linha de comando."""
+"""Atalho para abrir um mapa com a configuração padrão da engine."""
 
 import argparse
 from pathlib import Path
 
-from retro_fps.map_loader import MapLoadError, load_map
-from retro_fps.player import MovementConfig
+from retro_fps import MapLoadError, MovementConfig, load_map
 
 
 def main(argv: list[str] | None = None) -> None:
     """Carregue antes de abrir a janela; informe falhas sem traceback de mapa."""
     parser = argparse.ArgumentParser(
-        description="Explore um mapa com WASD e setas esquerda/direita. Escape encerra.",
+        description="Abra um mapa com a configuração padrão da engine.",
     )
     parser.add_argument(
         "map_path", type=Path, metavar="MAPA", help="caminho do arquivo .map UTF-8"

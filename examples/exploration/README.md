@@ -1,10 +1,29 @@
 # Demonstração de exploração
 
-Espaço reservado para a aplicação externa que utilizará a engine em M5.
+A demonstração importa o pacote instalado `retro_fps`. Ela escolhe um mapa, define as dimensões do perfil e entrega o cenário carregado a `run()`.
 
-O exemplo importará `retro_fps` após a instalação do pacote e receberá um caminho de mapa, sem copiar raycasting, colisões ou projeção. Ainda não há aplicação executável nesta pasta.
+## Executar
 
-A entrega mínima será explorar um cenário. Objetivos e condições de vitória, se adicionados, serão implementados aqui ou em outro exemplo, mantendo o núcleo reutilizável.
+Configure a `.venv` conforme o [README do projeto](../../README.md#preparação-do-ambiente). Na raiz do repositório, com a `.venv` ativa, execute um cenário por vez.
 
+```sh
+python examples/exploration/main.py maps/room.map
+python examples/exploration/main.py maps/corridor.map --profile large
+python examples/exploration/main.py --help
+```
 
-Em M4, a demonstração existente já aceita `python -m retro_fps maps/room.map` e `python -m retro_fps maps/corridor.map` a partir da raiz do repositório. O [roteiro de conferência](../../docs/conferencia_m4.md) documenta o procedimento de validação manual já aprovado pelo desenvolvedor. A criação da aplicação externa nesta pasta permanece em M5.
+O caminho do mapa é obrigatório. Você pode usar qualquer arquivo que siga o [formato de mapa](../../docs/formato_mapa.md). Caminhos relativos partem do diretório atual. De outro diretório, use os caminhos absolutos do script e do mapa. Um arquivo inválido gera um diagnóstico antes da abertura da janela.
+
+| Perfil | Janela | Imagem interna |
+|---|---:|---:|
+| `default` | 640 × 480 | 320 × 200 |
+| `large` | 800 × 600 | 400 × 250 |
+
+Escolha o perfil com `--profile`. `default` é usado quando a opção é omitida.
+
+## Controles
+
+- `W` e `S` avançam e recuam.
+- `A` e `D` deslocam para os lados.
+- As setas esquerda e direita giram a visão.
+- `Escape` ou o botão de fechar encerram a sessão.
