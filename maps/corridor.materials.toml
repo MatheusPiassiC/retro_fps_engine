@@ -1,0 +1,16 @@
+[textures]
+stripes = "../assets/textures/wall-stripes.png"
+checker = "../assets/textures/wall-checker.png"
+
+[[walls]]
+cell = [7, 1]
+material = "stripes"
+
+[[walls]]
+cell = [2, 2]
+material = "stripes"
+
+[[walls]]
+cell = [2, 2]
+face = "north"
+material = "checker"

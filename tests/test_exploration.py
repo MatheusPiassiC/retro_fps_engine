@@ -1,4 +1,4 @@
-"""Seleção de mapa, perfil e textura na aplicação externa de exploração."""
+"""Seleção de mapa, perfil e materiais na aplicação externa de exploração."""
 
 import runpy
 import subprocess
@@ -19,6 +19,8 @@ PROJECT = Path(__file__).resolve().parents[1]
 EXPLORATION = PROJECT / "examples" / "exploration" / "main.py"
 MAPS = PROJECT / "maps"
 WALL_TEXTURE = PROJECT / "assets" / "textures" / "wall-stripes.png"
+CORRIDOR_MATERIALS = MAPS / "corridor.materials.toml"
+STRIPES_TABLE = '[textures]\nstripes = "faixas.png"\n'
 
 
 @pytest.mark.parametrize(
@@ -29,6 +31,8 @@ WALL_TEXTURE = PROJECT / "assets" / "textures" / "wall-stripes.png"
         (["invalid.map"], 2, "invalid.map:3"),
         (["invalid.map", "--texture", "unused.png"], 2, "invalid.map:3"),
         (["invalid.map", "--texture"], 2, "--texture"),
+        (["invalid.map", "--materials", "unused.toml"], 2, "invalid.map:3"),
+        (["invalid.map", "--materials"], 2, "--materials"),
         (["invalid.map", "--profile", "wide"], 2, "wide"),
     ],
 )
@@ -61,6 +65,7 @@ def test_help_and_errors_work_outside_project_without_pygame(
     assert message in (result.stdout if code == 0 else result.stderr)
     if code == 0:
         assert "--texture IMAGEM" in result.stdout
+        assert "--materials ARQUIVO" in result.stdout
 
 
 @pytest.mark.parametrize(
@@ -93,6 +98,7 @@ def test_example_passes_scenario_and_profile_to_executor(
     assert call["movement_config"] is movement
     assert call["player"].position == start
     assert call["wall_texture"] is None
+    assert call["materials"] is None
     window, render = call["config"], call["render_config"]
     assert (window.width, window.height) == window_size
     assert (render.internal_width, render.internal_height) == render_size
@@ -120,6 +126,135 @@ def test_example_reports_texture_error_before_display(
     assert "Não foi possível carregar a textura" in error
     assert texture.name in error
     assert "Traceback" not in error
+    assert not pygame.display.get_init()
+
+
+@pytest.mark.parametrize(
+    "content, message",
+    [
+        (None, "materiais da fase.toml"),
+        ("[textures\n", "materiais da fase.toml"),
+        ('[textures]\nstripes = "ausente.png"\n', "ausente.png"),
+        (
+            STRIPES_TABLE + '[[walls]]\ncell = [2, 2]\nmaterial = "outro"\n',
+            "'outro' da entrada 1 é desconhecido",
+        ),
+        (
+            STRIPES_TABLE
+            + '[[walls]]\ncell = [2, 2]\nface = "north"\nmaterial = "stripes"\n' * 2,
+            "repetido para (2, 2, 'north')",
+        ),
+        (
+            STRIPES_TABLE + '[[walls]]\ncell = [1, 1]\nmaterial = "stripes"\n',
+            "(1, 1) precisa ser uma parede",
+        ),
+        (
+            STRIPES_TABLE
+            + '[[walls]]\ncell = [2, 2]\nface = "up"\nmaterial = "stripes"\n',
+            "Face de parede inválida",
+        ),
+        (
+            STRIPES_TABLE + '[[walls]]\ncell = [true, 2]\nmaterial = "stripes"\n',
+            "exige dois inteiros",
+        ),
+    ],
+)
+def test_example_rejects_invalid_material_files_before_display(
+    monkeypatch, tmp_path, capsys, content, message
+):
+    path = tmp_path / "materiais da fase.toml"
+    copyfile(WALL_TEXTURE, tmp_path / "faixas.png")
+    if content is not None:
+        path.write_text(content, encoding="utf-8")
+
+    def unexpected_run(**kwargs):
+        pytest.fail("O executor deve ser chamado somente com materiais válidos.")
+
+    monkeypatch.setattr(engine, "run", unexpected_run)
+    main = runpy.run_path(str(EXPLORATION))["main"]
+    with pytest.raises(SystemExit) as exit_info:
+        main([str(MAPS / "corridor.map"), "--materials", str(path)])
+    assert exit_info.value.code == 2
+    error = capsys.readouterr().err
+    assert "Não foi possível carregar os materiais" in error
+    assert path.name in error
+    assert message in error
+    assert "Traceback" not in error
+    assert not pygame.display.get_init()
+
+
+def test_example_reuses_images_from_the_toml_and_general_texture(monkeypatch, tmp_path):
+    folder = tmp_path / "cena"
+    folder.mkdir()
+    image = folder / "faixas.png"
+    copyfile(WALL_TEXTURE, image)
+    path = folder / "materiais.toml"
+    path.write_text(
+        dedent("""\
+            [textures]
+            stripes = "faixas.png"
+            alias = "../cena/faixas.png"
+
+            [[walls]]
+            cell = [2, 2]
+            material = "stripes"
+
+            [[walls]]
+            cell = [2, 2]
+            face = "north"
+            material = "alias"
+            """),
+        encoding="utf-8",
+    )
+    load = pygame.image.load
+    opened = []
+    calls = []
+
+    def load_image(filename):
+        opened.append(Path(filename))
+        return load(filename)
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(pygame.image, "load", load_image)
+    monkeypatch.setattr(engine, "run", lambda **kwargs: calls.append(kwargs))
+    main = runpy.run_path(str(EXPLORATION))["main"]
+    main(
+        [
+            str(MAPS / "corridor.map"),
+            "--materials",
+            "cena/materiais.toml",
+            "--texture",
+            "cena/faixas.png",
+        ]
+    )
+    assert opened == [image.resolve()]
+    (call,) = calls
+    assert call["materials"].walls[(2, 2)] is call["wall_texture"]
+    assert call["materials"].wall_faces[(2, 2, "north")] is call["wall_texture"]
+
+
+def test_example_presents_two_wall_materials_in_the_same_frame(monkeypatch, tmp_path):
+    monkeypatch.setenv("SDL_VIDEODRIVER", "dummy")
+    monkeypatch.chdir(tmp_path)
+    main = runpy.run_path(str(EXPLORATION))["main"]
+    flip = pygame.display.flip
+    sampled_colors = []
+
+    def inspect_frame():
+        screen = pygame.display.get_surface()
+        sampled_colors.append(
+            (screen.get_at((320, 240))[:3], screen.get_at((600, 240))[:3])
+        )
+        flip()
+        pygame.event.post(pygame.event.Event(pygame.QUIT))
+
+    monkeypatch.setattr(pygame.display, "flip", inspect_frame)
+    main([str(MAPS / "corridor.map"), "--materials", str(CORRIDOR_MATERIALS)])
+
+    # Em 320 × 200, a coluna 160 chega à parede leste (7, 1). A coluna 300
+    # cruza y=2 em x≈2.49, na face norte de (2, 2). A janela dobra as
+    # colunas e acrescenta 40 pixels de margem acima da imagem.
+    assert sampled_colors == [((170, 140, 80), (18, 90, 150))]
     assert not pygame.display.get_init()
 
 
