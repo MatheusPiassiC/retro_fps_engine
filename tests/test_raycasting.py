@@ -2,7 +2,7 @@
 
 import pytest
 
-from retro_fps.raycasting import cast_ray, wall_texture_column
+from retro_fps.raycasting import cast_ray, wall_face, wall_texture_column
 from retro_fps.study_world import create_study_world
 from retro_fps.world import World
 
@@ -26,6 +26,25 @@ def test_known_room_hits(direction, cell, side, parameter):
     assert (hit.cell_x, hit.cell_y) == cell
     assert hit.side == side
     assert hit.parameter == pytest.approx(parameter, rel=1e-12, abs=1e-12)
+
+
+@pytest.mark.parametrize(
+    "origin, direction, face",
+    [
+        ((0.5, 1.5), (1, 0), "west"),
+        ((2.5, 1.5), (-1, 0), "east"),
+        ((1.5, 0.5), (0, 1), "north"),
+        ((1.5, 2.5), (0, -1), "south"),
+    ],
+)
+def test_wall_face_uses_side_of_entry(origin, direction, face):
+    # A única parede ocupa [1,2] nos dois eixos. Cada origem está a meia
+    # unidade da sua fronteira mais próxima, com o raio apontado para ela.
+    world = World([[0, 0, 0], [0, 1, 0], [0, 0, 0]])
+    hit = cast_ray(world, origin, direction)
+    assert hit is not None
+    assert (hit.cell_x, hit.cell_y) == (1, 1)
+    assert wall_face(hit, direction) == face
 
 
 @pytest.mark.parametrize(

@@ -6,6 +6,8 @@ from typing import Literal
 
 from retro_fps.world import World
 
+WallFace = Literal["east", "west", "north", "south"]
+
 
 @dataclass(frozen=True)
 class RayHit:
@@ -92,6 +94,13 @@ def cast_ray(
             return RayHit(cell_x, cell_y, side, parameter)
 
     raise RuntimeError("O percurso do raio excedeu o limite de avanços da grade.")
+
+
+def wall_face(hit: RayHit, direction: tuple[float, float]) -> WallFace:
+    """Identifique a face de entrada usando o raio que produziu o impacto."""
+    if hit.side == "x":
+        return "west" if direction[0] > 0 else "east"
+    return "north" if direction[1] > 0 else "south"
 
 
 def wall_texture_column(
