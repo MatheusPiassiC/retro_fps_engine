@@ -64,6 +64,33 @@ def test_draw_reflects_rotation_without_opening_window():
     assert not pygame.display.get_init()
 
 
+def test_draw_uses_texture_column_after_rotation_without_opening_window():
+    data = load_map(ROOM)
+    start = PlayerState((2.375, 2.375), 0)
+    texture = pygame.Surface((4, 1))
+    east_color = (240, 160, 20)
+    south_color = (100, 230, 80)
+    texture.set_at((1, 0), east_color)
+    texture.set_at((2, 0), south_color)
+    session = Session(
+        data.world,
+        start,
+        movement_config=MovementConfig(turn_speed=5 * pi),
+        wall_texture=texture,
+    )
+    surface = pygame.Surface((1, 3))
+
+    session.draw(surface)
+    # A leste, o raio toca a face em y=2.375, na segunda coluna.
+    assert surface.get_at((0, 1))[:3] == east_color
+
+    session.update(MovementCommand(turn=1), 0.1)
+    session.draw(surface)
+    # Após 90° de giro, x=2.375 cai na terceira coluna, lida em x decrescente.
+    assert surface.get_at((0, 1))[:3] == south_color
+    assert not pygame.display.get_init()
+
+
 def test_start_requires_clearance_for_configured_radius():
     data = load_map(ROOM)
     start = PlayerState((3.75, 2.5), 0)
