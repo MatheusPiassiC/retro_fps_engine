@@ -177,4 +177,4 @@ A suíte cobre mundo, sala, raios, câmera, projeção, desenho, loop, comandos,
 
 ## Próximo passo
 
-M5-1 a M5-4 implementados e verificados por testes. A automação e a [conferência visual de M5-5](examples/exploration/README.md#conferência-de-m5-5) foram aprovadas nos dois mapas e nos dois perfis. A integração por PR está em andamento.
+M5 concluiu a API pública e a demonstração externa. A automação e a [conferência visual de M5-5](examples/exploration/README.md#conferência-de-m5-5) foram aprovadas nos dois mapas e nos dois perfis. O [roadmap](docs/roadmap.md) reúne os marcos seguintes.

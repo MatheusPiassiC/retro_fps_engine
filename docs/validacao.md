@@ -530,7 +530,7 @@ O percurso contorna por cima o obstáculo: de (2.5,3.5), norte 1 até (2.5,2.5),
 
 ## 33. M5-3 e M5-4 — Aplicação externa de exploração
 
-- **Branch.** `feat/m5-3-4-add-external-exploration-demo`, atualizada sobre a `main` em `85bc805` após a integração da API. [PR #19](https://github.com/MatheusPiassiC/retro_fps_engine/pull/19)
+- **Branch.** `feat/m5-3-4-add-external-exploration-demo`, atualizada sobre a `main` em `85bc805` após a integração da API. O desenvolvedor integrou a demonstração à `main` em `4f45b2c`. [PR #19](https://github.com/MatheusPiassiC/retro_fps_engine/pull/19)
 - **Composição.** Em outro diretório, caminhos absolutos da sala e do corredor carregam os inícios `(2.5, 2.5)` e `(1.5, 1.5)` definidos nos arquivos. O perfil padrão fornece 640 × 480 e 320 × 200 ao executor. `large` fornece 800 × 600 e 400 × 250. O teste confere também que o mesmo objeto `MovementConfig` chega ao carregador e ao executor.
 - **Falhas antes da janela.** Um processo isolado fora do projeto usa o pacote instalado. `--help` apresenta os controles e sai com código 0. Argumento ausente, perfil inválido e grade irregular saem com código 2. A grade irregular tem uma segunda linha curta na linha 3 do arquivo, que deve aparecer no diagnóstico. Esses casos terminam sem importar Pygame.
 - **Resultado.** 501 testes aprovados. Ruff, formatação e `git diff --check` aprovados. O teste de composição observa os argumentos do executor. A etapa M5-5 executa o desenho e o encerramento nas quatro combinações.
@@ -538,11 +538,11 @@ O percurso contorna por cima o obstáculo: de (2.5,3.5), norte 1 até (2.5,2.5),
 
 ## 34. M5-5 — Dois mapas nos dois perfis
 
-- **Branch.** `test/m5-5-validate-exploration-configurations`, atualizada sobre a demonstração em `558e425`.
+- **Branch.** `test/m5-5-validate-exploration-configurations`, atualizada sobre a `main` em `4f45b2c` após o merge da demonstração.
 - **Geometria esperada.** A sala começa em `(2.5, 2.5)` a 1,5 unidade da face leste em x = 4. O corredor começa em `(1.5, 1.5)` a 5,5 unidades da face leste em x = 7. Ambos olham para leste. O centro do quadro deve ter a cor de face em x.
 - **Escala esperada.** Nos dois perfis a imagem dobra de tamanho. `default` produz 640 × 400 em uma janela de 640 × 480, com faixas de 40 pixels acima e abaixo. `large` produz 800 × 500 em uma janela de 800 × 600, com faixas de 50 pixels. O teste verifica os pixels nas transições entre as faixas, o teto e o piso.
 - **Execução.** Os quatro casos abrem a aplicação com caminhos absolutos a partir de um diretório temporário, desenham com o driver `dummy` e apresentam um quadro. Um evento `QUIT` em `default` ou `KEYDOWN` com Escape em `large` encerra a sessão e libera o display.
 - **Conferência complementar.** Um processo Python isolado executou as mesmas quatro combinações no driver `offscreen`. Os quadros capturados mostraram a parede frontal próxima na sala e a passagem mais profunda no corredor. Em cada execução, 60 passos de avanço de 0,1 s pediram um percurso de 6 unidades a 1 unidade/s. Com raio de 0,2, o centro deve parar antes de x = 3,8 na sala e x = 6,8 no corredor. As posições observadas ficaram abaixo desses limites e o último comando de avanço manteve a posição.
 - **Revisão.** O exemplo importa a API e o executor do pacote. O raycasting, a projeção e as colisões são chamados pela sessão da engine. A validação usa os arquivos dos dois cenários e configurações passadas como argumentos.
 - **Conferência visual.** O desenvolvedor respondeu “As quatro combinações estão aprovadas” à conferência de teclado e janela. O [roteiro](../examples/exploration/README.md#conferência-de-m5-5) reúne os comandos e os resultados esperados.
-- **Resultado.** 505 testes aprovados. Ruff, formatação e `git diff --check` aprovados. A integração por PR está em andamento.
+- **Resultado.** 505 testes aprovados. Ruff, formatação e `git diff --check` aprovados sobre a base integrada. Os critérios de M5 foram verificados pela API pública, pela execução da demonstração e pela conferência visual aprovada pelo desenvolvedor.
