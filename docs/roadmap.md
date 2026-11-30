@@ -6,7 +6,7 @@ Este planejamento organiza um projeto universitário de aprendizagem. Não press
 
 A referência conceitual é Wolfenstein 3D: mundo em grade, paredes verticais e exploração em primeira pessoa. A entrega mínima é uma engine reutilizável com uma demonstração de navegação. Objetivos, combate e reprodução completa do jogo de referência não são obrigatórios.
 
-Não há datas ou estimativas de horas neste planejamento. O avanço depende das evidências de conclusão. M0 a M5 estão concluídos no ambiente atual. M6 e M7 estão pendentes.
+Não há datas ou estimativas de horas neste planejamento. O avanço depende das evidências de conclusão. M0 a M5 estão concluídos no ambiente atual. M6 é a próxima extensão escolhida. Depois dele, M7 e M8 são propostas de expansão e M9 concentra a entrega acadêmica.
 
 O ciclo de trabalho será: entender uma ideia, especificar uma pequena mudança, implementar, verificar, explicar o resultado e atualizar a documentação. Esse uso de especificações será leve e incremental.
 
@@ -22,11 +22,13 @@ O ciclo de trabalho será: entender uma ideia, especificar uma pequena mudança,
 - Demonstração simples que use a engine sem duplicar seus algoritmos.
 - Testes explicados, instruções de execução e registro de aprendizado e uso de IA.
 
-### Extensões após o núcleo
+### Expansão antes da entrega acadêmica
 
-Texturas, minimapa para o usuário, objetos, portas, sprites com oclusão, objetivos e reinicialização de partidas. O deslocamento lateral foi antecipado por decisão do desenvolvedor em M3-2; implementação e testes concluídos, conferência manual confirmada pelo desenvolvedor. Uma visualização 2D de depuração pode ser antecipada se ajudar a entender um erro, sem se tornar um requisito de produto.
+A expansão começa pelas texturas de parede em M6. A sequência proposta usa sprites para testar um alvo parado e sua vida em M7. A fase jogável de M8 terá inimigos ativos e giro horizontal pelo mouse. Os cenários e recursos visuais dessas extensões serão próprios ou terão licença de reutilização.
 
-Inimigos, armas, combate e editor visual ficam adiados. Desníveis, mapas originais de Wolfenstein ou Doom e renderização 3D geral ficam fora do escopo inicial.
+O deslocamento lateral foi antecipado em M3-2 por decisão do desenvolvedor, com implementação, testes e conferência manual concluídos. Uma visualização 2D de depuração pode ajudar a estudar erros durante a implementação.
+
+Minimapa, editor visual e novos tipos de arma ou inimigo ficam como opções para uma revisão posterior. Desníveis, mapas originais de Wolfenstein ou Doom e renderização 3D geral ficam fora do escopo inicial.
 
 ## 3. Visão dos marcos
 
@@ -38,10 +40,12 @@ Inimigos, armas, combate e editor visual ficam adiados. Desníveis, mapas origin
 | M3 | Navegação com colisões no mapa em memória | M2 | Obrigatória | Concluído |
 | M4 | Dois mapas externos carregados e exploráveis | M3 | Obrigatória | Concluído (tag `M4`) |
 | M5 | Aplicação externa usando a engine | M4 | Obrigatória | Concluído |
-| M6 | Entrega validada, documentada e explicável | M5 | Obrigatória | Pendente |
-| M7 | Uma extensão escolhida e validada | M6 | Opcional | Pendente |
+| M6 | Sala e corredor com paredes texturizadas | M5 | Extensão escolhida | Pendente |
+| M7 | Alvo parado em perspectiva, com oclusão e indicador de vida | M6 | Opcional | Proposta |
+| M8 | Fase original com inimigos, chave, porta, saída e giro pelo mouse | M7 | Opcional | Proposta |
+| M9 | Entrega validada, documentada e explicável | M6 e extensões escolhidas | Obrigatória | Pendente |
 
-Testes e documentação acompanham cada marco. M6 consolida essas verificações, sem adiá-las para o final.
+Testes e documentação acompanham cada marco. M9 reúne essas evidências para a entrega acadêmica.
 
 ## 4. M0 — Ambiente e ciclo da aplicação
 
@@ -160,7 +164,7 @@ Testes e documentação acompanham cada marco. M6 consolida essas verificações
 4. Manter apresentação de instruções e seleção de cenário no exemplo; manter mecanismos reutilizáveis na engine. **Implementada, testada e integrada.**
 5. Executar dois mapas e pelo menos duas configurações sem alterar os arquivos do núcleo. **Concluída com automação e conferência visual aprovadas.**
 
-**Estado.** M5-1 a M5-5 concluídas. A API e a demonstração foram integradas pelos PRs #18 e #19, respectivamente. A validação automatizada passou nos dois mapas em ambos os perfis e o desenvolvedor aprovou a conferência das quatro combinações. Evidências nas seções 32 a 34 da [validação](validacao.md).
+**Estado.** M5-1 a M5-5 concluídas. A API e a demonstração foram integradas pelos PRs #18 e #19, respectivamente. O PR #20 integrou a validação dos dois mapas em ambos os perfis após a aprovação visual do desenvolvedor. Evidências nas seções 32 a 34 da [validação](validacao.md).
 
 **Entrega:** exemplo externo curto com instruções próprias.
 
@@ -168,7 +172,43 @@ Testes e documentação acompanham cada marco. M6 consolida essas verificações
 
 **Limite:** não construir um framework genérico de plugins, um sistema de entidades ou um segundo jogo completo apenas para demonstrar reutilização.
 
-## 10. M6 — Consolidação e entrega acadêmica
+## 10. M6 — Paredes texturizadas
+
+O marco ensina como localizar o ponto atingido por um raio na face da parede e transformar esse ponto em uma coluna da textura. A primeira versão prevê uma textura opcional por sessão, fornecida pela aplicação. Os mapas atuais descrevem a grade e a posição inicial, e a aplicação escolhe a imagem das paredes.
+
+Se o raio bate em `(4, 2.25)` na face que vai de `y = 2` a `y = 3`, o impacto está a um quarto da largura da face. Em uma imagem de quatro colunas, isso corresponde à coluna de índice 1 no sentido crescente da face. Uma textura com faixas de cores distintas facilita conferir a orientação das quatro faces.
+
+### Tarefas de M6
+
+1. Calcular a posição do impacto ao longo da face e definir sua orientação a partir da direção do raio. Verificar a convenção com casos numéricos nos quatro sentidos.
+2. Desenhar a faixa correspondente da textura na altura projetada, usando a parte visível da textura quando a parede ultrapassa a tela. Oferecer o modo atual de paredes de cor sólida quando a aplicação não fornece uma imagem.
+3. Permitir que `examples/exploration` selecione uma imagem e a forneça pela API da engine. Demonstrar a escolha com `room.map` e `corridor.map`.
+4. Conferir giro, aproximação das paredes, navegação, bloqueio por colisão e encerramento nos dois mapas. Medir o desempenho com e sem textura em 320 × 200 nas mesmas condições e registrar o resultado, usando 30 FPS como referência inicial.
+
+A entrega é explorar a sala e o corredor com paredes texturizadas. A textura deve permanecer alinhada à face ao girar e se deslocar. Perto da parede, a imagem deve mostrar apenas o trecho visível da textura na escala projetada. A aceitação combina testes com uma textura conhecida e a conferência visual pelo desenvolvedor.
+
+## 11. M7 — Sprites com oclusão e alvo de teste (proposta)
+
+O próximo mecanismo proposto é desenhar objetos em perspectiva usando sprites, imagens associadas a posições no mapa. A engine projeta cada sprite com base na câmera e compara profundidades na imagem. Em uma coluna em que uma parede à profundidade de duas unidades se sobrepõe a um sprite à profundidade de quatro unidades, a parede cobre o sprite.
+
+1. Projetar um sprite estático a partir da sua posição no mundo, verificando tamanho e alinhamento com a câmera.
+2. Usar a profundidade das paredes por coluna para esconder as partes encobertas do sprite e respeitar a transparência da imagem.
+3. Mostrar um alvo parado no exemplo externo e conferir os casos em que ele está visível, parcialmente oculto e completamente atrás de uma parede.
+4. Usar as consultas geométricas da engine para comparar o alvo na mira com a primeira parede. A aplicação oferece uma ação de disparo com dano fixo, controla a vida do alvo e desenha seu indicador sobre a cena.
+
+Os casos de aceitação começam com um alvo de 80 pontos de vida. Com o alvo na mira antes da parede, o disparo de 25 pontos leva o indicador a 55. Com uma parede à frente do alvo, o indicador mostra 80 após o disparo bloqueado.
+
+## 12. M8 — Primeira fase original jogável (proposta)
+
+A proposta usa a engine para uma fase curta com inimigos ativos e um objetivo completo. A engine oferece a passagem que abre e fecha com efeitos coerentes no desenho e nas colisões. A aplicação externa define a coleta da chave, a abertura da porta, o comportamento dos inimigos e as condições de vitória e derrota.
+
+1. Implementar uma porta com estados fechado e aberto. Conferir que o mesmo estado determina o que os raios veem e onde o jogador pode passar.
+2. Criar uma fase original em que o jogador recolhe uma chave, abre a passagem e alcança uma saída. Validar proximidade e linha de visão nas interações.
+3. Apresentar o objetivo, indicar a vitória e permitir reinício. Conferir o percurso completo, incluindo a tentativa de passar pela porta antes de obter a chave.
+4. Adicionar giro horizontal da câmera pelo mouse. A aplicação converte o deslocamento em ângulo com uma sensibilidade definida e a sessão aplica o giro ao estado usado no desenho e no movimento. Conferir que o mesmo deslocamento produz o mesmo giro em diferentes ritmos de quadro e que avançar segue a direção vista.
+5. Usar o combate de M7 em inimigos ativos que se movem respeitando as paredes e podem causar e receber dano. A aplicação controla o comportamento, desenha o indicador de vida do jogador e sinaliza a derrota quando a vida chega a zero. Conferir o dano durante a partida e a recuperação do estado inicial ao reiniciar.
+
+## 13. M9 — Consolidação e entrega acadêmica
 
 **Aprender:** medir desempenho, identificar limites e demonstrar funcionamento com evidências reproduzíveis.
 
@@ -178,8 +218,8 @@ Testes e documentação acompanham cada marco. M6 consolida essas verificações
 2. Percorrer manualmente os dois mapas, testar encerramento e repetir a instalação em ambiente limpo.
 3. Medir desempenho na resolução interna proposta, registrando máquina, mapa e configuração. Usar 30 FPS como meta inicial; investigar o custo antes de adicionar dependências.
 4. Finalizar instruções de execução, controles, API mínima e limitações conhecidas.
-5. Registrar as decisões e contribuições de IA e preparar uma explicação dos algoritmos com um exemplo desenhado.
-6. Preparar um percurso demonstrável, sem depender de alterações no código durante a apresentação.
+5. Registrar as decisões e contribuições de IA e preparar exemplos desenhados dos algoritmos incluídos na entrega.
+6. Preparar um percurso reproduzível para a apresentação, incluindo a fase original se ela tiver sido escolhida.
 
 **Entrega:** engine navegável, exemplo reutilizando o pacote e documentação coerente com o comportamento real.
 
@@ -187,22 +227,7 @@ Testes e documentação acompanham cada marco. M6 consolida essas verificações
 
 **Limite:** defeitos relevantes devem ser corrigidos ou explicitados. Extensões não substituem a conclusão do núcleo.
 
-## 11. M7 — Extensões opcionais
-
-Escolher uma extensão por vez após M6, com uma especificação curta e novos critérios de aceitação.
-
-| Extensão | Dependências e verificação mínima |
-|---|---|
-| Texturas de parede | Coordenada de impacto; orientação correta e ausência de regressão de navegação |
-| Minimapa | Transformação de coordenadas; posição e direção coerentes com a visão principal |
-| Deslocamento lateral | Composição e normalização de comandos; sem aumento indevido de velocidade diagonal |
-| Sprites | Projeção e profundidade por coluna; objetos ocultos pelas paredes certas |
-| Objetivo simples | Regra na aplicação externa; objetivo visível, alcançável e reconhecido |
-| Portas | Estado geométrico e colisão coerentes; especificação própria antes de implementar |
-
-Se for escolhido um jogo com chave e saída, a representação dos objetos, o bloqueio de interação através de paredes, a vitória e o reinício passam a fazer parte da aceitação dessa extensão. Inventário e vitória continuam sendo regras do jogo.
-
-## 12. Como trabalhar com IA e acompanhar progresso
+## 14. Como trabalhar com IA e acompanhar progresso
 
 O desenvolvimento seguirá [GitHub Flow](fluxo_desenvolvimento.md), com branches por feature e pull requests para a branch principal. Cada tarefa usa um identificador local formado pelo marco e sua posição na lista: **M0-1** corresponde à instalação editável; **M0-2**, ao registro de versões; **M0-3**, à criação da janela.
 
@@ -214,7 +239,7 @@ A IA deve explicar os conceitos necessários antes de propor mudanças extensas.
 
 O marco só muda para concluído após a execução das verificações e a explicação de seus resultados. Se o aprendizado mostrar que uma decisão foi inadequada, registrar o motivo, rever a proposta e repetir os casos afetados.
 
-## 13. Riscos e resposta
+## 15. Riscos e resposta
 
 | Risco | Resposta planejada |
 |---|---|
@@ -226,4 +251,4 @@ O marco só muda para concluído após a execução das verificações e a expli
 | Desempenho insuficiente | Medir e reduzir resolução interna antes de otimizar a matemática ou adotar bibliotecas |
 | Acúmulo de código incompreendido | Diminuir a tarefa e explicar o componente antes de prosseguir |
 
-O primeiro passo após a revisão deste planejamento é M0. Não é necessário detalhar antecipadamente as extensões para começar a aprender com a implementação.
+O próximo passo de implementação é M6-1, começando pela posição do impacto e pelo sentido de leitura de uma face. As extensões propostas para M7 e M8 podem ser revisadas a partir dos resultados de M6.

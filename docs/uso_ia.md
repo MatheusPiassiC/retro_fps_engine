@@ -357,3 +357,12 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Verificação.** 505 testes aprovados, Ruff, formatação e diff aprovados. O desenvolvedor confirmou que as quatro combinações passaram na conferência visual. Os critérios e as contas estão na seção 34 da [validação](validacao.md).
 - **Integração em sequência.** Após o merge da API pelo desenvolvedor, a IA atualizou as bases das duas branches seguintes e conferiu com `git range-diff` que seus patches foram preservados. A demonstração passou em 501 testes na base integrada e foi publicada para revisão. [PR #19](https://github.com/MatheusPiassiC/retro_fps_engine/pull/19)
 - **Fechamento.** Após a integração da demonstração pelo desenvolvedor, a IA atualizou a branch de validação sobre `4f45b2c` e repetiu as verificações para preparar o PR final do marco.
+
+
+## 39. Registro — M6-1 e proposta de expansão do roadmap
+
+- **Branch.** `docs/m6-1-plan-engine-expansion`, baseada na `main` após a integração do PR #20.
+- **Pedido e decisão.** O desenvolvedor escolheu texturas de parede para M6 e pediu uma proposta de marcos seguintes antes de iniciar o código.
+- **Contribuição.** A IA registrou as tarefas e critérios de M6 com um exemplo numérico de amostragem. Propôs sprites com oclusão em M7, uma fase original em M8 e a consolidação acadêmica em M9. A proposta mantém o desenho e a geometria na engine e as regras da fase na aplicação externa.
+- **Revisão da proposta.** A pedido do desenvolvedor, M7 prevê um alvo parado com um indicador para conferir o dano. A fase jogável de M8 prevê inimigos ativos, um indicador de vida do jogador e giro horizontal pelo mouse.
+- **Verificação.** Revisão das dependências e referências do roadmap. A suíte passou com 505 testes na base integrada de M5. Ruff, formatação e `git diff --check` também passaram.

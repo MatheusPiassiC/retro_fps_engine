@@ -88,7 +88,7 @@ A pasta `tests/` contém os primeiros testes comportamentais, introduzidos em M1
 
 As instruções de instalação com essas versões estão no README. O arquivo de versões é uma fotografia do ambiente existente; não fixa o interpretador, o sistema operacional ou todas as ferramentas de construção do pacote.
 
-**Limitações:** por decisão do desenvolvedor, não foi criada outra `.venv` nem repetida a instalação em ambiente novo nesta tarefa. A conferência de versões não comprova compatibilidade com outras máquinas ou funcionamento da engine. Não foram executados pytest, Ruff ou `pip check` nesta atualização documental, e não são atribuídos resultados a esses comandos neste registro. A repetição da instalação em ambiente limpo continua prevista em M6.
+**Limitações:** por decisão do desenvolvedor, não foi criada outra `.venv` nem repetida a instalação em ambiente novo nesta tarefa. A conferência de versões não comprova compatibilidade com outras máquinas ou funcionamento da engine. Não foram executados pytest, Ruff ou `pip check` nesta atualização documental, e não são atribuídos resultados a esses comandos neste registro. A repetição da instalação em ambiente limpo segue prevista na consolidação acadêmica de M9.
 
 ## 8. M0-3 — Ciclo inicial da janela
 
@@ -546,3 +546,4 @@ O percurso contorna por cima o obstáculo: de (2.5,3.5), norte 1 até (2.5,2.5),
 - **Revisão.** O exemplo importa a API e o executor do pacote. O raycasting, a projeção e as colisões são chamados pela sessão da engine. A validação usa os arquivos dos dois cenários e configurações passadas como argumentos.
 - **Conferência visual.** O desenvolvedor respondeu “As quatro combinações estão aprovadas” à conferência de teclado e janela. O [roteiro](../examples/exploration/README.md#conferência-de-m5-5) reúne os comandos e os resultados esperados.
 - **Resultado.** 505 testes aprovados. Ruff, formatação e `git diff --check` aprovados sobre a base integrada. Os critérios de M5 foram verificados pela API pública, pela execução da demonstração e pela conferência visual aprovada pelo desenvolvedor.
+- **Integração.** O desenvolvedor integrou a validação e o fechamento do M5 à `main` em `0efe6a5`. [PR #20](https://github.com/MatheusPiassiC/retro_fps_engine/pull/20)
