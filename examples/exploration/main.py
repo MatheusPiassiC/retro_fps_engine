@@ -7,7 +7,7 @@ from retro_fps import MapLoadError, MovementConfig, RenderConfig, WindowConfig, 
 
 
 def main(argv: list[str] | None = None) -> None:
-    """Escolha o cenário e o perfil antes de iniciar a janela."""
+    """Escolha o cenário, o perfil e a textura antes de iniciar a janela."""
     parser = argparse.ArgumentParser(
         description=(
             "Explore um mapa com WASD, gire com as setas esquerda e direita "
@@ -23,6 +23,12 @@ def main(argv: list[str] | None = None) -> None:
         default="default",
         help="tamanho da janela e da imagem interna. O padrão é %(default)s.",
     )
+    parser.add_argument(
+        "--texture",
+        type=Path,
+        metavar="IMAGEM",
+        help="caminho de uma imagem para as paredes. O padrão usa cores sólidas.",
+    )
     args = parser.parse_args(argv)
 
     movement = MovementConfig()
@@ -30,6 +36,17 @@ def main(argv: list[str] | None = None) -> None:
         data = load_map(args.map_path, movement_config=movement)
     except MapLoadError as error:
         parser.error(str(error))
+
+    wall_texture = None
+    if args.texture is not None:
+        import pygame
+
+        try:
+            wall_texture = pygame.image.load(str(args.texture))
+        except (OSError, pygame.error) as error:
+            parser.error(
+                f"Não foi possível carregar a textura '{args.texture}'. {error}"
+            )
 
     if args.profile == "large":
         window = WindowConfig(width=800, height=600)
@@ -46,6 +63,7 @@ def main(argv: list[str] | None = None) -> None:
         player=data.player,
         movement_config=movement,
         render_config=render,
+        wall_texture=wall_texture,
     )
 
 

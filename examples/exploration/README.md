@@ -1,6 +1,6 @@
 # Demonstração de exploração
 
-A demonstração importa o pacote instalado `retro_fps`. Ela escolhe um mapa, define as dimensões do perfil e entrega o cenário carregado a `run()`.
+A demonstração importa o pacote instalado `retro_fps`. Ela escolhe um mapa, define as dimensões do perfil e entrega o cenário e a textura opcional a `run()`.
 
 ## Executar
 
@@ -20,6 +20,17 @@ O caminho do mapa é obrigatório. Você pode usar qualquer arquivo que siga o [
 | `large` | 800 × 600 | 400 × 250 |
 
 Escolha o perfil com `--profile`. `default` é usado quando a opção é omitida.
+
+## Textura de parede — M6-3
+
+Da raiz do repositório, com a `.venv` ativa, execute um mapa por vez usando a imagem de faixas incluída.
+
+```sh
+python examples/exploration/main.py maps/room.map --texture assets/textures/wall-stripes.png
+python examples/exploration/main.py maps/corridor.map --texture assets/textures/wall-stripes.png
+```
+
+O PNG de 64 × 64 pixels foi criado para o projeto e reproduz as faixas usadas na conferência de M6-2. Para usar sua própria imagem, passe o caminho dela em `--texture`. Você pode salvá-la em `assets/textures/wall.png` ou indicar um caminho absoluto. Caminhos relativos partem do diretório atual. Uma imagem ausente ou inválida gera um diagnóstico com o caminho antes de abrir a janela. Omitir `--texture` desenha as paredes com cores sólidas.
 
 ## Controles
 

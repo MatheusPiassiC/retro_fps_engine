@@ -338,6 +338,8 @@ No modo móvel, `run()` cria a sessão antes de inicializar o display e chama `u
 
 O exemplo usa o pacote instalado. Ele pode ser chamado a partir de outro diretório com os caminhos absolutos. A análise dos argumentos e do mapa acontece antes de importar o executor gráfico. `MapLoadError` é apresentado pelo `argparse` com código 2 e o diagnóstico de origem e linha, quando disponíveis.
 
+Em M6-3, `--texture IMAGEM` faz a aplicação carregar uma superfície com `pygame.image.load()` depois de validar o mapa e antes de chamar `run()`. A aplicação apresenta erros de leitura ou decodificação pelo `argparse`, com o caminho informado e código 2. A ajuda e a validação do mapa funcionam sem importar Pygame.
+
 
 ## 31. Texturas de parede implementadas em M6-1 e M6-2
 

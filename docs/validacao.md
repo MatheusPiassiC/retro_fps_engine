@@ -558,7 +558,8 @@ O percurso contorna por cima o obstáculo: de (2.5,3.5), norte 1 até (2.5,2.5),
 - **Integração.** `Session.draw()` troca da segunda para a terceira coluna após girar 90° de leste para sul. Com o driver `dummy`, `run()` apresenta a cor de uma textura de um pixel e encerra com um evento de saída. O tipo inválido e as dimensões nulas são rejeitados antes do display. A suíte cobre as cores sólidas e o uso da API de geometria sem carregar Pygame.
 - **Exemplo executado.** Com o driver `dummy`, o roteiro abaixo apresentou um quadro de cada mapa. Na face leste do centro da tela, os pixels amostrados cobriram as quatro faixas em ordem crescente de vermelho. Um evento de saída encerrou cada execução.
 - **Sondagem de desenho.** No início da sala, com imagem interna de 320 × 200 e textura de 64 × 64, limitar o índice uma vez por faixa reduziu a mediana de cerca de 38 ms para 26 ms por chamada a `Session.draw()`. Foram medidas dez chamadas por série. M6-4 fará a comparação com e sem textura durante a navegação nos dois mapas.
-- **Resultado.** 525 testes aprovados. `python -m ruff check .`, `python -m ruff format --check .` e `git diff --check` aprovados. A conferência visual aguarda o desenvolvedor.
+- **Resultado.** 525 testes aprovados. `python -m ruff check .`, `python -m ruff format --check .` e `git diff --check` aprovados.
+- **Integração.** O desenvolvedor integrou a entrega à `main` em `a105a41`. [PR #22](https://github.com/MatheusPiassiC/retro_fps_engine/pull/22)
 
 ### Conferência visual com faixas
 
@@ -586,3 +587,12 @@ PY
 1. Olhe de frente para as paredes da sala. Em cada face de célula, as quatro faixas verticais vão da menor à maior intensidade de vermelho, da esquerda para a direita. Elas acompanham a parede quando você gira com as setas ou se desloca com `A` e `D`.
 2. Na posição inicial, as oito faixas horizontais cabem na parede à frente. Avance com `W` até a colisão. O topo e a base saem da tela e a imagem passa a mostrar as faixas do meio. Recue com `S` para ver as faixas das extremidades voltarem.
 3. Feche a janela com `Escape`. Troque `maps/room.map` por `maps/corridor.map` na primeira linha e repita a conferência ao percorrer o corredor.
+
+
+## 36. M6-3 — Seleção de imagem na demonstração
+
+- **Branch.** `feat/m6-3-select-exploration-wall-texture`, criada sobre `a105a41`.
+- **Imagem esperada.** O PNG de 64 × 64 tem quatro faixas verticais e oito horizontais. No centro da janela, o pixel amostrado fica logo à direita e abaixo do meio da imagem interna. No corredor a 320 × 200, seu raio parte de `(1.5, 1.5)` e alcança `x = 7` em `y ≈ 1.51`. Como a leitura da face leste cresce em `y`, o meio da célula é ultrapassado por pouco e a amostra cai na terceira faixa vertical, com vermelho 170. Logo abaixo da metade da altura, cai na quinta faixa horizontal, com verde 140. O azul é 80 em toda a imagem. Com a opção omitida, a amostra é a cor sólida da face leste.
+- **Execução.** `room.map` e `corridor.map` foram executados nos dois perfis com e sem imagem, totalizando oito casos com o driver `dummy`. Os casos com imagem usam um caminho relativo com espaços a partir de outro diretório. Os testes conferem a cor no quadro apresentado, a ampliação e as faixas pretas, além da saída por evento ou Escape.
+- **Falhas.** Um arquivo ausente e um PNG inválido geram o caminho da imagem e código 2 antes da janela. A ajuda lista `--texture`. Um mapa inválido com a opção de textura termina com o erro do mapa antes de importar Pygame.
+- **Resultado.** 533 testes aprovados, além de Ruff, formatação e `git diff --check`. Os comandos usam a imagem original incluída no repositório. [Demonstração com textura](../examples/exploration/README.md#textura-de-parede--m6-3)
