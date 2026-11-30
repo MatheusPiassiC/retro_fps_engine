@@ -399,3 +399,4 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Contribuição.** A IA derivou as posições de colisão e as cores esperadas na aproximação e após o giro. Acrescentou testes com os mapas externos e a imagem de faixas da demonstração.
 - **Decisão de medição.** O script percorre a mesma sequência de comandos com e sem textura, com passo fixo e três repetições por modo. Mede atualização e desenho na resolução interna, sem a espera do loop da janela.
 - **Verificação.** 535 testes aprovados, além de Ruff, formatação e `git diff --check`. Os resultados e o roteiro visual estão no [registro de M6-4](validacao.md#37-m6-4--navegação-texturizada-e-desempenho).
+- **Fechamento.** O desenvolvedor confirmou a conferência visual e integrou M6-4 em `526a7b6`. A IA conferiu o merge e registrou a conclusão do marco no roadmap. [PR #25](https://github.com/MatheusPiassiC/retro_fps_engine/pull/25)

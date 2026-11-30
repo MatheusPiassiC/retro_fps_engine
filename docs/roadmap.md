@@ -6,7 +6,7 @@ Este planejamento organiza um projeto universitário de aprendizagem. Não press
 
 A referência conceitual é Wolfenstein 3D: mundo em grade, paredes verticais e exploração em primeira pessoa. A entrega mínima é uma engine reutilizável com uma demonstração de navegação. Objetivos, combate e reprodução completa do jogo de referência não são obrigatórios.
 
-Não há datas ou estimativas de horas neste planejamento. O avanço depende das evidências de conclusão. M0 a M5 estão concluídos no ambiente atual e M6 está em andamento. M7 planeja os materiais de parede, piso e teto. M8 e M9 são propostas de expansão, e M10 concentra a entrega acadêmica.
+Não há datas ou estimativas de horas neste planejamento. O avanço depende das evidências de conclusão. M0 a M6 estão concluídos no ambiente atual. M7 planeja os materiais de parede, piso e teto. M8 e M9 são propostas de expansão, e M10 concentra a entrega acadêmica.
 
 O ciclo de trabalho será: entender uma ideia, especificar uma pequena mudança, implementar, verificar, explicar o resultado e atualizar a documentação. Esse uso de especificações será leve e incremental.
 
@@ -40,7 +40,7 @@ Minimapa, editor visual e novos tipos de arma ou inimigo ficam como opções par
 | M3 | Navegação com colisões no mapa em memória | M2 | Obrigatória | Concluído |
 | M4 | Dois mapas externos carregados e exploráveis | M3 | Obrigatória | Concluído (tag `M4`) |
 | M5 | Aplicação externa usando a engine | M4 | Obrigatória | Concluído |
-| M6 | Sala e corredor com paredes texturizadas | M5 | Extensão escolhida | Em revisão |
+| M6 | Sala e corredor com paredes texturizadas | M5 | Extensão escolhida | Concluído |
 | M7 | Materiais variados no mesmo mapa, com piso e teto texturizados | M6 | Extensão escolhida | Proposta |
 | M8 | Alvo parado em perspectiva, com oclusão e indicador de vida | M6 | Opcional | Proposta |
 | M9 | Fase original com inimigos, chave, porta, saída e giro pelo mouse | M8 | Opcional | Proposta |
@@ -188,7 +188,7 @@ Se o raio bate em `(4, 2.25)` na face que vai de `y = 2` a `y = 3`, o impacto es
 
 A entrega é explorar a sala e o corredor com paredes texturizadas. A textura deve permanecer alinhada à face ao girar e se deslocar. Perto da parede, a imagem deve mostrar apenas o trecho visível da textura na escala projetada. A aceitação combina testes com uma textura conhecida e a conferência visual pelo desenvolvedor.
 
-A validação automatizada e a medição de M6-4 foram registradas nos dois mapas. [Resultados de M6-4](validacao.md#37-m6-4--navegação-texturizada-e-desempenho)
+O desenvolvedor aprovou a conferência visual dos dois mapas e integrou M6-4 à `main`. O registro reúne a validação automatizada e a medição de desempenho. [Resultados de M6-4](validacao.md#37-m6-4--navegação-texturizada-e-desempenho)
 
 ## 11. M7 — Materiais e texturas de parede, piso e teto (proposta)
 
@@ -270,4 +270,4 @@ O marco só muda para concluído após a execução das verificações e a expli
 | Desempenho insuficiente | Medir e reduzir resolução interna antes de otimizar a matemática ou adotar bibliotecas |
 | Acúmulo de código incompreendido | Diminuir a tarefa e explicar o componente antes de prosseguir |
 
-A conferência visual e a revisão fecham M6. A medição de M6-4 servirá de referência para M7.
+O próximo passo é M7-1, que define como a cena associa materiais às superfícies. A medição de M6-4 servirá de referência para M7.
