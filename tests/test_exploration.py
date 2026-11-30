@@ -170,6 +170,7 @@ def test_example_rejects_invalid_material_files_before_display(
     def unexpected_run(**kwargs):
         pytest.fail("O executor deve ser chamado somente com materiais válidos.")
 
+    monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(engine, "run", unexpected_run)
     main = runpy.run_path(str(EXPLORATION))["main"]
     with pytest.raises(SystemExit) as exit_info:
@@ -180,6 +181,84 @@ def test_example_rejects_invalid_material_files_before_display(
     assert path.name in error
     assert message in error
     assert "Traceback" not in error
+    assert not pygame.display.get_init()
+
+
+@pytest.fixture(params=["relative", "absolute", "symlink"])
+def outside_material_directory(monkeypatch, tmp_path, request):
+    workspace = tmp_path / "cena"
+    outside = tmp_path / "cena-vizinha"
+    workspace.mkdir()
+    outside.mkdir()
+    (outside / "materiais.toml").write_text("[textures]\n", encoding="utf-8")
+    copyfile(WALL_TEXTURE, outside / "faixas.png")
+    monkeypatch.chdir(workspace)
+
+    if request.param == "relative":
+        reference = Path("..") / outside.name
+    elif request.param == "absolute":
+        reference = outside
+    else:
+        reference = Path("vizinha")
+        try:
+            (workspace / reference).symlink_to(outside, target_is_directory=True)
+        except (OSError, NotImplementedError) as error:
+            pytest.skip(f"Links simbólicos indisponíveis: {error}")
+    return outside, reference
+
+
+def test_example_rejects_toml_outside_material_directories(
+    monkeypatch, capsys, outside_material_directory
+):
+    outside, reference = outside_material_directory
+    outside_file = (outside / "materiais.toml").resolve()
+    open_file = Path.open
+
+    def check_file(path, *args, **kwargs):
+        if path.resolve() == outside_file:
+            pytest.fail("A CLI tentou abrir o TOML da pasta vizinha.")
+        return open_file(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", check_file)
+    main = runpy.run_path(str(EXPLORATION))["main"]
+    with pytest.raises(SystemExit) as exit_info:
+        main(
+            [
+                str(MAPS / "corridor.map"),
+                "--materials",
+                str(reference / outside_file.name),
+            ]
+        )
+
+    assert exit_info.value.code == 2
+    assert "fora dos diretórios permitidos" in capsys.readouterr().err
+    assert not pygame.display.get_init()
+
+
+def test_toml_rejects_texture_outside_material_directories(
+    monkeypatch, capsys, outside_material_directory
+):
+    _, reference = outside_material_directory
+    image = (reference / "faixas.png").as_posix()
+    path = Path("materiais.toml")
+    path.write_text(
+        f'[textures]\nstripes = "{image}"\n'
+        '[[walls]]\ncell = [2, 2]\nmaterial = "stripes"\n',
+        encoding="utf-8",
+    )
+
+    def unexpected_load(*args, **kwargs):
+        pytest.fail("A CLI tentou carregar a imagem da pasta vizinha.")
+
+    monkeypatch.setattr(pygame.image, "load", unexpected_load)
+    main = runpy.run_path(str(EXPLORATION))["main"]
+    with pytest.raises(SystemExit) as exit_info:
+        main([str(MAPS / "corridor.map"), "--materials", str(path)])
+
+    assert exit_info.value.code == 2
+    error = capsys.readouterr().err
+    assert "materiais.toml" in error
+    assert "fora dos diretórios permitidos" in error
     assert not pygame.display.get_init()
 
 

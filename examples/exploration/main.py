@@ -20,12 +20,42 @@ from retro_fps import (
 if TYPE_CHECKING:
     from pygame import Surface
 
+PROJECT = Path(__file__).resolve().parents[2]
 
-def _load_texture(path: Path, cache: dict[Path, Surface]) -> Surface:
+
+def _resolve_material_path(path: Path, example_directory: Path) -> Path:
+    """Resolva o destino antes de conferir os limites dos materiais."""
+    try:
+        resolved = path.resolve()
+    except RuntimeError as error:
+        raise ValueError(f"Não foi possível resolver {str(path)!r}. {error}") from error
+
+    working_directory = Path.cwd().resolve()
+    if not (
+        resolved.is_relative_to(working_directory)
+        or resolved.is_relative_to(example_directory)
+    ):
+        raise ValueError(
+            f"O caminho {str(path)!r} está fora dos diretórios permitidos "
+            f"para materiais. Use o diretório de execução ou {example_directory}."
+        )
+    return resolved
+
+
+def _load_texture(
+    path: Path,
+    cache: dict[Path, Surface],
+    *,
+    example_directory: Path | None = None,
+) -> Surface:
     import pygame
 
     try:
-        image_path = path.resolve()
+        image_path = (
+            path.resolve()
+            if example_directory is None
+            else _resolve_material_path(path, example_directory)
+        )
         texture = cache.get(image_path)
         if texture is None:
             texture = pygame.image.load(str(image_path))
@@ -40,7 +70,8 @@ def _load_texture(path: Path, cache: dict[Path, Surface]) -> Surface:
 def _load_materials(
     path: Path, world: World, texture_cache: dict[Path, Surface]
 ) -> SceneMaterials:
-    with path.open("rb") as file:
+    materials_path = _resolve_material_path(path, PROJECT / "maps")
+    with materials_path.open("rb") as file:
         data = tomllib.load(file)
 
     unknown_sections = data.keys() - {"textures", "walls"}
@@ -60,7 +91,11 @@ def _load_materials(
             raise ValueError(
                 "A tabela [textures] precisa de nomes e caminhos de imagem."
             )
-        textures[name] = _load_texture(path.parent / image, texture_cache)
+        textures[name] = _load_texture(
+            path.parent / image,
+            texture_cache,
+            example_directory=PROJECT / "assets" / "textures",
+        )
 
     walls = {}
     wall_faces = {}

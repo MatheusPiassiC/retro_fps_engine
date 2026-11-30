@@ -44,7 +44,9 @@ No quadro inicial, a parede ao fundo tem faixas e o obstáculo à direita mostra
 
 Associe os nomes às imagens em `[textures]`. Cada entrada `[[walls]]` indica uma parede com `cell = [x, y]` e um nome em `material`. Use `face` com `north`, `south`, `east` ou `west` para escolher outra imagem naquela face. O quadriculado de 64 × 64 pixels foi criado para a demonstração. [TOML do corredor](../../maps/corridor.materials.toml)
 
-Os caminhos de imagem dentro do TOML partem do diretório desse arquivo e também podem ser absolutos. `--texture` pode ser usado junto para definir a imagem geral onde o TOML não atribui material. Com as duas opções omitidas, a demonstração usa cores sólidas.
+Coloque o TOML no diretório de execução, em um subdiretório dele ou na pasta `maps/` do repositório. Os caminhos de imagem dentro do TOML partem da pasta desse arquivo e também podem ser absolutos. As imagens referenciadas devem estar no diretório de execução, em seus subdiretórios ou em `assets/textures/` do repositório. A conferência considera o caminho final depois de resolver `..` e links simbólicos.
+
+`--texture` pode ser usado junto para definir a imagem geral onde o TOML não atribui material. Com as duas opções omitidas, a demonstração usa cores sólidas.
 
 ## Controles
 

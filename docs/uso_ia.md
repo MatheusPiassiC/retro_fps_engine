@@ -407,4 +407,5 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Branch.** `feat/m7-1-2-render-wall-materials`.
 - **Pedido e decisão.** O desenvolvedor escolheu o TOML complementar e reuniu o contrato de materiais e o desenho das paredes no primeiro PR de M7.
 - **Contribuição.** A IA implementou a seleção de imagens por célula e face, ligou o TOML à demonstração e criou o PNG quadriculado. Derivou exemplos numéricos para conferir as faces, o recorte e os dois materiais no mesmo quadro.
-- **Verificação.** 567 testes aprovados, Ruff, formatação e `git diff --check`. As contas e o roteiro de conferência visual estão no [registro de validação](validacao.md#38-m7-1-e-m7-2--materiais-de-parede).
+- **Revisão do PR.** O desenvolvedor aprovou a conferência visual e pediu a correção da abertura de caminhos apontada pelo SonarCloud. A IA acrescentou a validação antes de ler o TOML e as imagens que ele referencia e verificou os casos de caminhos fora dos diretórios permitidos.
+- **Verificação.** 573 testes aprovados, Ruff, formatação e `git diff --check`. As contas e o roteiro de conferência visual estão no [registro de validação](validacao.md#38-m7-1-e-m7-2--materiais-de-parede).
