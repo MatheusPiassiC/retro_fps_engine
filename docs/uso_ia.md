@@ -374,3 +374,11 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Pedido e decisão.** O desenvolvedor solicitou um plano e depois autorizou a implementação conjunta do cálculo do impacto e do desenho com textura opcional por sessão.
 - **Contribuição.** A IA explicou a escolha da coluna nas quatro direções e o recorte pela altura projetada. Implementou a amostragem da imagem, integrou a opção à sessão móvel e preparou testes com faixas produzidas em memória. O agrupamento de linhas iguais reduz chamadas de desenho.
 - **Verificação.** 525 testes passaram, além de Ruff, formatação e verificação do diff. As contas independentes e o exemplo para a conferência do desenvolvedor estão no [registro de validação](validacao.md#35-m6-1-e-m6-2--impacto-e-desenho-da-textura).
+
+
+## 41. Registro — M6-3: escolha de textura na demonstração
+
+- **Branch.** `feat/m6-3-select-exploration-wall-texture`.
+- **Pedido e decisão.** O desenvolvedor pediu a continuação após integrar o PR #22. A demonstração passou a receber o caminho da imagem em `--texture`. A imagem de faixas do roteiro anterior foi incluída como PNG para executar a conferência em um comando por mapa.
+- **Contribuição.** A IA integrou o carregamento da imagem à aplicação, tratou falhas antes da janela, criou o PNG original e testou a cor apresentada pela CLI nos dois mapas.
+- **Verificação.** 533 testes aprovados, além de Ruff, formatação e verificação do diff. Os casos e a conta do pixel central estão no [registro de validação](validacao.md#36-m6-3--seleção-de-imagem-na-demonstração).

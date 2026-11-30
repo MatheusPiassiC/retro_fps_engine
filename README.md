@@ -167,18 +167,20 @@ Os perfis, controles e caminhos estão no [README do exemplo](examples/explorati
 
 ### Textura de parede opcional — M6-1 e M6-2
 
-Carregue a imagem no código da aplicação e forneça a superfície ao criar a sessão. Com `scene` já carregado e um PNG salvo em `assets/textures/wall.png`, use o código abaixo.
+Carregue a imagem no código da aplicação e forneça a superfície ao criar a sessão. Com `scene` já carregado, você pode usar a imagem de faixas do repositório.
 
 ```python
 import pygame
 
 from retro_fps import Session
 
-texture = pygame.image.load("assets/textures/wall.png")
+texture = pygame.image.load("assets/textures/wall-stripes.png")
 session = Session(scene.world, scene.player, wall_texture=texture)
 ```
 
 Para delegar a janela, use `run(world=scene.world, player=scene.player, wall_texture=texture)`. O modo padrão usa cores sólidas. O roteiro de conferência gera uma imagem em memória e pode ser executado com qualquer um dos dois mapas de exemplo. [Conferência visual de M6-1 e M6-2](docs/validacao.md#conferência-visual-com-faixas)
+
+Em M6-3, a demonstração de exploração passou a aceitar um caminho de imagem por `--texture`. [Comandos para a sala e o corredor](examples/exploration/README.md#textura-de-parede--m6-3)
 
 ## Verificação
 
