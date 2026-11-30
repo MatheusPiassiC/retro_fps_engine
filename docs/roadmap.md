@@ -154,13 +154,13 @@ Testes e documentação acompanham cada marco. M6 consolida essas verificações
 
 **Tarefas:**
 
-1. Consolidar a API mínima de mundo, carregamento, configuração e sessão, com exemplos de chamada. **Implementada e testada.**
-2. Permitir que a aplicação forneça comandos e coordene atualização e desenho. Um executor de conveniência pode manter o loop para o caso simples. **Implementada e testada.**
+1. Consolidar a API mínima de mundo, carregamento, configuração e sessão, com exemplos de chamada. **Implementada, testada e integrada.**
+2. Permitir que a aplicação forneça comandos e coordene atualização e desenho. Um executor de conveniência pode manter o loop para o caso simples. **Implementada, testada e integrada.**
 3. Implementar `examples/exploration` como aplicação que importa o pacote instalado. **Implementada e testada.**
 4. Manter apresentação de instruções e seleção de cenário no exemplo; manter mecanismos reutilizáveis na engine. **Implementada e testada.**
 5. Executar dois mapas e pelo menos duas configurações sem alterar os arquivos do núcleo. **Automação e conferência visual aprovadas.**
 
-**Estado.** API e controle de sessão implementados em `feat/m5-1-2-expose-session-api`. A demonstração foi implementada em `feat/m5-3-4-add-external-exploration-demo`. A validação automatizada foi executada em `test/m5-5-validate-exploration-configurations` e o desenvolvedor aprovou a conferência das quatro combinações. Evidências nas seções 32 a 34 da [validação](validacao.md). A integração por PR está em andamento.
+**Estado.** A API e o controle de sessão já estão na `main`. A demonstração está em revisão pelo [PR #19](https://github.com/MatheusPiassiC/retro_fps_engine/pull/19). A validação automatizada foi executada em `test/m5-5-validate-exploration-configurations` e o desenvolvedor aprovou a conferência das quatro combinações. Evidências nas seções 32 a 34 da [validação](validacao.md).
 
 **Entrega:** exemplo externo curto com instruções próprias.
 

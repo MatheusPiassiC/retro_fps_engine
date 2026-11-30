@@ -521,7 +521,7 @@ O percurso contorna por cima o obstáculo: de (2.5,3.5), norte 1 até (2.5,2.5),
 
 ## 32. M5-1 e M5-2 — API pública e controle da sessão
 
-- **Branch.** `feat/m5-1-2-expose-session-api`, baseada na `main` em `f626cf8`. Revisão no [PR #18](https://github.com/MatheusPiassiC/retro_fps_engine/pull/18).
+- **Branch.** `feat/m5-1-2-expose-session-api`, baseada na `main` em `f626cf8`. O desenvolvedor revisou e integrou a API à `main` em `85bc805`. [PR #18](https://github.com/MatheusPiassiC/retro_fps_engine/pull/18)
 - **Avanço sem Pygame.** Um processo Python isolado, fora do repositório, carrega `room.map` pela API pública e avança por 0,1 s. A 1 unidade/s para leste, o x deve passar de 2,5 para aproximadamente 2,6. O y e o ângulo se mantêm e o estado inicial do mapa segue disponível. O teste verifica que Pygame não foi importado.
 - **Desenho a partir do estado.** O centro de uma superfície 21 × 21 representa a direção frontal. Da posição inicial da sala, a face leste em x = 4 aparece no centro. Girar por 0,1 s a `5*pi` rad/s dá `pi/2` radianos e mostra a face sul em y = 4, com a cor correspondente. A superfície funciona com o display fechado.
 - **Erros e regressões.** A posição x = 3,75 tem 0,25 unidade de folga até a parede leste. O raio padrão de 0,2 cabe e raio de 0,25 toca a parede, portanto é rejeitado. Campo de visão zero falha na construção. Tempo negativo falha sem substituir o estado atual. Os testes de `run()` continuam cobrindo fundo sólido, cena estática, movimento, visão, colisões, escala e saída.
@@ -530,7 +530,7 @@ O percurso contorna por cima o obstáculo: de (2.5,3.5), norte 1 até (2.5,2.5),
 
 ## 33. M5-3 e M5-4 — Aplicação externa de exploração
 
-- **Branch.** `feat/m5-3-4-add-external-exploration-demo`, preparada sobre a API em `c5be940` para revisão em sequência.
+- **Branch.** `feat/m5-3-4-add-external-exploration-demo`, atualizada sobre a `main` em `85bc805` após a integração da API. [PR #19](https://github.com/MatheusPiassiC/retro_fps_engine/pull/19)
 - **Composição.** Em outro diretório, caminhos absolutos da sala e do corredor carregam os inícios `(2.5, 2.5)` e `(1.5, 1.5)` definidos nos arquivos. O perfil padrão fornece 640 × 480 e 320 × 200 ao executor. `large` fornece 800 × 600 e 400 × 250. O teste confere também que o mesmo objeto `MovementConfig` chega ao carregador e ao executor.
 - **Falhas antes da janela.** Um processo isolado fora do projeto usa o pacote instalado. `--help` apresenta os controles e sai com código 0. Argumento ausente, perfil inválido e grade irregular saem com código 2. A grade irregular tem uma segunda linha curta na linha 3 do arquivo, que deve aparecer no diagnóstico. Esses casos terminam sem importar Pygame.
 - **Resultado.** 501 testes aprovados. Ruff, formatação e `git diff --check` aprovados. O teste de composição observa os argumentos do executor. A etapa M5-5 executa o desenho e o encerramento nas quatro combinações.
@@ -538,7 +538,7 @@ O percurso contorna por cima o obstáculo: de (2.5,3.5), norte 1 até (2.5,2.5),
 
 ## 34. M5-5 — Dois mapas nos dois perfis
 
-- **Branch.** `test/m5-5-validate-exploration-configurations`, preparada sobre a demonstração em `75af114`.
+- **Branch.** `test/m5-5-validate-exploration-configurations`, atualizada sobre a demonstração em `558e425`.
 - **Geometria esperada.** A sala começa em `(2.5, 2.5)` a 1,5 unidade da face leste em x = 4. O corredor começa em `(1.5, 1.5)` a 5,5 unidades da face leste em x = 7. Ambos olham para leste. O centro do quadro deve ter a cor de face em x.
 - **Escala esperada.** Nos dois perfis a imagem dobra de tamanho. `default` produz 640 × 400 em uma janela de 640 × 480, com faixas de 40 pixels acima e abaixo. `large` produz 800 × 500 em uma janela de 800 × 600, com faixas de 50 pixels. O teste verifica os pixels nas transições entre as faixas, o teto e o piso.
 - **Execução.** Os quatro casos abrem a aplicação com caminhos absolutos a partir de um diretório temporário, desenham com o driver `dummy` e apresentam um quadro. Um evento `QUIT` em `default` ou `KEYDOWN` com Escape em `large` encerra a sessão e libera o display.
