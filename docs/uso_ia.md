@@ -347,3 +347,11 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Contribuição.** A IA implementou a seleção de caminho e perfil no exemplo, documentou como executá-lo e manteve o executor como responsável pelo loop. O atalho do pacote apresenta o uso genérico e a ajuda do exemplo apresenta os controles.
 - **Decisão.** Dois perfis configuram dimensões de janela e imagem interna por argumentos do executor. A demonstração usa a API do pacote instalado e passa a mesma configuração de movimento ao carregar e ao executar.
 - **Verificação.** 501 testes aprovados, entre eles a composição de mapa e perfil e as saídas de ajuda e erro em processo isolado. Evidências na seção 33 da [validação](validacao.md).
+
+
+## 38. Registro — M5-5: validação da demonstração
+
+- **Branch.** `test/m5-5-validate-exploration-configurations`.
+- **Contribuição.** A IA executou as quatro combinações de mapa e perfil, conferiu tamanho e conteúdo dos quadros e verificou a saída por eventos Pygame. Também inspecionou quadros capturados em modo `offscreen` e simulou avanço até o bloqueio nas paredes dos dois mapas.
+- **Decisão de execução.** As três entregas foram preparadas em branches locais encadeadas para permitir testar o conjunto enquanto a revisão por PR segue a ordem planejada.
+- **Verificação.** 505 testes aprovados, Ruff, formatação e diff aprovados. Os critérios e as contas estão na seção 34 da [validação](validacao.md). A conferência com teclado e janela pelo desenvolvedor está pendente.
