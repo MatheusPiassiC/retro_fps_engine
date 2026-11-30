@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from retro_fps.camera import Camera
 from retro_fps.collision import can_occupy
+from retro_fps.materials import SceneMaterials, validate_wall_texture
 from retro_fps.player import (
     MovementCommand,
     MovementConfig,
@@ -29,6 +30,7 @@ class Session:
         movement_config: MovementConfig | None = None,
         field_of_view: float | None = None,
         wall_texture: Surface | None = None,
+        materials: SceneMaterials | None = None,
     ) -> None:
         if movement_config is None:
             movement_config = MovementConfig()
@@ -40,20 +42,20 @@ class Session:
         if not can_occupy(world, player.position, movement_config.radius):
             raise ValueError("A posição inicial deve acomodar o círculo sem contato.")
         if wall_texture is not None:
-            from pygame import Surface
-
-            if not isinstance(wall_texture, Surface):
-                raise TypeError("A textura de parede deve ser uma superfície Pygame.")
-            if min(wall_texture.get_size()) <= 0:
-                raise ValueError(
-                    "As dimensões da textura de parede devem ser positivas."
+            validate_wall_texture(wall_texture)
+        if materials is not None:
+            if not isinstance(materials, SceneMaterials):
+                raise TypeError(
+                    "Use SceneMaterials para fornecer os materiais da cena."
                 )
+            materials.validate_for(world)
 
         self._world = world
         self._player = player
         self._movement_config = movement_config
         self._field_of_view = camera.field_of_view
         self._wall_texture = wall_texture
+        self._materials = materials
 
     @property
     def player(self) -> PlayerState:
@@ -79,4 +81,5 @@ class Session:
             player.position,
             camera,
             wall_texture=self._wall_texture,
+            materials=self._materials,
         )

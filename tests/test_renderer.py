@@ -5,6 +5,7 @@ from math import pi
 import pygame
 import pytest
 
+from retro_fps import SceneMaterials
 from retro_fps.camera import Camera
 from retro_fps.renderer import (
     CEILING_COLOR,
@@ -86,20 +87,28 @@ def test_texture_orientation_on_each_face(striped_texture, angle, source_column)
 @pytest.mark.parametrize(
     "height, margin, source_rows", [(10, 1, range(8)), (4, 0, range(2, 6))]
 )
+@pytest.mark.parametrize("use_face_material", [False, True])
 def test_texture_uses_projected_scale_when_cropped(
-    striped_texture, height, margin, source_rows
+    striped_texture, height, margin, source_rows, use_face_material
 ):
     # Profundidade 1/8 e largura 1 com visão de 60° dão altura 4*sqrt(3).
     # A tela de 10 pixels mostra as oito linhas. Na tela de 4, os centros
     # visíveis estão à distância de -1.5, -0.5, 0.5 e 1.5 do meio da parede.
     # Em unidades da textura, são cerca de 2.27, 3.42, 4.58 e 5.73.
+    # Com material por face, a imagem geral de 1 × 1 teria outra escala.
+    materials = (
+        SceneMaterials(wall_faces={(4, 2, "west"): striped_texture})
+        if use_face_material
+        else None
+    )
     surface = pygame.Surface((1, height))
     render_scene(
         surface,
         create_study_world(),
         (3.875, 2.25),
         Camera(0),
-        wall_texture=striped_texture,
+        wall_texture=pygame.Surface((1, 1)) if use_face_material else striped_texture,
+        materials=materials,
     )
     texture_colors = [striped_texture.get_at((1, row))[:3] for row in source_rows]
     expected = [CEILING_COLOR] * margin + texture_colors + [FLOOR_COLOR] * margin

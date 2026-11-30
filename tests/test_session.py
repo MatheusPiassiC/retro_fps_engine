@@ -9,10 +9,18 @@ from textwrap import dedent
 import pygame
 import pytest
 
-from retro_fps import MovementCommand, MovementConfig, PlayerState, Session, load_map
+from retro_fps import (
+    MovementCommand,
+    MovementConfig,
+    PlayerState,
+    SceneMaterials,
+    Session,
+    load_map,
+)
 from retro_fps.renderer import WALL_X_COLOR, WALL_Y_COLOR
 
 ROOM = Path(__file__).resolve().parents[1] / "maps" / "room.map"
+CORRIDOR = ROOM.with_name("corridor.map")
 
 
 def test_installed_api_loads_and_updates_without_pygame(tmp_path):
@@ -20,11 +28,15 @@ def test_installed_api_loads_and_updates_without_pygame(tmp_path):
         import sys
         from math import isclose
 
-        from retro_fps import MovementCommand, MovementConfig, Session, load_map
+        from retro_fps import (
+            MovementCommand, MovementConfig, SceneMaterials, Session, load_map,
+        )
 
         movement = MovementConfig()
         data = load_map(sys.argv[1], movement_config=movement)
-        session = Session(data.world, data.player, movement_config=movement)
+        session = Session(
+            data.world, data.player, movement_config=movement, materials=SceneMaterials()
+        )
         state = session.update(MovementCommand(forward=1), 0.1)
 
         # Uma velocidade de 1 unidade/s por 0.1 s desloca 0.1 para leste.
@@ -89,6 +101,42 @@ def test_draw_uses_texture_column_after_rotation_without_opening_window():
     # Após 90° de giro, x=2.375 cai na terceira coluna, lida em x decrescente.
     assert surface.get_at((0, 1))[:3] == south_color
     assert not pygame.display.get_init()
+
+
+@pytest.mark.parametrize(
+    "position, angle, use_fallback, expected",
+    [
+        ((2.5, 1.5), pi / 2, True, (18, 90, 150)),
+        ((1.5, 2.5), 0, True, (160, 35, 66)),
+        ((1.5, 1.5), 0, True, (70, 200, 35)),
+        ((1.5, 1.5), 0, False, WALL_X_COLOR),
+    ],
+)
+def test_session_draw_selects_the_most_specific_texture(
+    position, angle, use_fallback, expected
+):
+    # Os dois primeiros raios acertam (2, 2), pelas faces norte e oeste.
+    # Da posição inicial, o raio a leste só encontra a parede em (7, 1).
+    scene = load_map(CORRIDOR)
+    cell_texture = pygame.Surface((1, 1))
+    cell_texture.fill((160, 35, 66))
+    face_texture = pygame.Surface((1, 1))
+    face_texture.fill((18, 90, 150))
+    fallback = pygame.Surface((1, 1)) if use_fallback else None
+    if fallback is not None:
+        fallback.fill((70, 200, 35))
+    session = Session(
+        scene.world,
+        PlayerState(position, angle),
+        wall_texture=fallback,
+        materials=SceneMaterials(
+            walls={(2, 2): cell_texture},
+            wall_faces={(2, 2, "north"): face_texture},
+        ),
+    )
+    surface = pygame.Surface((1, 3))
+    session.draw(surface)
+    assert surface.get_at((0, 1))[:3] == expected
 
 
 def test_start_requires_clearance_for_configured_radius():

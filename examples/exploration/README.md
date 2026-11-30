@@ -32,6 +32,22 @@ python examples/exploration/main.py maps/corridor.map --texture assets/textures/
 
 O PNG de 64 × 64 pixels foi criado para o projeto e reproduz as faixas usadas na conferência de M6-2. Para usar sua própria imagem, passe o caminho dela em `--texture`. Você pode salvá-la em `assets/textures/wall.png` ou indicar um caminho absoluto. Caminhos relativos partem do diretório atual. Uma imagem ausente ou inválida gera um diagnóstico com o caminho antes de abrir a janela. Omitir `--texture` desenha as paredes com cores sólidas.
 
+## Materiais de parede — M7-1 e M7-2
+
+Na raiz do repositório, abra o corredor com os materiais de exemplo.
+
+```sh
+.venv/bin/python examples/exploration/main.py maps/corridor.map --materials maps/corridor.materials.toml
+```
+
+No quadro inicial, a parede ao fundo tem faixas e o obstáculo à direita mostra a face norte quadriculada. Mantendo a direção inicial, segure `D` por cerca de um segundo para ficar de frente para a face oeste desse mesmo bloco. Ela usa as faixas da célula. Pressione `Escape` para fechar.
+
+Associe os nomes às imagens em `[textures]`. Cada entrada `[[walls]]` indica uma parede com `cell = [x, y]` e um nome em `material`. Use `face` com `north`, `south`, `east` ou `west` para escolher outra imagem naquela face. O quadriculado de 64 × 64 pixels foi criado para a demonstração. [TOML do corredor](../../maps/corridor.materials.toml)
+
+Coloque o TOML no diretório de execução, em um subdiretório dele ou na pasta `maps/` do repositório. Os caminhos de imagem dentro do TOML partem da pasta desse arquivo e também podem ser absolutos. As imagens referenciadas devem estar no diretório de execução, em seus subdiretórios ou em `assets/textures/` do repositório. A conferência considera o caminho final depois de resolver `..` e links simbólicos.
+
+`--texture` pode ser usado junto para definir a imagem geral onde o TOML não atribui material. Com as duas opções omitidas, a demonstração usa cores sólidas.
+
 ## Controles
 
 - `W` e `S` avançam e recuam.

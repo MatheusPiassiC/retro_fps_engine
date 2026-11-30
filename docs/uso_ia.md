@@ -400,3 +400,12 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Decisão de medição.** O script percorre a mesma sequência de comandos com e sem textura, com passo fixo e três repetições por modo. Mede atualização e desenho na resolução interna, sem a espera do loop da janela.
 - **Verificação.** 535 testes aprovados, além de Ruff, formatação e `git diff --check`. Os resultados e o roteiro visual estão no [registro de M6-4](validacao.md#37-m6-4--navegação-texturizada-e-desempenho).
 - **Fechamento.** O desenvolvedor confirmou a conferência visual e integrou M6-4 em `526a7b6`. A IA conferiu o merge e registrou a conclusão do marco no roadmap. [PR #25](https://github.com/MatheusPiassiC/retro_fps_engine/pull/25)
+
+
+## 44. Registro — M7-1 e M7-2: materiais de parede
+
+- **Branch.** `feat/m7-1-2-render-wall-materials`.
+- **Pedido e decisão.** O desenvolvedor escolheu o TOML complementar e reuniu o contrato de materiais e o desenho das paredes no primeiro PR de M7.
+- **Contribuição.** A IA implementou a seleção de imagens por célula e face, ligou o TOML à demonstração e criou o PNG quadriculado. Derivou exemplos numéricos para conferir as faces, o recorte e os dois materiais no mesmo quadro.
+- **Revisão do PR.** O desenvolvedor aprovou a conferência visual e pediu a correção da abertura de caminhos apontada pelo SonarCloud. A IA acrescentou a validação antes de ler o TOML e as imagens que ele referencia e verificou os casos de caminhos fora dos diretórios permitidos.
+- **Verificação.** 573 testes aprovados, Ruff, formatação e `git diff --check`. As contas e o roteiro de conferência visual estão no [registro de validação](validacao.md#38-m7-1-e-m7-2--materiais-de-parede).

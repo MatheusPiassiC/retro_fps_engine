@@ -4,6 +4,7 @@ import pygame
 
 from retro_fps.camera import Camera
 from retro_fps.config import RenderConfig, WindowConfig
+from retro_fps.materials import SceneMaterials
 from retro_fps.player import MovementCommand, MovementConfig, PlayerState
 from retro_fps.renderer import render_scene
 from retro_fps.session import Session
@@ -21,12 +22,13 @@ def run(
     movement_config: MovementConfig | None = None,
     field_of_view: float | None = None,
     wall_texture: pygame.Surface | None = None,
+    materials: SceneMaterials | None = None,
 ) -> None:
     """Apresente cena estática, movimento com colisões ou fundo sólido.
 
     No modo móvel, forneça mundo e jogador; origem e câmera são derivadas
     do estado a cada quadro. O círculo inicial deve caber sem contato.
-    Use wall_texture para fornecer uma imagem de parede à sessão móvel.
+    Materiais selecionam imagens por parede. wall_texture fornece a imagem geral.
     """
     session = None
     if player is not None:
@@ -40,6 +42,7 @@ def run(
             movement_config=movement_config,
             field_of_view=field_of_view,
             wall_texture=wall_texture,
+            materials=materials,
         )
         has_scene = True
     else:
@@ -49,6 +52,8 @@ def run(
             )
         if wall_texture is not None:
             raise ValueError("A textura de parede exige jogador.")
+        if materials is not None:
+            raise ValueError("Os materiais da cena exigem jogador.")
         scene_values = (world, origin, camera)
         has_scene = all(value is not None for value in scene_values)
         if any(value is not None for value in scene_values) and not has_scene:

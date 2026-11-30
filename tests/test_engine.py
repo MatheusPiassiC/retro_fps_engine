@@ -3,7 +3,7 @@
 import pygame
 import pytest
 
-from retro_fps import engine, renderer
+from retro_fps import SceneMaterials, engine, renderer
 from retro_fps.camera import Camera
 from retro_fps.config import RenderConfig, WindowConfig
 from retro_fps.renderer import CEILING_COLOR, FLOOR_COLOR
@@ -78,6 +78,7 @@ def test_frame_presentation_and_exit(
         {"world": World([[0]]), "camera": Camera(0)},
         {"render_config": RenderConfig()},
         {"wall_texture": pygame.Surface((1, 1))},
+        {"materials": SceneMaterials()},
     ],
 )
 def test_incomplete_scene_is_rejected_before_display(monkeypatch, kwargs):
@@ -147,9 +148,9 @@ def test_mobile_scene_updates_from_held_keys_then_stops_on_release(
             bool, {pygame.K_w: len(frames) < 2, pygame.K_RIGHT: len(frames) < 2}
         )
 
-    def render(surface, world, origin, camera, *, wall_texture=None):
+    def render(surface, world, origin, camera, **options):
         frames.append((origin, camera.angle, camera.field_of_view))
-        original_render(surface, world, origin, camera, wall_texture=wall_texture)
+        original_render(surface, world, origin, camera, **options)
 
     def flip():
         if len(frames) == 3:
@@ -277,7 +278,7 @@ def test_diagonal_keys_feed_camera_without_changing_angle(dummy_display, monkeyp
     def keys():
         return defaultdict(bool, {pygame.K_w: not frames, pygame.K_d: not frames})
 
-    def render(surface, world, origin, camera, *, wall_texture=None):
+    def render(surface, world, origin, camera, **options):
         frames.append((origin, camera.angle))
 
     def flip():
@@ -320,9 +321,9 @@ def test_loop_applies_time_limit_and_wall_collision(dummy_display, monkeypatch):
     frames = []
     original = renderer.render_scene
 
-    def render(surface, world, origin, camera, *, wall_texture=None):
+    def render(surface, world, origin, camera, **options):
         frames.append(origin)
-        original(surface, world, origin, camera, wall_texture=wall_texture)
+        original(surface, world, origin, camera, **options)
 
     def flip():
         pygame.event.post(pygame.event.Event(pygame.QUIT))

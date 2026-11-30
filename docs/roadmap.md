@@ -6,7 +6,7 @@ Este planejamento organiza um projeto universitário de aprendizagem. Não press
 
 A referência conceitual é Wolfenstein 3D: mundo em grade, paredes verticais e exploração em primeira pessoa. A entrega mínima é uma engine reutilizável com uma demonstração de navegação. Objetivos, combate e reprodução completa do jogo de referência não são obrigatórios.
 
-Não há datas ou estimativas de horas neste planejamento. O avanço depende das evidências de conclusão. M0 a M6 estão concluídos no ambiente atual. M7 planeja os materiais de parede, piso e teto. M8 e M9 são propostas de expansão, e M10 concentra a entrega acadêmica.
+Não há datas ou estimativas de horas neste planejamento. O avanço depende das evidências de conclusão. M0 a M6 estão concluídos no ambiente atual. M7 está em andamento com os materiais de parede, piso e teto. M8 e M9 são propostas de expansão, e M10 concentra a entrega acadêmica.
 
 O ciclo de trabalho será: entender uma ideia, especificar uma pequena mudança, implementar, verificar, explicar o resultado e atualizar a documentação. Esse uso de especificações será leve e incremental.
 
@@ -41,7 +41,7 @@ Minimapa, editor visual e novos tipos de arma ou inimigo ficam como opções par
 | M4 | Dois mapas externos carregados e exploráveis | M3 | Obrigatória | Concluído (tag `M4`) |
 | M5 | Aplicação externa usando a engine | M4 | Obrigatória | Concluído |
 | M6 | Sala e corredor com paredes texturizadas | M5 | Extensão escolhida | Concluído |
-| M7 | Materiais variados no mesmo mapa, com piso e teto texturizados | M6 | Extensão escolhida | Proposta |
+| M7 | Materiais variados no mesmo mapa, com piso e teto texturizados | M6 | Extensão escolhida | Em andamento |
 | M8 | Alvo parado em perspectiva, com oclusão e indicador de vida | M6 | Opcional | Proposta |
 | M9 | Fase original com inimigos, chave, porta, saída e giro pelo mouse | M8 | Opcional | Proposta |
 | M10 | Entrega validada, documentada e explicável | M6, M7 e extensões opcionais escolhidas | Obrigatória | Pendente |
@@ -190,9 +190,9 @@ A entrega é explorar a sala e o corredor com paredes texturizadas. A textura de
 
 O desenvolvedor aprovou a conferência visual dos dois mapas e integrou M6-4 à `main`. O registro reúne a validação automatizada e a medição de desempenho. [Resultados de M6-4](validacao.md#37-m6-4--navegação-texturizada-e-desempenho)
 
-## 11. M7 — Materiais e texturas de parede, piso e teto (proposta)
+## 11. M7 — Materiais e texturas de parede, piso e teto
 
-Um material identifica a imagem usada por uma superfície. A cena pode combinar paredes de tijolo e pedra e definir materiais próprios para o piso e o teto de cada área. A aplicação fornece as imagens, enquanto a grade continua sendo a referência para a geometria e as colisões.
+Um material identifica a imagem usada por uma superfície. M7-1 e M7-2 implementam texturas diferentes por parede ou face na mesma cena. A demonstração lê as associações em um TOML complementar e entrega as imagens à engine. A grade continua sendo a referência para a geometria e as colisões. A projeção do piso e do teto está prevista em M7-3 e M7-4. [Validação de M7-1 e M7-2](validacao.md#38-m7-1-e-m7-2--materiais-de-parede)
 
 Para desenhar um pixel abaixo do horizonte, o raio da câmera encontra o plano do piso. Se o ponto estiver em `(2.25, 3.5)`, a célula `(2, 3)` fornece o material. Dentro dessa célula, os deslocamentos em `x` e `y` são `0.25` e `0.5`. Em uma textura de 4 × 4 orientada pelos eixos da grade, isso corresponde à coluna 1 e à linha 2, contando a partir de zero. Acima do horizonte, o cálculo usa o plano do teto.
 
@@ -270,4 +270,4 @@ O marco só muda para concluído após a execução das verificações e a expli
 | Desempenho insuficiente | Medir e reduzir resolução interna antes de otimizar a matemática ou adotar bibliotecas |
 | Acúmulo de código incompreendido | Diminuir a tarefa e explicar o componente antes de prosseguir |
 
-O próximo passo é M7-1, que define como a cena associa materiais às superfícies. A medição de M6-4 servirá de referência para M7.
+Após a integração de M7-1 e M7-2, o próximo passo é M7-3, a projeção do piso. A medição de M6-4 servirá de referência para M7.
