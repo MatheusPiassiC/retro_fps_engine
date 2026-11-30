@@ -323,7 +323,7 @@ A sala temporária e o corredor de estudo continuam usados nos testes anteriores
 
 `retro_fps` exporta `World`, `MapData`, `MapLoadError`, `load_map` e `parse_map` para obter e consultar o cenário, `PlayerState` e `MovementCommand` para estado e entrada lógica, `MovementConfig`, `WindowConfig` e `RenderConfig` para configuração e `Session` para controlar a exploração. `run()` fica em `retro_fps.engine`, onde estão o teclado e a janela. Os exemplos de chamada estão no [README](../README.md#sessão-controlada-pela-aplicação--m5-1-e-m5-2).
 
-`Session(world, player, *, movement_config=None, field_of_view=None, wall_texture=None)` recebe o mundo e o estado inicial. Por padrão, usa `MovementConfig()` e campo de visão horizontal de `pi/3` radianos. Valida o campo de visão e o espaço para o círculo inicial na construção. `player` dá acesso ao estado imutável atual. A opção de textura foi acrescentada em M6-2 e está descrita na seção 31.
+`Session(world, player, *, movement_config=None, field_of_view=None, wall_texture=None, materials=None)` recebe o mundo e o estado inicial. Por padrão, usa `MovementConfig()` e campo de visão horizontal de `pi/3` radianos. Valida o campo de visão e o espaço para o círculo inicial na construção. `player` dá acesso ao estado imutável atual. As opções de textura e materiais estão descritas nas seções 31 e 32.
 
 `update(command, delta_time)` recebe um `MovementCommand` e tempo finito e não negativo em segundos. Devolve o novo `PlayerState`, que passa a ser o estado atual. Em caso de erro, o estado anterior fica disponível. A atualização segue o limite de 0,1 segundo e as regras de colisão da seção 24.
 
@@ -349,4 +349,15 @@ Quando se olha de frente para a parede, o índice da textura cresce da esquerda 
 
 Cada face de uma célula recebe uma cópia da imagem inteira. Para a linha `y` da tela, o renderizador mede o deslocamento do centro do pixel em relação ao centro da projeção, `y + 0.5 - screen_height / 2`. Multiplica esse deslocamento por `texture_height / projected_height` e soma `texture_height / 2` para chegar à linha da textura. A amostra usa o índice arredondado para baixo, limitado às linhas da imagem. `wall_span` delimita o que se desenha, e a altura projetada completa determina a escala. O renderizador preenche de uma vez cada trecho de linhas consecutivas que amostram a mesma linha da textura.
 
-A aplicação escolhe a imagem e fornece uma única `pygame.Surface` por sessão. A construção da sessão valida o tipo (`TypeError`) e as dimensões positivas (`ValueError`) sem inicializar o display. `run(..., player=..., wall_texture=...)` encaminha a imagem à sessão móvel antes de abrir a janela. `run()` com textura exige `player`. O desenho usa as cores RGB da imagem em paredes opacas. Com `wall_texture=None`, o renderizador usa as cores sólidas por lado.
+A opção `wall_texture` recebe a `pygame.Surface` que a aplicação escolhe como imagem geral da sessão. A construção da sessão valida o tipo (`TypeError`) e as dimensões positivas (`ValueError`) sem inicializar o display. `run(..., player=..., wall_texture=...)` encaminha a imagem à sessão móvel antes de abrir a janela. `run()` com textura exige `player`. O desenho usa as cores RGB da imagem em paredes opacas. O padrão de M6 com `wall_texture=None` usa as cores sólidas por lado.
+
+
+## 32. Materiais de parede implementados em M7-1 e M7-2
+
+`SceneMaterials(walls=..., wall_faces=...)` está na API pública. `walls` associa `(x, y)` a uma superfície Pygame e `wall_faces` associa `(x, y, face)` a uma superfície. As tabelas têm padrão vazio e são copiadas na construção. As imagens fornecidas são reaproveitadas. `validate_for(world)` verifica chaves, coordenadas, paredes, faces e dimensões.
+
+`Session(..., materials=...)` valida as associações na construção. O modo móvel de `run()` encaminha a opção antes de inicializar o display. Para cada impacto, a ordem é textura da face, textura da célula, `wall_texture` da sessão e cor sólida por eixo. A coluna e o recorte de M6 usam as dimensões da imagem escolhida.
+
+`wall_face(hit, direction)` usa o eixo atingido e o sinal da direção. Em `x`, um raio para leste entra pela face `west` e um para oeste pela `east`. Em `y`, um raio para sul entra pela face `north` e um para norte pela `south`. O DDA continua informando o eixo do impacto também nos cantos. A grade e as colisões consultam a geometria do `.map`.
+
+A aplicação de exploração aceita `--materials ARQUIVO` e lê o TOML com `tomllib` depois de validar a geometria. Ela resolve os nomes de material para superfícies, reutiliza imagens carregadas pelo mesmo caminho resolvido e passa as associações à engine. Entradas inválidas, referências desconhecidas e atribuições repetidas ao mesmo destino geram um diagnóstico com o caminho e código 2 antes da janela. [Configuração da demonstração](../examples/exploration/README.md#materiais-de-parede--m7-1-e-m7-2)
