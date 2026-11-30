@@ -88,7 +88,7 @@ A pasta `tests/` contém os primeiros testes comportamentais, introduzidos em M1
 
 As instruções de instalação com essas versões estão no README. O arquivo de versões é uma fotografia do ambiente existente; não fixa o interpretador, o sistema operacional ou todas as ferramentas de construção do pacote.
 
-**Limitações:** por decisão do desenvolvedor, não foi criada outra `.venv` nem repetida a instalação em ambiente novo nesta tarefa. A conferência de versões não comprova compatibilidade com outras máquinas ou funcionamento da engine. Não foram executados pytest, Ruff ou `pip check` nesta atualização documental, e não são atribuídos resultados a esses comandos neste registro. A repetição da instalação em ambiente limpo segue prevista na consolidação acadêmica de M9.
+**Limitações:** por decisão do desenvolvedor, não foi criada outra `.venv` nem repetida a instalação em ambiente novo nesta tarefa. A conferência de versões não comprova compatibilidade com outras máquinas ou funcionamento da engine. Não foram executados pytest, Ruff ou `pip check` nesta atualização documental, e não são atribuídos resultados a esses comandos neste registro. A repetição da instalação em ambiente limpo segue prevista na consolidação acadêmica de M10.
 
 ## 8. M0-3 — Ciclo inicial da janela
 
@@ -596,3 +596,4 @@ PY
 - **Execução.** `room.map` e `corridor.map` foram executados nos dois perfis com e sem imagem, totalizando oito casos com o driver `dummy`. Os casos com imagem usam um caminho relativo com espaços a partir de outro diretório. Os testes conferem a cor no quadro apresentado, a ampliação e as faixas pretas, além da saída por evento ou Escape.
 - **Falhas.** Um arquivo ausente e um PNG inválido geram o caminho da imagem e código 2 antes da janela. A ajuda lista `--texture`. Um mapa inválido com a opção de textura termina com o erro do mapa antes de importar Pygame.
 - **Resultado.** 533 testes aprovados, além de Ruff, formatação e `git diff --check`. Os comandos usam a imagem original incluída no repositório. [Demonstração com textura](../examples/exploration/README.md#textura-de-parede--m6-3)
+- **Integração.** O desenvolvedor confirmou que a demonstração funcionou e integrou a entrega à `main` em `d2d56bd`. [PR #23](https://github.com/MatheusPiassiC/retro_fps_engine/pull/23)

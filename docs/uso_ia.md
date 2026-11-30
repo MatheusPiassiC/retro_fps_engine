@@ -382,3 +382,12 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Pedido e decisão.** O desenvolvedor pediu a continuação após integrar o PR #22. A demonstração passou a receber o caminho da imagem em `--texture`. A imagem de faixas do roteiro anterior foi incluída como PNG para executar a conferência em um comando por mapa.
 - **Contribuição.** A IA integrou o carregamento da imagem à aplicação, tratou falhas antes da janela, criou o PNG original e testou a cor apresentada pela CLI nos dois mapas.
 - **Verificação.** 533 testes aprovados, além de Ruff, formatação e verificação do diff. Os casos e a conta do pixel central estão no [registro de validação](validacao.md#36-m6-3--seleção-de-imagem-na-demonstração).
+
+
+## 42. Registro — Proposta de M7 para materiais de parede, piso e teto
+
+- **Branch.** `docs/m7-1-plan-surface-materials`.
+- **Pedido e decisão.** O desenvolvedor solicitou texturas diferentes no mesmo cenário e incluiu piso e teto na expansão. A projeção dos planos horizontais e a seleção de materiais ficaram em um marco próprio.
+- **Contribuição.** A IA organizou tarefas para o contrato de materiais, a escolha da textura de parede, a projeção de piso e teto e a validação. Acrescentou uma conta de amostragem em uma textura de 4 × 4 que pode ser conferida à mão.
+- **Numeração.** As propostas da seção 39 usavam os códigos M7 para sprites, M8 para a fase original e M9 para a consolidação acadêmica. No roadmap atual, elas correspondem a M8, M9 e M10.
+- **Verificação.** A revisão conferiu a sequência de M0 a M10, as cinco tarefas de M7 e as referências à fase jogável e à entrega acadêmica. Na base integrada, passaram 533 testes, Ruff, formatação e `git diff --check`.
