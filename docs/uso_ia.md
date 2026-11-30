@@ -354,4 +354,4 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Branch.** `test/m5-5-validate-exploration-configurations`.
 - **Contribuição.** A IA executou as quatro combinações de mapa e perfil, conferiu tamanho e conteúdo dos quadros e verificou a saída por eventos Pygame. Também inspecionou quadros capturados em modo `offscreen` e simulou avanço até o bloqueio nas paredes dos dois mapas.
 - **Decisão de execução.** As três entregas foram preparadas em branches locais encadeadas para permitir testar o conjunto enquanto a revisão por PR segue a ordem planejada.
-- **Verificação.** 505 testes aprovados, Ruff, formatação e diff aprovados. Os critérios e as contas estão na seção 34 da [validação](validacao.md). A conferência com teclado e janela pelo desenvolvedor está pendente.
+- **Verificação.** 505 testes aprovados, Ruff, formatação e diff aprovados. O desenvolvedor confirmou que as quatro combinações passaram na conferência visual. Os critérios e as contas estão na seção 34 da [validação](validacao.md).

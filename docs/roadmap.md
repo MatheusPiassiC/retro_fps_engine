@@ -6,7 +6,7 @@ Este planejamento organiza um projeto universitário de aprendizagem. Não press
 
 A referência conceitual é Wolfenstein 3D: mundo em grade, paredes verticais e exploração em primeira pessoa. A entrega mínima é uma engine reutilizável com uma demonstração de navegação. Objetivos, combate e reprodução completa do jogo de referência não são obrigatórios.
 
-Não há datas ou estimativas de horas neste planejamento. O avanço depende das evidências de conclusão. M0 a M4 estão concluídos no ambiente atual, M5 está em validação e M6 e M7 estão pendentes.
+Não há datas ou estimativas de horas neste planejamento. O avanço depende das evidências de conclusão. M0 a M4 estão concluídos no ambiente atual, M5 está em integração e M6 e M7 estão pendentes.
 
 O ciclo de trabalho será: entender uma ideia, especificar uma pequena mudança, implementar, verificar, explicar o resultado e atualizar a documentação. Esse uso de especificações será leve e incremental.
 
@@ -37,7 +37,7 @@ Inimigos, armas, combate e editor visual ficam adiados. Desníveis, mapas origin
 | M2 | Sala em perspectiva com câmera fixa | M1 | Obrigatória | Concluído |
 | M3 | Navegação com colisões no mapa em memória | M2 | Obrigatória | Concluído |
 | M4 | Dois mapas externos carregados e exploráveis | M3 | Obrigatória | Concluído (tag `M4`) |
-| M5 | Aplicação externa usando a engine | M4 | Obrigatória | Em validação |
+| M5 | Aplicação externa usando a engine | M4 | Obrigatória | Em integração |
 | M6 | Entrega validada, documentada e explicável | M5 | Obrigatória | Pendente |
 | M7 | Uma extensão escolhida e validada | M6 | Opcional | Pendente |
 
@@ -158,9 +158,9 @@ Testes e documentação acompanham cada marco. M6 consolida essas verificações
 2. Permitir que a aplicação forneça comandos e coordene atualização e desenho. Um executor de conveniência pode manter o loop para o caso simples. **Implementada e testada.**
 3. Implementar `examples/exploration` como aplicação que importa o pacote instalado. **Implementada e testada.**
 4. Manter apresentação de instruções e seleção de cenário no exemplo; manter mecanismos reutilizáveis na engine. **Implementada e testada.**
-5. Executar dois mapas e pelo menos duas configurações sem alterar os arquivos do núcleo. **Automação aprovada. Conferência visual pelo desenvolvedor pendente.**
+5. Executar dois mapas e pelo menos duas configurações sem alterar os arquivos do núcleo. **Automação e conferência visual aprovadas.**
 
-**Estado.** API e controle de sessão implementados em `feat/m5-1-2-expose-session-api`. A demonstração foi implementada em `feat/m5-3-4-add-external-exploration-demo`. A validação automatizada foi executada em `test/m5-5-validate-exploration-configurations`. Evidências nas seções 32 a 34 da [validação](validacao.md). A conclusão do marco depende da conferência visual do desenvolvedor e da integração por PR.
+**Estado.** API e controle de sessão implementados em `feat/m5-1-2-expose-session-api`. A demonstração foi implementada em `feat/m5-3-4-add-external-exploration-demo`. A validação automatizada foi executada em `test/m5-5-validate-exploration-configurations` e o desenvolvedor aprovou a conferência das quatro combinações. Evidências nas seções 32 a 34 da [validação](validacao.md). A integração por PR está em andamento.
 
 **Entrega:** exemplo externo curto com instruções próprias.
 

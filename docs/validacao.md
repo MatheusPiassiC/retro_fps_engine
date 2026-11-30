@@ -521,7 +521,7 @@ O percurso contorna por cima o obstáculo: de (2.5,3.5), norte 1 até (2.5,2.5),
 
 ## 32. M5-1 e M5-2 — API pública e controle da sessão
 
-- **Branch.** `feat/m5-1-2-expose-session-api`, baseada na `main` em `f626cf8`.
+- **Branch.** `feat/m5-1-2-expose-session-api`, baseada na `main` em `f626cf8`. Revisão no [PR #18](https://github.com/MatheusPiassiC/retro_fps_engine/pull/18).
 - **Avanço sem Pygame.** Um processo Python isolado, fora do repositório, carrega `room.map` pela API pública e avança por 0,1 s. A 1 unidade/s para leste, o x deve passar de 2,5 para aproximadamente 2,6. O y e o ângulo se mantêm e o estado inicial do mapa segue disponível. O teste verifica que Pygame não foi importado.
 - **Desenho a partir do estado.** O centro de uma superfície 21 × 21 representa a direção frontal. Da posição inicial da sala, a face leste em x = 4 aparece no centro. Girar por 0,1 s a `5*pi` rad/s dá `pi/2` radianos e mostra a face sul em y = 4, com a cor correspondente. A superfície funciona com o display fechado.
 - **Erros e regressões.** A posição x = 3,75 tem 0,25 unidade de folga até a parede leste. O raio padrão de 0,2 cabe e raio de 0,25 toca a parede, portanto é rejeitado. Campo de visão zero falha na construção. Tempo negativo falha sem substituir o estado atual. Os testes de `run()` continuam cobrindo fundo sólido, cena estática, movimento, visão, colisões, escala e saída.
@@ -544,4 +544,5 @@ O percurso contorna por cima o obstáculo: de (2.5,3.5), norte 1 até (2.5,2.5),
 - **Execução.** Os quatro casos abrem a aplicação com caminhos absolutos a partir de um diretório temporário, desenham com o driver `dummy` e apresentam um quadro. Um evento `QUIT` em `default` ou `KEYDOWN` com Escape em `large` encerra a sessão e libera o display.
 - **Conferência complementar.** Um processo Python isolado executou as mesmas quatro combinações no driver `offscreen`. Os quadros capturados mostraram a parede frontal próxima na sala e a passagem mais profunda no corredor. Em cada execução, 60 passos de avanço de 0,1 s pediram um percurso de 6 unidades a 1 unidade/s. Com raio de 0,2, o centro deve parar antes de x = 3,8 na sala e x = 6,8 no corredor. As posições observadas ficaram abaixo desses limites e o último comando de avanço manteve a posição.
 - **Revisão.** O exemplo importa a API e o executor do pacote. O raycasting, a projeção e as colisões são chamados pela sessão da engine. A validação usa os arquivos dos dois cenários e configurações passadas como argumentos.
-- **Resultado.** 505 testes aprovados. Ruff, formatação e `git diff --check` aprovados. A confirmação do desenvolvedor na janela interativa e a integração por PR estão pendentes. O [roteiro de conferência](../examples/exploration/README.md#conferência-de-m5-5) reúne os comandos e os resultados esperados.
+- **Conferência visual.** O desenvolvedor respondeu “As quatro combinações estão aprovadas” à conferência de teclado e janela. O [roteiro](../examples/exploration/README.md#conferência-de-m5-5) reúne os comandos e os resultados esperados.
+- **Resultado.** 505 testes aprovados. Ruff, formatação e `git diff --check` aprovados. A integração por PR está em andamento.
