@@ -26,6 +26,7 @@ retro_fps_engine/
 │   ├── __main__.py
 │   ├── config.py
 │   ├── engine.py
+│   ├── session.py
 │   ├── world.py
 │   ├── player.py
 │   ├── collision.py
@@ -50,7 +51,8 @@ retro_fps_engine/
 | `collision` | Validar volume e resolver deslocamento contra a grade | Sem desenhar ou decidir objetivos |
 | `raycasting` | Percorrer grade e retornar impactos por raio | Sem dependência de Pygame |
 | `renderer` | Converter impactos em colunas e apresentar piso e teto | Sem alterar o mundo ou o jogador |
-| `engine` | Coordenar sessão, entrada, atualização, desenho e encerramento | Sem inventário, chave ou vitória |
+| `session` | Guardar o estado móvel e oferecer atualização e desenho sob demanda | A aplicação decide quando chamar cada operação |
+| `engine` | Executar o loop de conveniência, com teclado, janela e encerramento | Usa a sessão no modo móvel |
 | `examples/exploration` | Configurar e executar a demonstração usando a API pública | Sem duplicar algoritmos do núcleo |
 
 Dependências seguem a direção dos mecanismos básicos: o coordenador usa os componentes; mundo e geometria não importam o coordenador nem os exemplos. Pygame fica concentrado na coordenação de entrada/apresentação e no renderizador.
@@ -63,7 +65,7 @@ Dependências seguem a direção dos mecanismos básicos: o coordenador usa os c
 - **Comando de movimento:** avanço e giro, independentes das teclas físicas. O adaptador de entrada traduz teclado em comandos; testes e outros jogos podem fornecer comandos diretamente.
 - **Impacto de raio:** célula atingida, lado atingido e parâmetro de distância. Sua unidade deve ser documentada; a distância perpendicular depende da convenção da direção do raio.
 - **Configuração:** resolução, campo de visão, velocidades e volume do jogador definidos explicitamente e validados antes da sessão.
-- **Sessão:** a aplicação fornece mundo, início e configuração; pode solicitar atualização e desenho e controlar seu ciclo de vida. Um executor simples poderá cuidar do loop para a demonstração.
+- **Sessão (implementada em M5-1 e M5-2)**. A aplicação fornece mundo, início e configuração e chama atualização e desenho. O executor de conveniência pode cuidar do loop. Contrato na seção 29.
 
 Os nomes e assinaturas serão definidos em cada marco, quando houver informação suficiente. A API pública só deverá ser exportada por `__init__.py` quando estiver implementada e testada.
 
@@ -85,24 +87,26 @@ A comprovação mínima de reutilização será o exemplo externo importar o pac
 
 A proposta adota uma **arquitetura modular em um único processo, com separação entre núcleo computacional e infraestrutura de entrada e apresentação**. O pacote é uma biblioteca; a demonstração é uma aplicação cliente dessa biblioteca. Os limites são mantidos por módulos e contratos, sem serviços separados ou comunicação de rede.
 
-Uma arquitetura descreve as partes principais, suas responsabilidades e as dependências permitidas. Um padrão de projeto resolve um problema mais localizado. Ter um arquivo por responsabilidade ajuda, mas os limites só existirão de fato se as dependências e o comportamento os respeitarem. Atualmente temos o ciclo inicial de janela e o mundo independente de Pygame; as relações com os demais componentes geométricos ainda aguardam implementação.
+Uma arquitetura descreve as partes principais, suas responsabilidades e as dependências permitidas. Um padrão de projeto resolve um problema mais localizado. A sessão implementada usa os componentes de movimento e desenho, e o executor usa a sessão para apresentar o modo móvel.
 
 ### Organização lógica e dependências
 
 ```mermaid
 flowchart TD
-    App[Aplicação: exploração ou outro jogo] --> Session[Sessão e coordenação]
+    App[Aplicação] --> Session[Sessão]
+    App --> Run[Executor de conveniência]
     App --> Loader[Carregamento de mapas]
     Loader --> World[Mundo e dados de início]
+    Run --> Session
+    Run --> Input[Entrada Pygame para comandos]
     Session --> Movement[Estado, movimento e colisão]
     Session --> Render[Renderizador Pygame]
-    Session --> Input[Entrada Pygame para comandos]
     Movement --> World
     Render --> Rays[Raycasting]
     Rays --> World
 ```
 
-As setas representam dependência de código planejada, não a ordem de execução. Os blocos são responsabilidades lógicas; não exigem criar um arquivo ou classe para cada um imediatamente.
+As setas indicam dependências de código. A aplicação escolhe o controle direto da sessão ou o executor de conveniência.
 
 O carregador e os adaptadores gráficos ficam nas bordas. Mundo, colisões e raycasting não conhecem arquivos de demonstração, teclas ou janela. A coordenação pode conhecer componentes concretos inicialmente; não estamos prometendo uma infraestrutura gráfica totalmente substituível desde o primeiro marco.
 
@@ -298,7 +302,7 @@ O desenvolvedor confirmou a conferência manual de sala, corredor e obstáculo. 
 
 `parse_map(text, *, movement_config=None, source="<texto>")`, em `retro_fps.map_loader`, analisa texto conforme [formato_mapa.md](formato_mapa.md). Retorna `MapData(world, player)`, imutável, sem janela ou regras de jogo. `MapLoadError(ValueError)` identifica origem, linha e motivo. Sintaxe e mensagens têm testes independentes de Pygame.
 
-Sem configuração explícita, usa `MovementConfig()`; o raio dessa configuração valida o início com a mesma consulta geométrica das colisões. O chamador deve passar a mesma configuração ao executor. A análise normaliza graus por uma volta e converte para radianos ao criar `PlayerState`; o mapa não mantém orientação paralela. Não verifica alcançabilidade de áreas. Os símbolos permanecem no módulo; consolidação de exports públicos segue em M5.
+Sem configuração explícita, usa `MovementConfig()`. O raio dessa configuração valida o início com a mesma consulta geométrica das colisões. O chamador deve passar a mesma configuração à sessão ou ao executor. A análise normaliza graus por uma volta e converte para radianos ao criar `PlayerState`. Não verifica alcançabilidade de áreas. Os símbolos foram incluídos na API pública em M5-1.
 
 
 ## 27. Leitura de arquivo implementada em M4-2/M4-4
@@ -312,4 +316,17 @@ Sem configuração explícita, usa `MovementConfig()`; o raio dessa configuraç�
 
 A demonstração cria uma única `MovementConfig`, carrega o mapa com ela e fornece o mundo, jogador e a mesma configuração a `run`. O import do coordenador gráfico acontece somente após sucesso; ajuda, erros de argumento e erros de mapa não importam Pygame. `MapLoadError` vira diagnóstico via argparse, código 2, sem traceback de mapa. Outros erros inesperados não são ocultados.
 
-A sala temporária e o corredor de estudo continuam usados nos testes anteriores. Os arquivos existentes em `maps/` foram preservados e são usados pela execução real; o corredor externo mede 8 × 5, com obstáculos, diferente do corredor de estudo de 9 × 5. A aplicação externa em `examples/exploration/` e a consolidação da API continuam em M5. Nenhuma regra de jogo foi acrescentada.
+A sala temporária e o corredor de estudo continuam usados nos testes anteriores. Os arquivos em `maps/` são os cenários usados pela execução real. O corredor externo mede 8 × 5 e contém obstáculos. O corredor de estudo mede 9 × 5.
+
+
+## 29. API pública e sessão implementadas em M5-1 e M5-2
+
+`retro_fps` exporta `World`, `MapData`, `MapLoadError`, `load_map` e `parse_map` para obter e consultar o cenário, `PlayerState` e `MovementCommand` para estado e entrada lógica, `MovementConfig`, `WindowConfig` e `RenderConfig` para configuração e `Session` para controlar a exploração. `run()` fica em `retro_fps.engine`, onde estão o teclado e a janela. Os exemplos de chamada estão no [README](../README.md#sessão-controlada-pela-aplicação--m5-1-e-m5-2).
+
+`Session(world, player, *, movement_config=None, field_of_view=None)` recebe o mundo e o estado inicial. Por padrão, usa `MovementConfig()` e campo de visão horizontal de `pi/3` radianos. Valida o campo de visão e o espaço para o círculo inicial na construção. `player` dá acesso ao estado imutável atual.
+
+`update(command, delta_time)` recebe um `MovementCommand` e tempo finito e não negativo em segundos. Devolve o novo `PlayerState`, que passa a ser o estado atual. Em caso de erro, o estado anterior fica disponível. A atualização segue o limite de 0,1 segundo e as regras de colisão da seção 24.
+
+`draw(surface)` desenha o estado atual na superfície Pygame fornecida e retorna `None`. A aplicação pode desenhar desde o início e escolhe quando apresentar o resultado. A sessão importa o renderizador durante o desenho. Importar a API, carregar o mapa, construir a sessão e atualizar são operações independentes de Pygame.
+
+No modo móvel, `run()` cria a sessão antes de inicializar o display e chama `update` e `draw` a cada quadro. O executor cuida dos eventos, do relógio, da ampliação e da apresentação. `WindowConfig` e `RenderConfig` configuram esse executor. No controle direto, as dimensões da superfície fornecida determinam a resolução de desenho.

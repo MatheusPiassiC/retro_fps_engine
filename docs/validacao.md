@@ -517,3 +517,12 @@ O percurso contorna por cima o obstáculo: de (2.5,3.5), norte 1 até (2.5,2.5),
 - **Automação da implementação:** 490 testes aprovados, Ruff, formatação e diff aprovados conforme seções anteriores. Não foram executados novamente testes de comportamento nesta atualização apenas documental.
 - **Conferência do registro:** revisão das referências Git, estados e diff documental. A edição local do desenvolvedor em `maps/room.map` foi preservada fora desta alteração; não se atribui a ela o resultado anterior da suíte.
 - **Conclusão:** M4-1 a M4-6 e M4 concluídos no ambiente atual. O relato de aprendizagem em palavras próprias permanece separado e não foi inventado. M5 ainda não iniciado.
+
+
+## 32. M5-1 e M5-2 — API pública e controle da sessão
+
+- **Branch.** `feat/m5-1-2-expose-session-api`, baseada na `main` em `f626cf8`.
+- **Avanço sem Pygame.** Um processo Python isolado, fora do repositório, carrega `room.map` pela API pública e avança por 0,1 s. A 1 unidade/s para leste, o x deve passar de 2,5 para aproximadamente 2,6. O y e o ângulo se mantêm e o estado inicial do mapa segue disponível. O teste verifica que Pygame não foi importado.
+- **Desenho a partir do estado.** O centro de uma superfície 21 × 21 representa a direção frontal. Da posição inicial da sala, a face leste em x = 4 aparece no centro. Girar por 0,1 s a `5*pi` rad/s dá `pi/2` radianos e mostra a face sul em y = 4, com a cor correspondente. A superfície funciona com o display fechado.
+- **Erros e regressões.** A posição x = 3,75 tem 0,25 unidade de folga até a parede leste. O raio padrão de 0,2 cabe e raio de 0,25 toca a parede, portanto é rejeitado. Campo de visão zero falha na construção. Tempo negativo falha sem substituir o estado atual. Os testes de `run()` continuam cobrindo fundo sólido, cena estática, movimento, visão, colisões, escala e saída.
+- **Resultado.** 495 testes aprovados. Ruff, formatação e `git diff --check` aprovados. A conferência visual da demonstração está prevista em M5-5.

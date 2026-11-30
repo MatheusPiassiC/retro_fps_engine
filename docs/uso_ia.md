@@ -331,3 +331,11 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Branch documental:** `docs/m4-6-record-map-validation`. Edição do desenvolvedor em `maps/room.map` preservada e excluída do commit.
 - **Verificação:** alteração apenas documental, com diff e referências conferidos; 490 testes são a evidência anterior de implementação, sem nova alegação de execução.
 - **Estado:** M4 concluído e aprovado. Nenhuma operação remota ou alteração de tag pela IA nesta atualização; relato de aprendizagem não preenchido em nome do desenvolvedor.
+
+
+## 36. Registro — M5-1 e M5-2: API pública e sessão
+
+- **Branch.** `feat/m5-1-2-expose-session-api`.
+- **Pedido e decisão.** O desenvolvedor solicitou o planejamento do M5 por branches, escolheu `run()` para a demonstração e pediu a explicação do contrato antes de autorizar a implementação. A API documentada oferece controle direto pelo par `update` e `draw`.
+- **Contribuição.** A IA explicou os papéis da aplicação e da engine, implementou a sessão e a reutilizou no modo móvel de `run()`. Os exemplos mostram como a mesma configuração passa pelo carregador e pela sessão.
+- **Verificação.** 495 testes aprovados, incluindo avanço conhecido sem importar Pygame e mudança de face visível após giro de `pi/2` em uma superfície sem janela. Ruff, formatação e diff aprovados. Resultados e contas na seção 32 da [validação](validacao.md).
