@@ -165,6 +165,21 @@ python examples/exploration/main.py maps/corridor.map --profile large
 
 Os perfis, controles e caminhos estão no [README do exemplo](examples/exploration/README.md).
 
+### Textura de parede opcional — M6-1 e M6-2
+
+Carregue a imagem no código da aplicação e forneça a superfície ao criar a sessão. Com `scene` já carregado e um PNG salvo em `assets/textures/wall.png`, use o código abaixo.
+
+```python
+import pygame
+
+from retro_fps import Session
+
+texture = pygame.image.load("assets/textures/wall.png")
+session = Session(scene.world, scene.player, wall_texture=texture)
+```
+
+Para delegar a janela, use `run(world=scene.world, player=scene.player, wall_texture=texture)`. O modo padrão usa cores sólidas. O roteiro de conferência gera uma imagem em memória e pode ser executado com qualquer um dos dois mapas de exemplo. [Conferência visual de M6-1 e M6-2](docs/validacao.md#conferência-visual-com-faixas)
+
 ## Verificação
 
 ```sh

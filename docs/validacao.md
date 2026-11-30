@@ -547,3 +547,42 @@ O percurso contorna por cima o obstáculo: de (2.5,3.5), norte 1 até (2.5,2.5),
 - **Conferência visual.** O desenvolvedor respondeu “As quatro combinações estão aprovadas” à conferência de teclado e janela. O [roteiro](../examples/exploration/README.md#conferência-de-m5-5) reúne os comandos e os resultados esperados.
 - **Resultado.** 505 testes aprovados. Ruff, formatação e `git diff --check` aprovados sobre a base integrada. Os critérios de M5 foram verificados pela API pública, pela execução da demonstração e pela conferência visual aprovada pelo desenvolvedor.
 - **Integração.** O desenvolvedor integrou a validação e o fechamento do M5 à `main` em `0efe6a5`. [PR #20](https://github.com/MatheusPiassiC/retro_fps_engine/pull/20)
+
+
+## 35. M6-1 e M6-2 — Impacto e desenho da textura
+
+- **Branch.** `feat/m6-1-2-render-wall-textures`, criada sobre `cb2a53f` após a integração do roadmap.
+- **Coluna esperada.** De `(2.25, 2.25)`, os raios cardeais encontram as faces em `x = 4`, `x = 1`, `y = 4` e `y = 1`. Todos chegam a um quarto de unidade da extremidade de menor coordenada. Em quatro colunas, isso seleciona o índice 1 para leste e norte. Na ordem invertida `[3, 2, 1, 0]`, a segunda coluna tem índice 2 para oeste e sul. O raio oblíquo que sai de `(2.5, 1.5)` com direção `(2, 1)` cruza `x = 4` quando o parâmetro vale `0.75` e também chega a `y = 2.25`.
+- **Cantos.** O ponto `(1, 1)` está no fim da face vertical da célula `(1, 0)`, na última coluna. Se essa célula estiver livre e o raio entrar por `y` na diagonal `(1, 1)`, o mesmo ponto é o início da face horizontal. Como a leitura para sul é invertida, o teste também espera a última coluna.
+- **Linhas esperadas.** Na sala, a partir de `(3.875, 2.25)` mirando leste, a parede em `x = 4` está a `1/8` de unidade. Para largura interna 1 e visão de 60°, a altura projetada é `4 × √3 ≈ 6,93` pixels. O teste usa oito linhas com cores distintas. Na tela de 10 linhas, espera as oito cores entre uma linha de teto e uma de piso. Na tela de quatro linhas, os centros ficam a `−1,5`, `−0,5`, `0,5` e `1,5` pixel do meio. Cada deslocamento corresponde a cerca de `8 / 6,93` linhas de textura por pixel. Partindo da metade da imagem, os índices são 2, 3, 4 e 5. Para profundidade zero, a altura projetada supera 800 mil pixels e os quatro pixels leem as linhas 3, 3, 4 e 4.
+- **Integração.** `Session.draw()` troca da segunda para a terceira coluna após girar 90° de leste para sul. Com o driver `dummy`, `run()` apresenta a cor de uma textura de um pixel e encerra com um evento de saída. O tipo inválido e as dimensões nulas são rejeitados antes do display. A suíte cobre as cores sólidas e o uso da API de geometria sem carregar Pygame.
+- **Exemplo executado.** Com o driver `dummy`, o roteiro abaixo apresentou um quadro de cada mapa. Na face leste do centro da tela, os pixels amostrados cobriram as quatro faixas em ordem crescente de vermelho. Um evento de saída encerrou cada execução.
+- **Sondagem de desenho.** No início da sala, com imagem interna de 320 × 200 e textura de 64 × 64, limitar o índice uma vez por faixa reduziu a mediana de cerca de 38 ms para 26 ms por chamada a `Session.draw()`. Foram medidas dez chamadas por série. M6-4 fará a comparação com e sem textura durante a navegação nos dois mapas.
+- **Resultado.** 525 testes aprovados. `python -m ruff check .`, `python -m ruff format --check .` e `git diff --check` aprovados. A conferência visual aguarda o desenvolvedor.
+
+### Conferência visual com faixas
+
+Na raiz do repositório, com a `.venv` ativa, execute o exemplo. Ele cria a mesma textura de faixas dos testes e abre o mapa pela API móvel.
+
+```sh
+python - maps/room.map <<'PY'
+import sys
+
+import pygame
+
+from retro_fps import load_map
+from retro_fps.engine import run
+
+texture = pygame.Surface((4, 8))
+for column, red in enumerate((30, 90, 170, 235)):
+    for row, green in enumerate((20, 45, 60, 105, 140, 180, 212, 246)):
+        texture.set_at((column, row), (red, green, 80))
+
+scene = load_map(sys.argv[1])
+run(world=scene.world, player=scene.player, wall_texture=texture)
+PY
+```
+
+1. Olhe de frente para as paredes da sala. Em cada face de célula, as quatro faixas verticais vão da menor à maior intensidade de vermelho, da esquerda para a direita. Elas acompanham a parede quando você gira com as setas ou se desloca com `A` e `D`.
+2. Na posição inicial, as oito faixas horizontais cabem na parede à frente. Avance com `W` até a colisão. O topo e a base saem da tela e a imagem passa a mostrar as faixas do meio. Recue com `S` para ver as faixas das extremidades voltarem.
+3. Feche a janela com `Escape`. Troque `maps/room.map` por `maps/corridor.map` na primeira linha e repita a conferência ao percorrer o corredor.
