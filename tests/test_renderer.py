@@ -140,3 +140,67 @@ def test_wall_texture_draws_rgb_as_opaque():
         surface, create_study_world(), (2.5, 2.5), Camera(0), wall_texture=texture
     )
     assert tuple(surface.get_at((0, 1))) == (200, 30, 55, 255)
+
+
+@pytest.mark.parametrize(
+    "origin, angle, farther_color",
+    [((1.125, 3.5), 0, (123, 45, 67)), ((2.25, 2.375), pi / 2, FLOOR_COLOR)],
+)
+def test_floor_samples_the_same_world_point_from_two_poses(
+    origin, angle, farther_color
+):
+    # Largura 9 com FOV 90 dá escala 4.5. Na linha 4, dois pixels
+    # abaixo do horizonte, a profundidade é 1.125. A coluna central
+    # chega a (2.25, 3.5) a partir das duas origens.
+    texture = pygame.Surface((4, 4), pygame.SRCALPHA)
+    texture.set_at((1, 2), (91, 151, 211, 0))
+    farther = pygame.Surface((1, 1))
+    farther.fill((123, 45, 67))
+    frame = pygame.Surface((9, 5), pygame.SRCALPHA)
+    render_scene(
+        frame,
+        World([[0] * 5 for _ in range(5)]),
+        origin,
+        Camera(angle, pi / 2),
+        materials=SceneMaterials(floors={(2, 3): texture, (3, 3): farther}),
+    )
+
+    assert tuple(frame.get_at((4, 4))) == (91, 151, 211, 255)
+    # Na linha 3, a profundidade dobra. A leste cai em (3, 3);
+    # olhando para sul cai em (2, 4), cujo piso usa a cor de fundo.
+    assert frame.get_at((4, 3))[:3] == farther_color
+    assert frame.get_at((4, 2))[:3] == FLOOR_COLOR
+    assert frame.get_at((4, 1))[:3] == CEILING_COLOR
+
+
+def test_floor_outside_the_grid_uses_the_background_color():
+    frame = pygame.Surface((9, 5))
+    texture = pygame.Surface((1, 1))
+    texture.fill((91, 151, 211))
+    render_scene(
+        frame,
+        World([[0]]),
+        (0.5, 0.5),
+        Camera(0, pi / 2),
+        materials=SceneMaterials(floors={(0, 0): texture}),
+    )
+    # Mesmo na linha mais próxima, x=0.5+1.125 fica fora da única célula.
+    assert frame.get_at((4, 4))[:3] == FLOOR_COLOR
+
+
+def test_wall_hides_the_floor_behind_it():
+    frame = pygame.Surface((9, 9))
+    texture = pygame.Surface((1, 1))
+    texture.fill((91, 151, 211))
+    render_scene(
+        frame,
+        World([[0, 0, 1, 0]]),
+        (0.875, 0.5),
+        Camera(0, pi / 2),
+        materials=SceneMaterials(floors={(1, 0): texture, (3, 0): texture}),
+    )
+    # A parede em x=2 está a 1.125 e projeta 4 pixels em torno do centro.
+    # Na linha 5 o ponto do piso seria x=3.125, coberto pela parede.
+    # Na linha 8 o ponto é x=1.4375, no piso visível à frente da parede.
+    assert frame.get_at((4, 5))[:3] == WALL_X_COLOR
+    assert frame.get_at((4, 8))[:3] == (91, 151, 211)

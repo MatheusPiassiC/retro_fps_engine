@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from retro_fps.camera import Camera
 from retro_fps.collision import can_occupy
-from retro_fps.materials import SceneMaterials, validate_wall_texture
+from retro_fps.materials import SceneMaterials, validate_texture
 from retro_fps.player import (
     MovementCommand,
     MovementConfig,
@@ -42,7 +42,7 @@ class Session:
         if not can_occupy(world, player.position, movement_config.radius):
             raise ValueError("A posição inicial deve acomodar o círculo sem contato.")
         if wall_texture is not None:
-            validate_wall_texture(wall_texture)
+            validate_texture(wall_texture)
         if materials is not None:
             if not isinstance(materials, SceneMaterials):
                 raise TypeError(

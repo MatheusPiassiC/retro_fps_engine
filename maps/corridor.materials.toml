@@ -14,3 +14,11 @@ material = "stripes"
 cell = [2, 2]
 face = "north"
 material = "checker"
+
+[[floors]]
+cell = [2, 1]
+material = "checker"
+
+[[floors]]
+cell = [3, 1]
+material = "stripes"

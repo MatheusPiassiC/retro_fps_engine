@@ -74,17 +74,13 @@ def _load_materials(
     with materials_path.open("rb") as file:
         data = tomllib.load(file)
 
-    unknown_sections = data.keys() - {"textures", "walls"}
+    unknown_sections = data.keys() - {"textures", "walls", "floors"}
     if unknown_sections:
         section = min(unknown_sections)
         raise ValueError(f"A seção {section!r} é desconhecida no TOML de materiais.")
     texture_paths = data.get("textures")
     if not isinstance(texture_paths, dict):
         raise TypeError("Defina a tabela [textures] com os caminhos das imagens.")
-    entries = data.get("walls", [])
-    if not isinstance(entries, list):
-        raise TypeError("Use entradas [[walls]] para os materiais de parede.")
-
     textures = {}
     for name, image in texture_paths.items():
         if not name or not isinstance(image, str) or not image:
@@ -97,13 +93,47 @@ def _load_materials(
             example_directory=PROJECT / "assets" / "textures",
         )
 
-    walls = {}
-    wall_faces = {}
+    wall_targets = _read_material_assignments(
+        data.get("walls", []), "walls", textures, allow_face=True
+    )
+    materials = SceneMaterials(
+        walls={
+            target: texture
+            for target, texture in wall_targets.items()
+            if len(target) == 2
+        },
+        wall_faces={
+            target: texture
+            for target, texture in wall_targets.items()
+            if len(target) == 3
+        },
+        floors=_read_material_assignments(data.get("floors", []), "floors", textures),
+    )
+    materials.validate_for(world)
+    return materials
+
+
+def _read_material_assignments(
+    entries: object,
+    section: str,
+    textures: dict[str, Surface],
+    *,
+    allow_face: bool = False,
+) -> dict[tuple, Surface]:
+    if not isinstance(entries, list):
+        raise TypeError(f"Use entradas [[{section}]] para definir materiais.")
+
+    required = {"cell", "material"}
+    allowed = required | {"face"} if allow_face else required
+    assignments = {}
     for index, entry in enumerate(entries, start=1):
-        if not isinstance(entry, dict) or not (
-            {"cell", "material"} <= entry.keys() <= {"cell", "material", "face"}
-        ):
-            raise ValueError(f"A entrada {index} de [[walls]] exige cell e material.")
+        if not isinstance(entry, dict) or not (required <= entry.keys() <= allowed):
+            fields = (
+                "cell e material, com face opcional"
+                if allow_face
+                else "somente cell e material"
+            )
+            raise ValueError(f"A entrada {index} de [[{section}]] exige {fields}.")
         cell = entry["cell"]
         if (
             not isinstance(cell, list)
@@ -117,7 +147,6 @@ def _load_materials(
         if not isinstance(name, str) or name not in textures:
             raise ValueError(f"O material {name!r} da entrada {index} é desconhecido.")
         target = tuple(cell)
-        assignments = walls
         if "face" in entry:
             face = entry["face"]
             if not isinstance(face, str):
@@ -125,14 +154,10 @@ def _load_materials(
                     f"O campo face da entrada {index} exige um nome de face."
                 )
             target = (*target, face)
-            assignments = wall_faces
         if target in assignments:
-            raise ValueError(f"Material de parede repetido para {target}.")
+            raise ValueError(f"Material repetido para {target} em [[{section}]].")
         assignments[target] = textures[name]
-
-    materials = SceneMaterials(walls=walls, wall_faces=wall_faces)
-    materials.validate_for(world)
-    return materials
+    return assignments
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -162,7 +187,7 @@ def main(argv: list[str] | None = None) -> None:
         "--materials",
         type=Path,
         metavar="ARQUIVO",
-        help="caminho do TOML de materiais por célula e face.",
+        help="caminho do TOML de materiais de parede e piso.",
     )
     args = parser.parse_args(argv)
 

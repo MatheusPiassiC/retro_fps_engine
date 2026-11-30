@@ -192,7 +192,7 @@ O desenvolvedor aprovou a conferência visual dos dois mapas e integrou M6-4 à 
 
 ## 11. M7 — Materiais e texturas de parede, piso e teto
 
-Um material identifica a imagem usada por uma superfície. M7-1 e M7-2 implementam texturas diferentes por parede ou face na mesma cena. A demonstração lê as associações em um TOML complementar e entrega as imagens à engine. A grade continua sendo a referência para a geometria e as colisões. A projeção do piso e do teto está prevista em M7-3 e M7-4. [Validação de M7-1 e M7-2](validacao.md#38-m7-1-e-m7-2--materiais-de-parede)
+Um material identifica a imagem usada por uma superfície. M7-1 e M7-2 integram texturas por parede ou face na mesma cena. M7-3 acrescenta texturas ao piso de células livres, e a projeção do teto está prevista em M7-4. A demonstração lê as associações em um TOML complementar e entrega as imagens à engine. A grade continua sendo a referência para a geometria e as colisões. [Validação do piso](validacao.md#39-m7-3--projeção-e-materiais-do-piso)
 
 Para desenhar um pixel abaixo do horizonte, o raio da câmera encontra o plano do piso. Se o ponto estiver em `(2.25, 3.5)`, a célula `(2, 3)` fornece o material. Dentro dessa célula, os deslocamentos em `x` e `y` são `0.25` e `0.5`. Em uma textura de 4 × 4 orientada pelos eixos da grade, isso corresponde à coluna 1 e à linha 2, contando a partir de zero. Acima do horizonte, o cálculo usa o plano do teto.
 
@@ -270,4 +270,4 @@ O marco só muda para concluído após a execução das verificações e a expli
 | Desempenho insuficiente | Medir e reduzir resolução interna antes de otimizar a matemática ou adotar bibliotecas |
 | Acúmulo de código incompreendido | Diminuir a tarefa e explicar o componente antes de prosseguir |
 
-Após a integração de M7-1 e M7-2, o próximo passo é M7-3, a projeção do piso. A medição de M6-4 servirá de referência para M7.
+Após a integração de M7-3, o próximo passo é M7-4, a projeção do teto. A medição de M6-4 servirá de referência para M7.

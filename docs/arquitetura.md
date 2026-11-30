@@ -363,3 +363,12 @@ A opção `wall_texture` recebe a `pygame.Surface` que a aplicação escolhe com
 A aplicação de exploração aceita `--materials ARQUIVO` e lê o TOML com `tomllib` depois de validar a geometria. Ela resolve os nomes de material para superfícies, reutiliza imagens carregadas pelo mesmo caminho resolvido e passa as associações à engine. Entradas inválidas, referências desconhecidas e atribuições repetidas ao mesmo destino geram um diagnóstico com o caminho e código 2 antes da janela. [Configuração da demonstração](../examples/exploration/README.md#materiais-de-parede--m7-1-e-m7-2)
 
 Antes de abrir o TOML e suas imagens, a demonstração resolve o caminho e compara seus componentes com os diretórios permitidos. O diretório de execução serve como base para os dois tipos de arquivo. Para os recursos incluídos no repositório, a base adicional é `maps/` para o TOML e `assets/textures/` para as imagens. A leitura usa o caminho conferido.
+
+
+## 33. Texturas de piso implementadas em M7-3
+
+`SceneMaterials(floors=...)` associa `(x, y)` de uma célula livre a uma superfície Pygame de dimensões positivas. A coleção tem padrão vazio e é copiada na construção. A demonstração converte entradas `[[floors]]` do TOML em associações de piso com o mesmo catálogo de imagens das paredes.
+
+A câmera está a meia unidade do piso. A escala horizontal da projeção é a altura de uma parede unitária à profundidade 1. Abaixo do horizonte, `plane_row_depth` divide metade dessa escala pela distância entre o centro do pixel e o horizonte. A profundidade obtida vale para toda a linha. Para encontrar o ponto do piso, o renderizador multiplica a direção de cada raio de coluna por essa profundidade e soma a posição da câmera.
+
+O piso matemático de cada coordenada dá a célula. A parte restante em `x` seleciona a coluna da imagem e a parte restante em `y` seleciona sua linha. O renderizador usa as próprias dimensões da imagem e amostra RGB opaco. O desenho do piso começa abaixo da parte de cada coluna coberta pela parede. Onde o plano fica visível, pontos no horizonte, fora da grade ou sem material usam a cor de fundo de M6.

@@ -48,6 +48,18 @@ Coloque o TOML no diretório de execução, em um subdiretório dele ou na pasta
 
 `--texture` pode ser usado junto para definir a imagem geral onde o TOML não atribui material. Com as duas opções omitidas, a demonstração usa cores sólidas.
 
+## Piso por célula — M7-3
+
+Use o mesmo comando do corredor. No centro da passagem, o piso quadriculado aparece mais perto e o piso de faixas aparece logo à frente dele. Avance, recue e gire para conferir se a transição acompanha a posição das células no mapa. Em regiões sem material, o piso usa a cor sólida.
+
+Cada entrada `[[floors]]` associa uma célula livre a um nome da tabela `[textures]`. A escolha vale para todo o piso dessa célula.
+
+```toml
+[[floors]]
+cell = [2, 1]
+material = "checker"
+```
+
 ## Controles
 
 - `W` e `S` avançam e recuam.
