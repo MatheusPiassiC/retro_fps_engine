@@ -20,11 +20,13 @@ def run(
     player: PlayerState | None = None,
     movement_config: MovementConfig | None = None,
     field_of_view: float | None = None,
+    wall_texture: pygame.Surface | None = None,
 ) -> None:
     """Apresente cena estática, movimento com colisões ou fundo sólido.
 
     No modo móvel, forneça mundo e jogador; origem e câmera são derivadas
     do estado a cada quadro. O círculo inicial deve caber sem contato.
+    Use wall_texture para fornecer uma imagem de parede à sessão móvel.
     """
     session = None
     if player is not None:
@@ -37,6 +39,7 @@ def run(
             player,
             movement_config=movement_config,
             field_of_view=field_of_view,
+            wall_texture=wall_texture,
         )
         has_scene = True
     else:
@@ -44,6 +47,8 @@ def run(
             raise ValueError(
                 "Configuração de movimento e campo de visão exigem jogador."
             )
+        if wall_texture is not None:
+            raise ValueError("A textura de parede exige jogador.")
         scene_values = (world, origin, camera)
         has_scene = all(value is not None for value in scene_values)
         if any(value is not None for value in scene_values) and not has_scene:

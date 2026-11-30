@@ -40,7 +40,7 @@ Minimapa, editor visual e novos tipos de arma ou inimigo ficam como opções par
 | M3 | Navegação com colisões no mapa em memória | M2 | Obrigatória | Concluído |
 | M4 | Dois mapas externos carregados e exploráveis | M3 | Obrigatória | Concluído (tag `M4`) |
 | M5 | Aplicação externa usando a engine | M4 | Obrigatória | Concluído |
-| M6 | Sala e corredor com paredes texturizadas | M5 | Extensão escolhida | Pendente |
+| M6 | Sala e corredor com paredes texturizadas | M5 | Extensão escolhida | Em andamento |
 | M7 | Alvo parado em perspectiva, com oclusão e indicador de vida | M6 | Opcional | Proposta |
 | M8 | Fase original com inimigos, chave, porta, saída e giro pelo mouse | M7 | Opcional | Proposta |
 | M9 | Entrega validada, documentada e explicável | M6 e extensões escolhidas | Obrigatória | Pendente |
@@ -174,7 +174,7 @@ Testes e documentação acompanham cada marco. M9 reúne essas evidências para 
 
 ## 10. M6 — Paredes texturizadas
 
-O marco ensina como localizar o ponto atingido por um raio na face da parede e transformar esse ponto em uma coluna da textura. A primeira versão prevê uma textura opcional por sessão, fornecida pela aplicação. Os mapas atuais descrevem a grade e a posição inicial, e a aplicação escolhe a imagem das paredes.
+O marco ensina como localizar o ponto atingido por um raio na face da parede e transformar esse ponto em uma coluna da textura. M6-1 e M6-2 estão implementados na API da sessão, com testes automatizados e conferência visual pendente. A aplicação fornece uma textura opcional para as paredes. Os mapas descrevem a grade e a posição inicial.
 
 Se o raio bate em `(4, 2.25)` na face que vai de `y = 2` a `y = 3`, o impacto está a um quarto da largura da face. Em uma imagem de quatro colunas, isso corresponde à coluna de índice 1 no sentido crescente da face. Uma textura com faixas de cores distintas facilita conferir a orientação das quatro faces.
 
@@ -251,4 +251,4 @@ O marco só muda para concluído após a execução das verificações e a expli
 | Desempenho insuficiente | Medir e reduzir resolução interna antes de otimizar a matemática ou adotar bibliotecas |
 | Acúmulo de código incompreendido | Diminuir a tarefa e explicar o componente antes de prosseguir |
 
-O próximo passo de implementação é M6-1, começando pela posição do impacto e pelo sentido de leitura de uma face. As extensões propostas para M7 e M8 podem ser revisadas a partir dos resultados de M6.
+Após a integração de M6-1 e M6-2, o próximo passo é M6-3, a seleção da imagem pela demonstração. As extensões propostas para M7 e M8 podem ser revisadas a partir dos resultados de M6.

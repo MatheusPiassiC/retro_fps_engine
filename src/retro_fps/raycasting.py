@@ -92,3 +92,26 @@ def cast_ray(
             return RayHit(cell_x, cell_y, side, parameter)
 
     raise RuntimeError("O percurso do raio excedeu o limite de avanços da grade.")
+
+
+def wall_texture_column(
+    hit: RayHit,
+    origin: tuple[float, float],
+    direction: tuple[float, float],
+    texture_width: int,
+) -> int:
+    """Localize a coluna da textura, lida da esquerda para a direita da face.
+
+    Use a origem e a direção que produziram o impacto e uma largura positiva.
+    Com y crescente para baixo, a direita aponta para +y ao olhar para leste
+    e para +x ao olhar para norte.
+    """
+    if hit.side == "x":
+        offset = origin[1] + hit.parameter * direction[1] - hit.cell_y
+        reverse = direction[0] < 0
+    else:
+        offset = origin[0] + hit.parameter * direction[0] - hit.cell_x
+        reverse = direction[1] > 0
+
+    column = min(max(floor(offset * texture_width), 0), texture_width - 1)
+    return texture_width - 1 - column if reverse else column

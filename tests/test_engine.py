@@ -77,6 +77,7 @@ def test_frame_presentation_and_exit(
         {"camera": Camera(0)},
         {"world": World([[0]]), "camera": Camera(0)},
         {"render_config": RenderConfig()},
+        {"wall_texture": pygame.Surface((1, 1))},
     ],
 )
 def test_incomplete_scene_is_rejected_before_display(monkeypatch, kwargs):
@@ -146,9 +147,9 @@ def test_mobile_scene_updates_from_held_keys_then_stops_on_release(
             bool, {pygame.K_w: len(frames) < 2, pygame.K_RIGHT: len(frames) < 2}
         )
 
-    def render(surface, world, origin, camera):
+    def render(surface, world, origin, camera, *, wall_texture=None):
         frames.append((origin, camera.angle, camera.field_of_view))
-        original_render(surface, world, origin, camera)
+        original_render(surface, world, origin, camera, wall_texture=wall_texture)
 
     def flip():
         if len(frames) == 3:
@@ -178,6 +179,59 @@ def test_mobile_scene_updates_from_held_keys_then_stops_on_release(
     assert all(frame[2] == pi / 2 for frame in frames)
     assert initial == PlayerState((2.5, 2.5), 0)
     assert not pygame.display.get_init()
+
+
+def test_mobile_scene_presents_wall_texture(dummy_display, monkeypatch):
+    from retro_fps.player import PlayerState
+    from retro_fps.study_world import create_study_world
+
+    color = (220, 20, 150)
+    texture = pygame.Surface((1, 1))
+    texture.fill(color)
+    displayed_colors = []
+    original_flip = pygame.display.flip
+
+    def flip():
+        displayed_colors.append(pygame.display.get_surface().get_at((4, 3))[:3])
+        original_flip()
+        pygame.event.post(pygame.event.Event(pygame.QUIT))
+
+    monkeypatch.setattr(pygame.display, "flip", flip)
+    engine.run(
+        config=WindowConfig(width=8, height=6),
+        world=create_study_world(),
+        player=PlayerState((2.5, 2.5), 0),
+        render_config=RenderConfig(internal_width=4, internal_height=3),
+        wall_texture=texture,
+    )
+    # A parede em x=4 cruza a linha central e todos os seus pixels usam a única cor.
+    assert displayed_colors == [color]
+    assert not pygame.display.get_init()
+
+
+@pytest.mark.parametrize(
+    "texture, expected_error",
+    [
+        ("wall.png", TypeError),
+        (pygame.Surface((0, 1)), ValueError),
+        (pygame.Surface((1, 0)), ValueError),
+    ],
+)
+def test_invalid_wall_texture_is_rejected_before_display(
+    monkeypatch, texture, expected_error
+):
+    from retro_fps.player import PlayerState
+
+    def unexpected_init():
+        pytest.fail("A textura inválida deve ser rejeitada antes de iniciar o display.")
+
+    monkeypatch.setattr(pygame.display, "init", unexpected_init)
+    with pytest.raises(expected_error, match="textura de parede"):
+        engine.run(
+            world=World([[0]]),
+            player=PlayerState((0.5, 0.5), 0),
+            wall_texture=texture,
+        )
 
 
 @pytest.mark.parametrize(
@@ -223,7 +277,7 @@ def test_diagonal_keys_feed_camera_without_changing_angle(dummy_display, monkeyp
     def keys():
         return defaultdict(bool, {pygame.K_w: not frames, pygame.K_d: not frames})
 
-    def render(surface, world, origin, camera):
+    def render(surface, world, origin, camera, *, wall_texture=None):
         frames.append((origin, camera.angle))
 
     def flip():
@@ -266,9 +320,9 @@ def test_loop_applies_time_limit_and_wall_collision(dummy_display, monkeypatch):
     frames = []
     original = renderer.render_scene
 
-    def render(surface, world, origin, camera):
+    def render(surface, world, origin, camera, *, wall_texture=None):
         frames.append(origin)
-        original(surface, world, origin, camera)
+        original(surface, world, origin, camera, wall_texture=wall_texture)
 
     def flip():
         pygame.event.post(pygame.event.Event(pygame.QUIT))

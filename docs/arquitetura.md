@@ -323,11 +323,11 @@ A sala temporária e o corredor de estudo continuam usados nos testes anteriores
 
 `retro_fps` exporta `World`, `MapData`, `MapLoadError`, `load_map` e `parse_map` para obter e consultar o cenário, `PlayerState` e `MovementCommand` para estado e entrada lógica, `MovementConfig`, `WindowConfig` e `RenderConfig` para configuração e `Session` para controlar a exploração. `run()` fica em `retro_fps.engine`, onde estão o teclado e a janela. Os exemplos de chamada estão no [README](../README.md#sessão-controlada-pela-aplicação--m5-1-e-m5-2).
 
-`Session(world, player, *, movement_config=None, field_of_view=None)` recebe o mundo e o estado inicial. Por padrão, usa `MovementConfig()` e campo de visão horizontal de `pi/3` radianos. Valida o campo de visão e o espaço para o círculo inicial na construção. `player` dá acesso ao estado imutável atual.
+`Session(world, player, *, movement_config=None, field_of_view=None, wall_texture=None)` recebe o mundo e o estado inicial. Por padrão, usa `MovementConfig()` e campo de visão horizontal de `pi/3` radianos. Valida o campo de visão e o espaço para o círculo inicial na construção. `player` dá acesso ao estado imutável atual. A opção de textura foi acrescentada em M6-2 e está descrita na seção 31.
 
 `update(command, delta_time)` recebe um `MovementCommand` e tempo finito e não negativo em segundos. Devolve o novo `PlayerState`, que passa a ser o estado atual. Em caso de erro, o estado anterior fica disponível. A atualização segue o limite de 0,1 segundo e as regras de colisão da seção 24.
 
-`draw(surface)` desenha o estado atual na superfície Pygame fornecida e retorna `None`. A aplicação pode desenhar desde o início e escolhe quando apresentar o resultado. A sessão importa o renderizador durante o desenho. Importar a API, carregar o mapa, construir a sessão e atualizar são operações independentes de Pygame.
+`draw(surface)` desenha o estado atual na superfície Pygame fornecida e retorna `None`. A aplicação pode desenhar desde o início e escolhe quando apresentar o resultado. A sessão importa o renderizador durante o desenho. No modo de cor sólida, importar a API, carregar o mapa, construir a sessão e atualizar são operações independentes de Pygame.
 
 No modo móvel, `run()` cria a sessão antes de inicializar o display e chama `update` e `draw` a cada quadro. O executor cuida dos eventos, do relógio, da ampliação e da apresentação. `WindowConfig` e `RenderConfig` configuram esse executor. No controle direto, as dimensões da superfície fornecida determinam a resolução de desenho.
 
@@ -337,3 +337,14 @@ No modo móvel, `run()` cria a sessão antes de inicializar o display e chama `u
 `examples/exploration/main.py` interpreta o caminho e o perfil, usa `load_map` pela API pública e entrega os dados a `retro_fps.engine.run`. Uma única `MovementConfig` determina o volume inicial e o movimento. Os perfis selecionam valores de `WindowConfig` e `RenderConfig`. A ajuda, a seleção de cenário e os perfis pertencem à aplicação. O [README do exemplo](../examples/exploration/README.md) traz os comandos e controles.
 
 O exemplo usa o pacote instalado. Ele pode ser chamado a partir de outro diretório com os caminhos absolutos. A análise dos argumentos e do mapa acontece antes de importar o executor gráfico. `MapLoadError` é apresentado pelo `argparse` com código 2 e o diagnóstico de origem e linha, quando disponíveis.
+
+
+## 31. Texturas de parede implementadas em M6-1 e M6-2
+
+`wall_texture_column(hit, origin, direction, texture_width)` usa o mesmo raio e impacto de `cast_ray`. Em fronteiras verticais, mede a posição em `y` a partir de `cell_y`. Em horizontais, usa `x` e `cell_x`. Multiplica essa posição pela largura da imagem, arredonda para baixo e limita o índice ao intervalo da textura. Nos extremos, usa a coluna mais próxima da borda.
+
+Quando se olha de frente para a parede, o índice da textura cresce da esquerda para a direita. Na grade, isso corresponde a `y` crescente para leste e decrescente para oeste, e a `x` decrescente para sul e crescente para norte. Nos sentidos decrescentes, o índice calculado é espelhado com `texture_width - 1 - column`. O cálculo usa apenas dados geométricos.
+
+Cada face de uma célula recebe uma cópia da imagem inteira. Para a linha `y` da tela, o renderizador mede o deslocamento do centro do pixel em relação ao centro da projeção, `y + 0.5 - screen_height / 2`. Multiplica esse deslocamento por `texture_height / projected_height` e soma `texture_height / 2` para chegar à linha da textura. A amostra usa o índice arredondado para baixo, limitado às linhas da imagem. `wall_span` delimita o que se desenha, e a altura projetada completa determina a escala. O renderizador preenche de uma vez cada trecho de linhas consecutivas que amostram a mesma linha da textura.
+
+A aplicação escolhe a imagem e fornece uma única `pygame.Surface` por sessão. A construção da sessão valida o tipo (`TypeError`) e as dimensões positivas (`ValueError`) sem inicializar o display. `run(..., player=..., wall_texture=...)` encaminha a imagem à sessão móvel antes de abrir a janela. `run()` com textura exige `player`. O desenho usa as cores RGB da imagem em paredes opacas. Com `wall_texture=None`, o renderizador usa as cores sólidas por lado.

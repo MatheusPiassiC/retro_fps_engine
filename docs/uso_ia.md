@@ -366,3 +366,11 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Contribuição.** A IA registrou as tarefas e critérios de M6 com um exemplo numérico de amostragem. Propôs sprites com oclusão em M7, uma fase original em M8 e a consolidação acadêmica em M9. A proposta mantém o desenho e a geometria na engine e as regras da fase na aplicação externa.
 - **Revisão da proposta.** A pedido do desenvolvedor, M7 prevê um alvo parado com um indicador para conferir o dano. A fase jogável de M8 prevê inimigos ativos, um indicador de vida do jogador e giro horizontal pelo mouse.
 - **Verificação.** Revisão das dependências e referências do roadmap. A suíte passou com 505 testes na base integrada de M5. Ruff, formatação e `git diff --check` também passaram.
+
+
+## 40. Registro — M6-1 e M6-2: paredes texturizadas
+
+- **Branch.** `feat/m6-1-2-render-wall-textures`.
+- **Pedido e decisão.** O desenvolvedor solicitou um plano e depois autorizou a implementação conjunta do cálculo do impacto e do desenho com textura opcional por sessão.
+- **Contribuição.** A IA explicou a escolha da coluna nas quatro direções e o recorte pela altura projetada. Implementou a amostragem da imagem, integrou a opção à sessão móvel e preparou testes com faixas produzidas em memória. O agrupamento de linhas iguais reduz chamadas de desenho.
+- **Verificação.** 525 testes passaram, além de Ruff, formatação e verificação do diff. As contas independentes e o exemplo para a conferência do desenvolvedor estão no [registro de validação](validacao.md#35-m6-1-e-m6-2--impacto-e-desenho-da-textura).
