@@ -6,7 +6,7 @@ Este é um projeto universitário de aprendizagem. Não presumir conhecimento pr
 
 ## Escopo e arquitetura
 
-- Seguir `docs/roadmap.md`; M0, M1, M2, M3 e M4 foram concluídos no ambiente atual, com testes e conferência visual confirmada pelo desenvolvedor; M5 permanece pendente.
+- Seguir `docs/roadmap.md`. M0 a M5 foram concluídos no ambiente atual com testes e conferência visual confirmada pelo desenvolvedor. M6 permanece pendente.
 - Usar Wolfenstein 3D como referência conceitual, dentro dos limites de `docs/missao.md`.
 - Manter regras de jogo fora de `src/retro_fps/`. O núcleo não importa exemplos.
 - Manter mundo, carregamento, raycasting e colisões independentes da inicialização gráfica.

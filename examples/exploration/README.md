@@ -27,3 +27,19 @@ Escolha o perfil com `--profile`. `default` é usado quando a opção é omitida
 - `A` e `D` deslocam para os lados.
 - As setas esquerda e direita giram a visão.
 - `Escape` ou o botão de fechar encerram a sessão.
+
+## Conferência de M5-5
+
+Execute cada mapa nos dois perfis. Feche cada janela antes de abrir a próxima.
+
+```sh
+python examples/exploration/main.py maps/room.map --profile default
+python examples/exploration/main.py maps/room.map --profile large
+python examples/exploration/main.py maps/corridor.map --profile default
+python examples/exploration/main.py maps/corridor.map --profile large
+```
+
+1. Na sala, avance com `W` até a parede. O movimento deve parar com a parede à frente. Recue, gire e confira o deslocamento lateral com `A` e `D`.
+2. No corredor, percorra a passagem superior e vire à direita para contornar o obstáculo. Aproxime-se de uma parede na diagonal e confira se o movimento desliza pelo eixo livre.
+3. Confira as dimensões da tabela e a proporção da imagem. Cada perfil amplia a imagem interna por um fator de 2. As faixas pretas acima e abaixo medem 40 pixels em `default` e 50 em `large`.
+4. Em `default`, encerre pelo botão de fechar. Em `large`, encerre com `Escape`. A janela deve se fechar e devolver o controle ao terminal.
