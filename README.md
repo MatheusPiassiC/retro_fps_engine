@@ -155,6 +155,16 @@ session.draw(surface)
 
 Para delegar o ciclo da janela, use `run()` de `retro_fps.engine`. O executor traduz o teclado em comandos e usa a mesma sessão. O contrato completo está na [arquitetura](docs/arquitetura.md#29-api-pública-e-sessão-implementadas-em-m5-1-e-m5-2).
 
+### Demonstração externa — M5-3 e M5-4
+
+A aplicação de exploração escolhe o cenário e as dimensões, carrega o mapa pela API pública e usa `run()` para exibir a cena. Com o ambiente configurado, execute na raiz do repositório.
+
+```sh
+python examples/exploration/main.py maps/corridor.map --profile large
+```
+
+Os perfis, controles e caminhos estão no [README do exemplo](examples/exploration/README.md).
+
 ## Verificação
 
 ```sh
@@ -167,4 +177,4 @@ A suíte cobre mundo, sala, raios, câmera, projeção, desenho, loop, comandos,
 
 ## Próximo passo
 
-M5-1 e M5-2 implementados e verificados por testes. M5-3 e M5-4 usarão essa API para a demonstração em `examples/exploration/`, seguida pela validação integrada de M5-5.
+M5-1 a M5-4 implementados e verificados por testes. M5-5 fará a conferência integrada dos dois mapas nos dois perfis da demonstração externa.

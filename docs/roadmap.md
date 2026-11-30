@@ -156,11 +156,11 @@ Testes e documentação acompanham cada marco. M6 consolida essas verificações
 
 1. Consolidar a API mínima de mundo, carregamento, configuração e sessão, com exemplos de chamada. **Implementada e testada.**
 2. Permitir que a aplicação forneça comandos e coordene atualização e desenho. Um executor de conveniência pode manter o loop para o caso simples. **Implementada e testada.**
-3. Implementar `examples/exploration` como aplicação que importa o pacote instalado.
-4. Manter apresentação de instruções e seleção de cenário no exemplo; manter mecanismos reutilizáveis na engine.
+3. Implementar `examples/exploration` como aplicação que importa o pacote instalado. **Implementada e testada.**
+4. Manter apresentação de instruções e seleção de cenário no exemplo; manter mecanismos reutilizáveis na engine. **Implementada e testada.**
 5. Executar dois mapas e pelo menos duas configurações sem alterar os arquivos do núcleo.
 
-**Estado.** API e controle de sessão implementados em `feat/m5-1-2-expose-session-api`, com evidências na seção 32 da [validação](validacao.md). A demonstração e sua validação integrada seguem em M5-3 a M5-5.
+**Estado.** API e controle de sessão implementados em `feat/m5-1-2-expose-session-api`. A demonstração foi implementada em `feat/m5-3-4-add-external-exploration-demo`. Evidências nas seções 32 e 33 da [validação](validacao.md). A conferência integrada segue em M5-5.
 
 **Entrega:** exemplo externo curto com instruções próprias.
 

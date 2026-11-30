@@ -339,3 +339,11 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Pedido e decisão.** O desenvolvedor solicitou o planejamento do M5 por branches, escolheu `run()` para a demonstração e pediu a explicação do contrato antes de autorizar a implementação. A API documentada oferece controle direto pelo par `update` e `draw`.
 - **Contribuição.** A IA explicou os papéis da aplicação e da engine, implementou a sessão e a reutilizou no modo móvel de `run()`. Os exemplos mostram como a mesma configuração passa pelo carregador e pela sessão.
 - **Verificação.** 495 testes aprovados, incluindo avanço conhecido sem importar Pygame e mudança de face visível após giro de `pi/2` em uma superfície sem janela. Ruff, formatação e diff aprovados. Resultados e contas na seção 32 da [validação](validacao.md).
+
+
+## 37. Registro — M5-3 e M5-4: demonstração externa
+
+- **Branch.** `feat/m5-3-4-add-external-exploration-demo`.
+- **Contribuição.** A IA implementou a seleção de caminho e perfil no exemplo, documentou como executá-lo e manteve o executor como responsável pelo loop. O atalho do pacote apresenta o uso genérico e a ajuda do exemplo apresenta os controles.
+- **Decisão.** Dois perfis configuram dimensões de janela e imagem interna por argumentos do executor. A demonstração usa a API do pacote instalado e passa a mesma configuração de movimento ao carregar e ao executar.
+- **Verificação.** 501 testes aprovados, entre eles a composição de mapa e perfil e as saídas de ajuda e erro em processo isolado. Evidências na seção 33 da [validação](validacao.md).
