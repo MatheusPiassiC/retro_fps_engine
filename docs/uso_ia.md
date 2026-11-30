@@ -391,3 +391,11 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Contribuição.** A IA organizou tarefas para o contrato de materiais, a escolha da textura de parede, a projeção de piso e teto e a validação. Acrescentou uma conta de amostragem em uma textura de 4 × 4 que pode ser conferida à mão.
 - **Numeração.** As propostas da seção 39 usavam os códigos M7 para sprites, M8 para a fase original e M9 para a consolidação acadêmica. No roadmap atual, elas correspondem a M8, M9 e M10.
 - **Verificação.** A revisão conferiu a sequência de M0 a M10, as cinco tarefas de M7 e as referências à fase jogável e à entrega acadêmica. Na base integrada, passaram 533 testes, Ruff, formatação e `git diff --check`.
+
+
+## 43. Registro — M6-4: validação e medição nos dois mapas
+
+- **Branch.** `test/m6-4-validate-textured-exploration`.
+- **Contribuição.** A IA derivou as posições de colisão e as cores esperadas na aproximação e após o giro. Acrescentou testes com os mapas externos e a imagem de faixas da demonstração.
+- **Decisão de medição.** O script percorre a mesma sequência de comandos com e sem textura, com passo fixo e três repetições por modo. Mede atualização e desenho na resolução interna, sem a espera do loop da janela.
+- **Verificação.** 535 testes aprovados, além de Ruff, formatação e `git diff --check`. Os resultados e o roteiro visual estão no [registro de M6-4](validacao.md#37-m6-4--navegação-texturizada-e-desempenho).

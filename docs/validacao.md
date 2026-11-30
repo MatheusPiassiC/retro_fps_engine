@@ -597,3 +597,33 @@ PY
 - **Falhas.** Um arquivo ausente e um PNG inválido geram o caminho da imagem e código 2 antes da janela. A ajuda lista `--texture`. Um mapa inválido com a opção de textura termina com o erro do mapa antes de importar Pygame.
 - **Resultado.** 533 testes aprovados, além de Ruff, formatação e `git diff --check`. Os comandos usam a imagem original incluída no repositório. [Demonstração com textura](../examples/exploration/README.md#textura-de-parede--m6-3)
 - **Integração.** O desenvolvedor confirmou que a demonstração funcionou e integrou a entrega à `main` em `d2d56bd`. [PR #23](https://github.com/MatheusPiassiC/retro_fps_engine/pull/23)
+
+
+## 37. M6-4 — Navegação texturizada e desempenho
+
+- **Branch.** `test/m6-4-validate-textured-exploration`, criada sobre `b8723d0` após a integração do roadmap de M7.
+- **Colisão esperada.** Da posição inicial, seis segundos a 1 unidade/s pedem seis unidades de avanço para leste. As faces ficam em `x = 4` e `x = 7`. Com raio 0,2, o centro deve parar antes de `x = 3.8` na sala e `x = 6.8` no corredor, a até um passo de `1/30` de unidade desses limites. Um passo adicional no mesmo sentido mantém a posição.
+- **Recorte esperado.** Em 320 × 200 com campo de visão de 60°, a altura é aproximadamente `277,1 / profundidade`. Nas posições iniciais, as paredes a 1,5 e 5,5 unidades projetam cerca de 185 e 50 pixels, com espaço para teto e piso. Ao parar junto à parede, a profundidade fica entre cerca de 0,2 e 0,234 e a projeção passa de 1100 pixels. No centro horizontal, a primeira e a última linha da tela ficam nas duas faixas do meio da textura, com verde 105 e 140.
+- **Giro e deslocamento.** Um segundo de giro à direita leva a câmera de leste a sul. O raio central da nova vista toca a parede a mais de três quartos da célula em `x`. A leitura em `x` decrescente seleciona a primeira faixa vermelha, de valor 30. Avançar por um segundo aumenta `y` em uma unidade. Deslocar-se para a direita por meio segundo reduz `x` em 0,5 unidade e leva a amostra à terceira faixa, de vermelho 170.
+- **Encerramento.** A suíte repete os casos da demonstração com os dois mapas, os dois perfis e os dois modos de parede. O driver `dummy` verifica a saída por evento de janela e por Escape.
+
+### Medição em 320 × 200
+
+O script `examples/exploration/benchmark.py` carrega os mapas e a textura de faixas de 64 × 64 antes de medir. Em cada execução, uma sessão começa na posição do mapa e aquece com 30 quadros parados. O percurso usa passos de `1/30` de segundo. São 6 s de avanço, 1 s de giro à direita, 1 s de avanço e 0,5 s de deslocamento lateral para a direita. Cada modo repete o percurso três vezes por mapa, alternando a ordem dos modos entre as repetições. Isso dá 765 quadros medidos por caso.
+
+O relógio mede `Session.update()` e `Session.draw()` em uma superfície interna de 320 × 200. A medição ocorre sem janela, ampliação de imagem ou espera do limitador. O P95 indica o tempo dentro do qual 95% dos quadros foram processados. A estimativa de FPS divide 1000 pela média em milissegundos. A referência de 30 FPS corresponde a 33,3 ms por quadro.
+
+Ambiente da medição de 30 de novembro de 2026. Pop!_OS 24.04 LTS em x86-64, Intel Core i5-12450H, Python 3.12.3 e Pygame 2.6.1.
+
+| Mapa | Paredes | Quadros | Média (ms) | P95 (ms) | FPS estimados |
+|---|---|---:|---:|---:|---:|
+| `room.map` | Sólidas | 765 | 1,36 | 1,54 | 733,6 |
+| `room.map` | Texturizadas | 765 | 14,35 | 25,91 | 69,7 |
+| `corridor.map` | Sólidas | 765 | 1,59 | 1,99 | 629,3 |
+| `corridor.map` | Texturizadas | 765 | 21,64 | 27,55 | 46,2 |
+
+Com textura, a média e o P95 ficaram abaixo de 33,3 ms nos dois mapas. Os valores registram o custo da sessão neste ambiente e servem de referência para comparar a projeção de piso e teto em M7.
+
+### Resultado e conferência visual
+
+535 testes aprovados. Ruff, formatação e `git diff --check` aprovados. Os comandos para conferir na janela o giro, o recorte, as colisões e a saída estão no README da demonstração. [Roteiro de M6-4](../examples/exploration/README.md#conferência-de-m6-4)
