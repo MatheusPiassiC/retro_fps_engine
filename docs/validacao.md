@@ -627,3 +627,5 @@ Com textura, a média e o P95 ficaram abaixo de 33,3 ms nos dois mapas. Os valor
 ### Resultado e conferência visual
 
 535 testes aprovados. Ruff, formatação e `git diff --check` aprovados. Os comandos para conferir na janela o giro, o recorte, as colisões e a saída estão no README da demonstração. [Roteiro de M6-4](../examples/exploration/README.md#conferência-de-m6-4)
+
+O desenvolvedor confirmou a conferência visual de M6-4 e integrou a entrega à `main` em `526a7b6`. A aprovação e a medição nos dois mapas encerram M6. [PR #25](https://github.com/MatheusPiassiC/retro_fps_engine/pull/25)

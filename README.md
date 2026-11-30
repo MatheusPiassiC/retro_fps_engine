@@ -6,7 +6,7 @@ A entrega mínima planejada é carregar um mapa externo e explorá-lo em primeir
 
 ## Estado atual
 
-M0, M1, M2, M3 e M4 concluídos no ambiente atual: o comando `python -m retro_fps maps/room.map` apresenta uma sala em perspectiva com movimento e colisões, com paredes em tons diferentes por orientação, teto e piso de cor sólida. O desenvolvedor confirmou as conferências visuais da sala e do corredor em M2-5/M2-6. A janela padrão mede 640 × 480; a imagem interna de 320 × 200 é ampliada para 640 × 400, centralizada com faixas pretas acima e abaixo. Escape ou o botão de fechar encerram a aplicação.
+M0 a M6 foram concluídos no ambiente atual. O comando `python -m retro_fps maps/room.map` apresenta uma sala em perspectiva com movimento e colisões, com paredes em tons diferentes por orientação, teto e piso de cor sólida. O desenvolvedor confirmou as conferências visuais da sala e do corredor em M2-5/M2-6. A janela padrão mede 640 × 480 e apresenta a imagem interna de 320 × 200 ampliada para 640 × 400, centralizada com faixas pretas acima e abaixo. Escape ou o botão de fechar encerram a aplicação.
 
 M3 concluído com testes e conferência visual de navegação na sala, corredor e cenário com obstáculo confirmada pelo desenvolvedor. M4 foi aprovado pelo desenvolvedor e integrado pelos PRs #15/#16, com tag `M4` em `8930134`. O comando principal lê o arquivo indicado, valida a grade e o volume inicial antes de abrir a janela. Os mapas em `maps/` são os cenários executáveis da demonstração; a sala em memória continua disponível para estudo e testes. A comparação controlada entre sala e corredor foi concluída em M2-6.
 
@@ -194,4 +194,6 @@ A suíte cobre mundo, sala, raios, câmera, projeção, desenho, loop, comandos,
 
 ## Próximo passo
 
-M5 concluiu a API pública e a demonstração externa. A automação e a [conferência visual de M5-5](examples/exploration/README.md#conferência-de-m5-5) foram aprovadas nos dois mapas e nos dois perfis. O [roadmap](docs/roadmap.md) reúne os marcos seguintes.
+M6 concluiu as texturas de parede na sala e no corredor, com conferência visual aprovada e medição em 320 × 200. [Validação de M6-4](docs/validacao.md#37-m6-4--navegação-texturizada-e-desempenho)
+
+A próxima tarefa é M7-1, que define como a cena associa materiais às paredes, ao piso e ao teto. [Roadmap](docs/roadmap.md)
