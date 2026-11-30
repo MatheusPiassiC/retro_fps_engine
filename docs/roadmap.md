@@ -6,7 +6,7 @@ Este planejamento organiza um projeto universitário de aprendizagem. Não press
 
 A referência conceitual é Wolfenstein 3D: mundo em grade, paredes verticais e exploração em primeira pessoa. A entrega mínima é uma engine reutilizável com uma demonstração de navegação. Objetivos, combate e reprodução completa do jogo de referência não são obrigatórios.
 
-Não há datas ou estimativas de horas neste planejamento. O avanço depende das evidências de conclusão. M0, M1, M2, M3 e M4 estão concluídos no ambiente atual e os demais marcos estão pendentes; a preparação de documentos e arquivos não significa que seus comportamentos já foram implementados.
+Não há datas ou estimativas de horas neste planejamento. O avanço depende das evidências de conclusão. M0 a M4 estão concluídos no ambiente atual, M5 está em andamento e M6 e M7 estão pendentes.
 
 O ciclo de trabalho será: entender uma ideia, especificar uma pequena mudança, implementar, verificar, explicar o resultado e atualizar a documentação. Esse uso de especificações será leve e incremental.
 
@@ -37,7 +37,7 @@ Inimigos, armas, combate e editor visual ficam adiados. Desníveis, mapas origin
 | M2 | Sala em perspectiva com câmera fixa | M1 | Obrigatória | Concluído |
 | M3 | Navegação com colisões no mapa em memória | M2 | Obrigatória | Concluído |
 | M4 | Dois mapas externos carregados e exploráveis | M3 | Obrigatória | Concluído (tag `M4`) |
-| M5 | Aplicação externa usando a engine | M4 | Obrigatória | Pendente |
+| M5 | Aplicação externa usando a engine | M4 | Obrigatória | Em andamento |
 | M6 | Entrega validada, documentada e explicável | M5 | Obrigatória | Pendente |
 | M7 | Uma extensão escolhida e validada | M6 | Opcional | Pendente |
 
@@ -154,11 +154,13 @@ Testes e documentação acompanham cada marco. M6 consolida essas verificações
 
 **Tarefas:**
 
-1. Consolidar a API mínima de mundo, carregamento, configuração e sessão, com exemplos de chamada.
-2. Permitir que a aplicação forneça comandos e coordene atualização e desenho. Um executor de conveniência pode manter o loop para o caso simples.
+1. Consolidar a API mínima de mundo, carregamento, configuração e sessão, com exemplos de chamada. **Implementada e testada.**
+2. Permitir que a aplicação forneça comandos e coordene atualização e desenho. Um executor de conveniência pode manter o loop para o caso simples. **Implementada e testada.**
 3. Implementar `examples/exploration` como aplicação que importa o pacote instalado.
 4. Manter apresentação de instruções e seleção de cenário no exemplo; manter mecanismos reutilizáveis na engine.
 5. Executar dois mapas e pelo menos duas configurações sem alterar os arquivos do núcleo.
+
+**Estado.** API e controle de sessão implementados em `feat/m5-1-2-expose-session-api`, com evidências na seção 32 da [validação](validacao.md). A demonstração e sua validação integrada seguem em M5-3 a M5-5.
 
 **Entrega:** exemplo externo curto com instruções próprias.
 

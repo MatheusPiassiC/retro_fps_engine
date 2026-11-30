@@ -118,11 +118,10 @@ Feche uma janela antes de abrir a próxima. O caminho agora é obrigatório: `py
 
 `room.map` é a sala 5 × 5; `corridor.map` é 8 × 5 com obstáculos internos. Erros exibem caminho e linha quando localizáveis, terminando antes de abrir a janela. Editar um arquivo válido só muda a cena na próxima execução; não há recarga durante a janela. Sintaxe em [formato de mapa](docs/formato_mapa.md).
 
-Para carregar pela biblioteca sem teclado ou janela:
+Para carregar pela biblioteca sem teclado ou janela, use a API pública de `retro_fps`.
 
 ```python
-from retro_fps.map_loader import load_map
-from retro_fps.player import MovementConfig
+from retro_fps import MovementConfig, load_map
 
 movement = MovementConfig(radius=0.2)
 scene = load_map("maps/room.map", movement_config=movement)
@@ -130,6 +129,31 @@ print(scene.world.width, scene.world.height, scene.player)
 ```
 
 Use `scene.world`, `scene.player` e a mesma `movement` ao chamar `run`. O arquivo usa graus; o estado retornado usa radianos. As funções de estudo e o modo estático continuam disponíveis, mas o comando principal não constrói mais o mundo em memória.
+
+### Sessão controlada pela aplicação — M5-1 e M5-2
+
+Com `scene` e `movement` do exemplo anterior, a aplicação escolhe um comando e o tempo em segundos.
+
+```python
+from retro_fps import MovementCommand, Session
+
+session = Session(scene.world, scene.player, movement_config=movement)
+state = session.update(MovementCommand(forward=1), 0.1)
+print(state.position)  # Aproximadamente (2.6, 2.5) na sala.
+```
+
+A sala começa em `(2.5, 2.5)` voltada para leste. A 1 unidade por segundo, um passo de 0,1 s avança 0,1 unidade em x. `session.player` fornece o estado atual. Carregar o mapa e atualizar a sessão são operações independentes de Pygame.
+
+Quando quiser a imagem, forneça uma superfície Pygame. O tamanho da superfície define a resolução do desenho. O aplicativo decide quando apresentar o quadro na janela.
+
+```python
+import pygame
+
+surface = pygame.Surface((320, 200))
+session.draw(surface)
+```
+
+Para delegar o ciclo da janela, use `run()` de `retro_fps.engine`. O executor traduz o teclado em comandos e usa a mesma sessão. O contrato completo está na [arquitetura](docs/arquitetura.md#29-api-pública-e-sessão-implementadas-em-m5-1-e-m5-2).
 
 ## Verificação
 
@@ -139,8 +163,8 @@ python -m ruff check .
 python -m ruff format --check .
 ```
 
-A suíte contém 490 casos de mundo, sala, raios, câmera, projeção, desenho, loop, comandos, movimento, colisões, análise de mapas, arquivos e linha de comando. Há verificações de volume, contato, cantos, deslizamento, descarte de tempo e subdivisão espacial. Os testes automatizados são distintos da conferência visual confirmada pelo desenvolvedor; M3-7 consolidou aproximações oblíquas, cantos, movimentos grandes, limites e percursos. As versões instaladas estão registradas em `requirements-dev.txt`.
+A suíte cobre mundo, sala, raios, câmera, projeção, desenho, loop, comandos, movimento, colisões, análise de mapas, arquivos, linha de comando e controle da sessão pela API pública. As verificações incluem volume, contato, cantos, deslizamento, descarte de tempo e subdivisão espacial. As versões instaladas estão registradas em `requirements-dev.txt` e os resultados por tarefa, na [validação](docs/validacao.md).
 
 ## Próximo passo
 
-M4 concluído e integrado. O [roteiro de revisão](docs/conferencia_m4.md) permanece disponível para reprodução. O próximo passo é planejar M5: aplicação externa e API mínima; sua implementação ainda não foi iniciada. O contrato implementado de `World` está na [arquitetura](docs/arquitetura.md#11-mundo-implementado-em-m1-1). A demonstração de exploração será desenvolvida em `examples/exploration/`.
+M5-1 e M5-2 implementados e verificados por testes. M5-3 e M5-4 usarão essa API para a demonstração em `examples/exploration/`, seguida pela validação integrada de M5-5.

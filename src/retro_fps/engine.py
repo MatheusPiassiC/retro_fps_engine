@@ -1,19 +1,12 @@
-"""Ciclo inicial da aplicação; a coordenação da sessão evoluirá em M0–M5."""
-
-from math import pi
+"""Executor de conveniência com janela, teclado e apresentação de quadros."""
 
 import pygame
 
 from retro_fps.camera import Camera
-from retro_fps.collision import can_occupy
 from retro_fps.config import RenderConfig, WindowConfig
-from retro_fps.player import (
-    MovementCommand,
-    MovementConfig,
-    PlayerState,
-    update_player_in_world,
-)
+from retro_fps.player import MovementCommand, MovementConfig, PlayerState
 from retro_fps.renderer import render_scene
+from retro_fps.session import Session
 from retro_fps.world import World
 
 
@@ -33,18 +26,18 @@ def run(
     No modo móvel, forneça mundo e jogador; origem e câmera são derivadas
     do estado a cada quadro. O círculo inicial deve caber sem contato.
     """
+    session = None
     if player is not None:
         if world is None or origin is not None or camera is not None:
             raise ValueError(
                 "Jogador exige mundo e não aceita origem ou câmera separadas."
             )
-        if movement_config is None:
-            movement_config = MovementConfig()
-        if field_of_view is None:
-            field_of_view = pi / 3
-        Camera(player.angle, field_of_view)  # Valida antes de inicializar o display.
-        if not can_occupy(world, player.position, movement_config.radius):
-            raise ValueError("A posição inicial deve acomodar o círculo sem contato.")
+        session = Session(
+            world,
+            player,
+            movement_config=movement_config,
+            field_of_view=field_of_view,
+        )
         has_scene = True
     else:
         if movement_config is not None or field_of_view is not None:
@@ -98,18 +91,14 @@ def run(
             if not running:
                 break
 
-            if player is not None:
-                command = read_movement_command()
-                player = update_player_in_world(
-                    world, player, command, movement_config, delta_time
-                )
-                origin = player.position
-                camera = Camera(player.angle, field_of_view)
-
             if internal_surface is None:
                 screen.fill(config.background_color)
             else:
-                render_scene(internal_surface, world, origin, camera)
+                if session is None:
+                    render_scene(internal_surface, world, origin, camera)
+                else:
+                    session.update(read_movement_command(), delta_time)
+                    session.draw(internal_surface)
                 screen.fill((0, 0, 0))
                 screen.blit(
                     pygame.transform.scale(internal_surface, scaled_size), destination

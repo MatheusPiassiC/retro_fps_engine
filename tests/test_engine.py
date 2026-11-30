@@ -3,7 +3,7 @@
 import pygame
 import pytest
 
-from retro_fps import engine
+from retro_fps import engine, renderer
 from retro_fps.camera import Camera
 from retro_fps.config import RenderConfig, WindowConfig
 from retro_fps.renderer import CEILING_COLOR, FLOOR_COLOR
@@ -137,7 +137,7 @@ def test_mobile_scene_updates_from_held_keys_then_stops_on_release(
 
     frames = []
     key_reads = []
-    original_render = engine.render_scene
+    original_render = renderer.render_scene
 
     def keys():
         key_reads.append(True)
@@ -159,7 +159,7 @@ def test_mobile_scene_updates_from_held_keys_then_stops_on_release(
 
     monkeypatch.setattr(pygame.time, "Clock", Clock)
     monkeypatch.setattr(pygame.key, "get_pressed", keys)
-    monkeypatch.setattr(engine, "render_scene", render)
+    monkeypatch.setattr(renderer, "render_scene", render)
     monkeypatch.setattr(pygame.display, "flip", flip)
     initial = PlayerState((2.5, 2.5), 0)
     engine.run(
@@ -232,7 +232,7 @@ def test_diagonal_keys_feed_camera_without_changing_angle(dummy_display, monkeyp
 
     monkeypatch.setattr(pygame.time, "Clock", Clock)
     monkeypatch.setattr(pygame.key, "get_pressed", keys)
-    monkeypatch.setattr(engine, "render_scene", render)
+    monkeypatch.setattr(renderer, "render_scene", render)
     monkeypatch.setattr(pygame.display, "flip", flip)
     engine.run(world=World([[0]]), player=PlayerState((0.5, 0.5), 0))
     assert len(frames) == 2
@@ -264,7 +264,7 @@ def test_loop_applies_time_limit_and_wall_collision(dummy_display, monkeypatch):
             return 500  # Tempo aceito será 0.1 s; deslocamento desejado será 5.
 
     frames = []
-    original = engine.render_scene
+    original = renderer.render_scene
 
     def render(surface, world, origin, camera):
         frames.append(origin)
@@ -277,7 +277,7 @@ def test_loop_applies_time_limit_and_wall_collision(dummy_display, monkeypatch):
     monkeypatch.setattr(
         pygame.key, "get_pressed", lambda: defaultdict(bool, {pygame.K_w: True})
     )
-    monkeypatch.setattr(engine, "render_scene", render)
+    monkeypatch.setattr(renderer, "render_scene", render)
     monkeypatch.setattr(pygame.display, "flip", flip)
     engine.run(
         world=create_study_world(),
