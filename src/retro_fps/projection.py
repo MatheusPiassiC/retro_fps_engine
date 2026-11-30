@@ -1,4 +1,4 @@
-"""Projeção de paredes de altura 1 e recorte vertical, sem Pygame."""
+"""Projeção de paredes, planos horizontais e recorte vertical, sem Pygame."""
 
 from math import ceil, floor, isfinite, pi, tan
 
@@ -23,6 +23,18 @@ def projected_wall_height(depth: float, width: int, field_of_view: float) -> flo
 
     scale = width / (2 * tan(field_of_view / 2))
     return scale / max(depth, MIN_DEPTH)
+
+
+def plane_row_depth(row: int, height: int, scale: float) -> float | None:
+    """Calcule a profundidade do plano a meia unidade da câmera.
+
+    Use a escala horizontal da projeção e o centro do pixel. Um centro
+    no horizonte corresponde a um raio paralelo ao plano e retorna None.
+    """
+    distance_to_horizon = abs(row + 0.5 - height / 2)
+    if distance_to_horizon == 0:
+        return None
+    return (scale / 2) / distance_to_horizon
 
 
 def wall_span(projected_height: float, height: int) -> tuple[int, int]:

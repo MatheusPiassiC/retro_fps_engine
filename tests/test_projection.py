@@ -4,7 +4,7 @@ from math import pi
 
 import pytest
 
-from retro_fps.projection import projected_wall_height, wall_span
+from retro_fps.projection import plane_row_depth, projected_wall_height, wall_span
 
 
 @pytest.mark.parametrize("depth, expected", [(1, 160), (2, 80), (4, 40)])
@@ -19,6 +19,20 @@ def test_doubling_depth_halves_unclipped_height():
     near = projected_wall_height(1.5, 320, pi / 3)
     far = projected_wall_height(3, 320, pi / 3)
     assert far == pytest.approx(near / 2, rel=1e-12, abs=1e-12)
+
+
+@pytest.mark.parametrize("row, expected", [(120, 4), (140, 2)])
+def test_plane_depth_depends_on_distance_to_horizon(row, expected):
+    # Na imagem de altura 201 o centro da linha 100 está no horizonte.
+    # A escala 160 projeta a meia unidade de altura em 80 pixels a t=1.
+    # Para ocupar 20 ou 40 pixels, a profundidade é 4 ou 2 unidades.
+    assert plane_row_depth(row, 201, 160) == expected
+
+
+def test_plane_depth_for_even_height_and_exact_horizon():
+    # Com 200 linhas, o primeiro pixel do piso está a meio pixel do horizonte.
+    assert plane_row_depth(100, 200, 160) == 160
+    assert plane_row_depth(100, 201, 160) is None
 
 
 @pytest.mark.parametrize("depth", [0, 1e-12, 1e-6])
