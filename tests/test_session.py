@@ -17,7 +17,7 @@ from retro_fps import (
     Session,
     load_map,
 )
-from retro_fps.renderer import WALL_X_COLOR, WALL_Y_COLOR
+from retro_fps.renderer import FLOOR_COLOR, WALL_X_COLOR, WALL_Y_COLOR
 
 ROOM = Path(__file__).resolve().parents[1] / "maps" / "room.map"
 CORRIDOR = ROOM.with_name("corridor.map")
@@ -137,6 +137,49 @@ def test_session_draw_selects_the_most_specific_texture(
     surface = pygame.Surface((1, 3))
     session.draw(surface)
     assert surface.get_at((0, 1))[:3] == expected
+
+
+def test_plane_materials_follow_translation_and_turn():
+    scene = load_map(ROOM)
+    floor = pygame.Surface((8, 8))
+    ceiling = pygame.Surface((8, 8))
+    south_ceiling = pygame.Surface((1, 1))
+    floor.set_at((3, 2), (96, 20, 14))
+    floor.set_at((7, 2), (143, 21, 27))
+    ceiling.set_at((3, 2), (30, 135, 200))
+    ceiling.set_at((7, 2), (14, 91, 162))
+    south_ceiling.fill((145, 110, 40))
+    session = Session(
+        scene.world,
+        PlayerState((1.25, 2.25), 0),
+        field_of_view=pi / 2,
+        materials=SceneMaterials(
+            floors={(2, 2): floor},
+            ceilings={(2, 2): ceiling, (1, 3): south_ceiling},
+        ),
+    )
+    frame = pygame.Surface((9, 5))
+
+    # Os raios centrais das linhas 0 e 4 encontram (2.375, 2.25).
+    session.draw(frame)
+    assert frame.get_at((4, 4))[:3] == (96, 20, 14)
+    assert frame.get_at((4, 0))[:3] == (30, 135, 200)
+
+    forward = MovementCommand(forward=1)
+    for _ in range(5):
+        session.update(forward, 0.1)
+    # O avanço de 0.5 muda a amostra de x=2.375 para x=2.875.
+    session.draw(frame)
+    assert frame.get_at((4, 4))[:3] == (143, 21, 27)
+    assert frame.get_at((4, 0))[:3] == (14, 91, 162)
+
+    turn = MovementCommand(turn=1)
+    for _ in range(10):
+        session.update(turn, 0.1)
+    # O giro de 90° muda a amostra para (1.75, 3.375), na célula (1, 3).
+    session.draw(frame)
+    assert frame.get_at((4, 4))[:3] == FLOOR_COLOR
+    assert frame.get_at((4, 0))[:3] == (145, 110, 40)
 
 
 def test_start_requires_clearance_for_configured_radius():

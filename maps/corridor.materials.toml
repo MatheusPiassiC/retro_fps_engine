@@ -22,3 +22,51 @@ material = "checker"
 [[floors]]
 cell = [3, 1]
 material = "stripes"
+
+[[floors]]
+cell = [4, 1]
+material = "stripes"
+
+[[floors]]
+cell = [5, 1]
+material = "checker"
+
+[[floors]]
+cell = [6, 1]
+material = "checker"
+
+[[floors]]
+cell = [6, 2]
+material = "stripes"
+
+[[floors]]
+cell = [6, 3]
+material = "checker"
+
+[[ceilings]]
+cell = [2, 1]
+material = "stripes"
+
+[[ceilings]]
+cell = [3, 1]
+material = "checker"
+
+[[ceilings]]
+cell = [4, 1]
+material = "checker"
+
+[[ceilings]]
+cell = [5, 1]
+material = "stripes"
+
+[[ceilings]]
+cell = [6, 1]
+material = "stripes"
+
+[[ceilings]]
+cell = [6, 2]
+material = "checker"
+
+[[ceilings]]
+cell = [6, 3]
+material = "stripes"
