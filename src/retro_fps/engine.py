@@ -28,7 +28,8 @@ def run(
 
     No modo móvel, forneça mundo e jogador; origem e câmera são derivadas
     do estado a cada quadro. O círculo inicial deve caber sem contato.
-    Materiais selecionam imagens por parede. wall_texture fornece a imagem geral.
+    Materiais selecionam imagens para paredes, piso e teto.
+    wall_texture fornece a imagem geral das paredes.
     """
     session = None
     if player is not None:

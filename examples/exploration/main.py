@@ -74,7 +74,7 @@ def _load_materials(
     with materials_path.open("rb") as file:
         data = tomllib.load(file)
 
-    unknown_sections = data.keys() - {"textures", "walls", "floors"}
+    unknown_sections = data.keys() - {"textures", "walls", "floors", "ceilings"}
     if unknown_sections:
         section = min(unknown_sections)
         raise ValueError(f"A seção {section!r} é desconhecida no TOML de materiais.")
@@ -108,6 +108,9 @@ def _load_materials(
             if len(target) == 3
         },
         floors=_read_material_assignments(data.get("floors", []), "floors", textures),
+        ceilings=_read_material_assignments(
+            data.get("ceilings", []), "ceilings", textures
+        ),
     )
     materials.validate_for(world)
     return materials
@@ -187,7 +190,7 @@ def main(argv: list[str] | None = None) -> None:
         "--materials",
         type=Path,
         metavar="ARQUIVO",
-        help="caminho do TOML de materiais de parede e piso.",
+        help="caminho do TOML de materiais de parede, piso e teto.",
     )
     args = parser.parse_args(argv)
 

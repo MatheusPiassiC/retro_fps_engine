@@ -21,11 +21,11 @@ def test_doubling_depth_halves_unclipped_height():
     assert far == pytest.approx(near / 2, rel=1e-12, abs=1e-12)
 
 
-@pytest.mark.parametrize("row, expected", [(120, 4), (140, 2)])
+@pytest.mark.parametrize("row, expected", [(60, 2), (80, 4), (120, 4), (140, 2)])
 def test_plane_depth_depends_on_distance_to_horizon(row, expected):
     # Na imagem de altura 201 o centro da linha 100 está no horizonte.
     # A escala 160 projeta a meia unidade de altura em 80 pixels a t=1.
-    # Para ocupar 20 ou 40 pixels, a profundidade é 4 ou 2 unidades.
+    # A 20 ou 40 pixels do horizonte, a profundidade é 4 ou 2 unidades.
     assert plane_row_depth(row, 201, 160) == expected
 
 
