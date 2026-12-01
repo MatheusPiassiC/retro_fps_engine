@@ -138,16 +138,16 @@ A sala começa em `(2.5, 2.5)` voltada para leste. Em 0,1 s a 1 unidade/s, o jog
 
 ## Como foi o desenvolvimento com IA
 
-O desenvolvedor trabalhou com o Codex em conversas por tarefa. Ele trazia o objetivo, as dúvidas sobre a implementação e os resultados das conferências na janela. A IA ajudava a transformar cada pedido em um plano, explicar os cálculos e preparar código, testes e documentação.
+As conversas com o Codex foram organizadas por tarefa. Cada conversa partia de um objetivo e reunia dúvidas sobre a implementação e observações dos testes. A IA ajudava a transformar os pedidos em planos, explicar os cálculos e preparar código, testes e documentação.
 
-1. **Definir a mudança.** O desenvolvedor escolhia o próximo resultado a demonstrar. O roadmap registrava o escopo e os critérios de aceitação com códigos como `M7-4`, a tarefa de projetar o teto.
-2. **Explicar e conferir a ideia.** Antes de implementar os algoritmos centrais, a IA discutia exemplos que podiam ser calculados à mão. Nas texturas de parede, o desenvolvedor propôs um impacto em `(4, 2.25)` em uma face que vai de `y = 2` a `y = 3`. O ponto fica a um quarto da extensão da face. Em uma imagem de quatro colunas, isso corresponde ao índice 1 no sentido crescente, contando a partir de zero.
-3. **Implementar e testar.** Com a abordagem aprovada, a IA trabalhava em uma branch da tarefa. Os exemplos numéricos orientavam os testes de coordenadas e cores. Os resultados dos testes e o roteiro para verificar a mudança na janela acompanhavam o PR.
-4. **Revisar e integrar.** O desenvolvedor executava a demonstração, relatava o que observou e solicitava correções quando necessário. Depois de aprovar a mudança, ele integrava o PR à `main`. [Fluxo de desenvolvimento](docs/fluxo_desenvolvimento.md)
+1. **Definir a mudança.** O ciclo começava pela escolha do próximo resultado a demonstrar. O roadmap registrava o escopo e os critérios de aceitação com códigos como `M7-4`, a tarefa de projetar o teto.
+2. **Explicar e conferir a ideia.** A discussão dos algoritmos começava por exemplos que podiam ser calculados à mão. Um deles considera um impacto em `(4, 2.25)` numa face que vai de `y = 2` a `y = 3`. O ponto fica a um quarto da face. Em uma textura de quatro colunas, isso corresponde ao índice 1 no sentido crescente, contando a partir de zero.
+3. **Implementar e testar.** Após a aprovação do plano, a implementação seguia em uma branch da tarefa. Os exemplos numéricos orientavam os testes de coordenadas e cores. O PR reunia os resultados das verificações e o roteiro para conferir a mudança na janela.
+4. **Revisar e integrar.** A revisão humana incluía a conferência visual das mudanças na demonstração. As observações orientavam as correções. Após a aprovação, o PR era integrado à `main`. [Fluxo de desenvolvimento](docs/fluxo_desenvolvimento.md)
 
-O escopo de M7 surgiu de uma pergunta do desenvolvedor sobre usar texturas diferentes no mesmo mapa. Ele pediu materiais no piso e no teto e escolheu o TOML complementar para configurar as imagens. A IA detalhou as tarefas no roadmap e implementou as associações, mantendo a grade no arquivo `.map`. [Decisão sobre os materiais](docs/uso_ia.md#42-registro--proposta-de-m7-para-materiais-de-parede-piso-e-teto)
+M7 surgiu da discussão sobre usar texturas diferentes no mesmo mapa. A escolha foi configurar as imagens de parede, piso e teto em um TOML complementar e usar o `.map` para a grade. A IA detalhou as tarefas no roadmap e implementou as associações. [Decisão sobre os materiais](docs/uso_ia.md#42-registro--proposta-de-m7-para-materiais-de-parede-piso-e-teto)
 
-Na revisão dos materiais de parede, o desenvolvedor trouxe um alerta do SonarCloud sobre a abertura de caminhos. A IA ajustou a demonstração para validar os destinos antes da leitura e acrescentou testes para verificar a rejeição de arquivos fora dos diretórios permitidos. O desenvolvedor integrou a correção com a funcionalidade. [PR #27](https://github.com/MatheusPiassiC/retro_fps_engine/pull/27)
+Na revisão dos materiais de parede, o SonarCloud apontou um problema na validação do caminho do arquivo de materiais. A IA ajustou a demonstração para validar os destinos antes da leitura e acrescentou testes para verificar a rejeição de arquivos fora dos diretórios permitidos. A correção entrou no mesmo PR que os materiais de parede. [PR #27](https://github.com/MatheusPiassiC/retro_fps_engine/pull/27)
 
 ### Arquivos usados no desenvolvimento com IA
 
@@ -162,7 +162,7 @@ As instruções, os contratos e os registros do projeto deram continuidade ao tr
 | [`docs/formato_mapa.md`](docs/formato_mapa.md) | Define a grade, as coordenadas, os ângulos e o ponto inicial. Foi usado para derivar resultados de testes e manter os materiais em um arquivo complementar à geometria. |
 | [`docs/fluxo_desenvolvimento.md`](docs/fluxo_desenvolvimento.md) | Define o GitHub Flow e os códigos locais. Orientou a criação de branches sobre a `main`, a identificação dos commits e o registro da revisão em PRs. |
 | [`docs/validacao.md`](docs/validacao.md) | Registra contas, comandos, medidas e conferências. Os casos com raios, pixels e colisões permitem comparar o que era esperado com o que o código produziu. |
-| [`docs/uso_ia.md`](docs/uso_ia.md) | Mantém o histórico da colaboração. Registra o pedido, as decisões, as contribuições da IA e as revisões do desenvolvedor em cada marco. |
+| [`docs/uso_ia.md`](docs/uso_ia.md) | Mantém o histórico da colaboração. Registra os pedidos, as decisões, as contribuições da IA e os resultados das revisões em cada marco. |
 
 ## Verificação e desempenho
 

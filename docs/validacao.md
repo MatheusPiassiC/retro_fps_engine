@@ -685,4 +685,4 @@ Com as três superfícies texturizadas, a média ficou abaixo da referência de 
 
 596 testes aprovados, além de Ruff, formatação e `git diff --check`. O roteiro cobre as transições, a oclusão pelas paredes, o movimento, as colisões e o modo de cores sólidas nos mapas atuais. [Roteiro de M7-5](../examples/exploration/README.md#conferência-de-m7-5)
 
-O desenvolvedor aprovou a conferência visual e integrou M7 à `main` em `20eabc9`. O SonarCloud aprovou o PR. [PR #29](https://github.com/MatheusPiassiC/retro_fps_engine/pull/29)
+A conferência visual e a análise do SonarCloud foram aprovadas. O merge integrou M7 à `main` em `20eabc9`. [PR #29](https://github.com/MatheusPiassiC/retro_fps_engine/pull/29)

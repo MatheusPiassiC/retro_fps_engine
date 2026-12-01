@@ -204,7 +204,7 @@ Para desenhar um pixel abaixo do horizonte, o raio da câmera encontra o plano d
 4. Projetar o teto no plano superior com seus próprios materiais. Usar o fundo de cor sólida no horizonte e fora da grade. Conferir que as paredes cobrem as partes ocultas do piso e do teto.
 5. Demonstrar os materiais em um mapa de estudo. Conferir transições entre células, alinhamento das imagens durante o giro e o deslocamento e a aparência padrão nos mapas atuais. Medir o custo a 320 × 200 usando M6-4 como referência.
 
-O corredor reúne duas texturas de parede e materiais de piso e teto que variam por área. A câmera fica a meia altura entre os dois planos. Em M7-5, o desenvolvedor aprovou a conferência visual e integrou o marco à `main`. O registro inclui a medição nos dois mapas e o roteiro para reproduzir a conferência. [Evidências de M7-4 e M7-5](validacao.md#40-m7-4-e-m7-5--teto-e-validação-dos-materiais)
+O corredor reúne duas texturas de parede e materiais de piso e teto que variam por área. A câmera fica a meia altura entre os dois planos. A integração de M7 à `main` ocorreu após a aprovação da conferência visual. O registro inclui a medição nos dois mapas e o roteiro para reproduzir a conferência. [Evidências de M7-4 e M7-5](validacao.md#40-m7-4-e-m7-5--teto-e-validação-dos-materiais)
 
 ## 12. M8 — Sprites com oclusão e alvo de teste (proposta)
 
