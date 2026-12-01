@@ -425,4 +425,13 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Pedido e escopo.** Após integrar M7-3, o desenvolvedor pediu para fechar M7 como entrega da disciplina e revisar o README para quem recebe o projeto. A IA reuniu a projeção do teto e a validação em um PR e atualizou o roadmap com M0 a M7 como escopo da entrega.
 - **Contribuição.** A IA explicou a simetria entre as linhas de piso e teto, reaproveitou as direções dos raios e os limites das paredes e integrou `[[ceilings]]` ao TOML. Usou as imagens de faixas e quadriculado para conferir os planos em células vizinhas do corredor e testar amostras antes e depois do movimento.
 - **Documentação.** A IA organizou os comandos, a arquitetura, a estrutura do repositório e os arquivos usados no desenvolvimento assistido. Leu o roadmap e os contratos para implementar as tarefas e confrontou as instruções do README com a instalação editável em um ambiente novo e a execução com Pygame. [README da entrega](../README.md)
-- **Verificação.** 596 testes aprovados, além de Ruff, formatação e `git diff --check`. A IA mediu três modos nos dois mapas e registrou a média e o P95, incluindo a variação do corredor com os planos texturizados. A conferência visual na janela cabe ao desenvolvedor na revisão. [Evidências de M7-4 e M7-5](validacao.md#40-m7-4-e-m7-5--teto-e-validação-dos-materiais)
+- **Verificação.** 596 testes aprovados, além de Ruff, formatação e `git diff --check`. A IA mediu três modos nos dois mapas e registrou a média e o P95, incluindo a variação do corredor com os planos texturizados. [Evidências de M7-4 e M7-5](validacao.md#40-m7-4-e-m7-5--teto-e-validação-dos-materiais)
+- **Fechamento.** A conferência visual foi aprovada e M7 foi integrado à `main` em `20eabc9`. [PR #29](https://github.com/MatheusPiassiC/retro_fps_engine/pull/29)
+
+
+## 47. Registro — M7-5, revisão do README da disciplina
+
+- **Branch.** `docs/m7-5-expand-academic-readme`, sobre a `main` com M7 integrado.
+- **Pedido.** Detalhar as funcionalidades, as tecnologias e o processo de interação com IA no README e incluir o endereço do repositório.
+- **Contribuição.** A IA confrontou a descrição com o código, as dependências e os registros anteriores. Acrescentou o link e a clonagem, detalhou as ferramentas e documentou o ciclo de trabalho com exemplos da projeção de texturas e da revisão do carregador de materiais. [README da entrega](../README.md)
+- **Verificação.** A URL de clonagem corresponde ao remoto do repositório e os links locais apontam para os arquivos e seções esperados. Passaram 596 testes, Ruff, formatação e `git diff --check`.

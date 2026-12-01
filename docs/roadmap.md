@@ -6,7 +6,7 @@ Este planejamento organiza um projeto universitário de aprendizagem. Não press
 
 A referência conceitual é Wolfenstein 3D: mundo em grade, paredes verticais e exploração em primeira pessoa. A entrega mínima é uma engine reutilizável com uma demonstração de navegação. Objetivos, combate e reprodução completa do jogo de referência não são obrigatórios.
 
-O avanço depende das evidências de conclusão. M0 a M6 estão concluídos no ambiente atual. M7 fecha o escopo da entrega da disciplina com materiais de parede, piso e teto. M8, M9 e M10 registram propostas para uma etapa futura do projeto.
+O avanço depende das evidências de conclusão. M0 a M7 estão concluídos e compõem a entrega da disciplina. M8, M9 e M10 registram propostas para uma etapa futura do projeto.
 
 O ciclo de trabalho será: entender uma ideia, especificar uma pequena mudança, implementar, verificar, explicar o resultado e atualizar a documentação. Esse uso de especificações será leve e incremental.
 
@@ -41,7 +41,7 @@ Minimapa, editor visual e novos tipos de arma ou inimigo ficam como opções par
 | M4 | Dois mapas externos carregados e exploráveis | M3 | Obrigatória | Concluído (tag `M4`) |
 | M5 | Aplicação externa usando a engine | M4 | Obrigatória | Concluído |
 | M6 | Sala e corredor com paredes texturizadas | M5 | Extensão escolhida | Concluído |
-| M7 | Materiais variados no mesmo mapa, com piso e teto texturizados | M6 | Extensão escolhida | Em revisão |
+| M7 | Materiais variados no mesmo mapa, com piso e teto texturizados | M6 | Extensão escolhida | Concluído |
 | M8 | Alvo parado em perspectiva, com oclusão e indicador de vida | M6 | Opcional | Proposta |
 | M9 | Fase original com inimigos, chave, porta, saída e giro pelo mouse | M8 | Opcional | Proposta |
 | M10 | Extensões validadas, documentadas e demonstráveis | Extensões escolhidas | Opcional | Proposta |
@@ -204,7 +204,7 @@ Para desenhar um pixel abaixo do horizonte, o raio da câmera encontra o plano d
 4. Projetar o teto no plano superior com seus próprios materiais. Usar o fundo de cor sólida no horizonte e fora da grade. Conferir que as paredes cobrem as partes ocultas do piso e do teto.
 5. Demonstrar os materiais em um mapa de estudo. Conferir transições entre células, alinhamento das imagens durante o giro e o deslocamento e a aparência padrão nos mapas atuais. Medir o custo a 320 × 200 usando M6-4 como referência.
 
-O corredor reúne duas texturas de parede e materiais de piso e teto que variam por área. A câmera fica a meia altura entre os dois planos. M7-5 registra o custo de desenho nos dois mapas e o roteiro para a conferência visual pelo desenvolvedor durante a revisão. [Evidências de M7-4 e M7-5](validacao.md#40-m7-4-e-m7-5--teto-e-validação-dos-materiais)
+O corredor reúne duas texturas de parede e materiais de piso e teto que variam por área. A câmera fica a meia altura entre os dois planos. A integração de M7 à `main` ocorreu após a aprovação da conferência visual. O registro inclui a medição nos dois mapas e o roteiro para reproduzir a conferência. [Evidências de M7-4 e M7-5](validacao.md#40-m7-4-e-m7-5--teto-e-validação-dos-materiais)
 
 ## 12. M8 — Sprites com oclusão e alvo de teste (proposta)
 

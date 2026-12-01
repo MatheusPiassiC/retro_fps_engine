@@ -1,12 +1,45 @@
 # RetroFPS Engine
 
+[Repositório no GitHub](https://github.com/MatheusPiassiC/retro_fps_engine)
+
 RetroFPS Engine é um projeto universitário sobre como construir uma engine 2.5D em Python e Pygame. A partir de uma grade bidimensional, o raycasting do projeto calcula o que aparece em cada coluna da tela e produz uma vista em primeira pessoa. Wolfenstein 3D é a referência conceitual. Os mapas e as texturas da demonstração foram criados para o projeto.
 
-A entrega da disciplina reúne M0 a M7. É possível carregar mapas externos, explorar a sala e o corredor com colisões e aplicar materiais diferentes a células e faces de parede, piso e teto. A engine é um pacote que outras aplicações podem importar. [Missão](docs/missao.md) · [Roadmap](docs/roadmap.md)
+A entrega da disciplina reúne M0 a M7, da preparação do ambiente à exploração com materiais de parede, piso e teto. O projeto inclui um pacote importável, um visor para abrir mapas e uma aplicação externa que usa a API da engine. [Missão](docs/missao.md) · [Roadmap](docs/roadmap.md)
+
+## Principais funcionalidades
+
+| Funcionalidade | O que a engine oferece |
+|---|---|
+| **Mapas externos** | Carrega arquivos `.map` em UTF-8 com células livres (`0`), paredes (`1`) e a posição e o ângulo iniciais do jogador. Valida o contorno da grade e o espaço para o jogador antes de abrir a janela. |
+| **Perspectiva em primeira pessoa** | Um raio por coluna localiza a primeira parede visível. Paredes próximas ocupam mais pixels na tela. O mapa usa paredes de altura uniforme e planos de piso e teto. |
+| **Navegação com colisões** | Permite avançar, recuar, andar de lado e girar pelo teclado. O jogador tem volume circular, para ao encontrar uma parede e pode deslizar pelo eixo livre. |
+| **Texturas de parede** | Permite uma imagem geral para a sessão e imagens específicas por célula ou face. Quando a parede projetada ultrapassa a tela, a textura mostra o trecho visível na escala projetada. |
+| **Materiais no piso e no teto** | Cada célula livre pode ter imagens distintas em cima e embaixo. As texturas ficam alinhadas ao mapa durante a navegação, e as superfícies sem imagem usam cores sólidas. |
+| **Reuso pela aplicação** | A API carrega o mapa e permite controlar os comandos, o tempo e a superfície de desenho. A demonstração usa essa API para escolher o arquivo, os materiais e o tamanho da janela. |
+
+## Tecnologias utilizadas
+
+| Tecnologia | Papel no projeto |
+|---|---|
+| **Python 3.12+** | Implementa o mundo em grade, o raycasting, a projeção, o movimento e as colisões. A versão de referência usada nas verificações foi a 3.12.3. |
+| **Pygame 2.6** | Fornece janela, leitura do teclado, eventos, relógio, carregamento de imagens e superfícies de desenho. A engine calcula a projeção em Python e usa o Pygame para desenhar e apresentar os pixels. |
+| **Biblioteca padrão do Python** | `math` fornece funções para os cálculos geométricos, `argparse` lê as opções de execução, `pathlib` trata os caminhos e `tomllib` lê o catálogo TOML de materiais. |
+| **setuptools, pip e venv** | O setuptools empacota `src/retro_fps/` conforme o `pyproject.toml`. O pip instala o pacote em modo editável e a venv isola as dependências. |
+| **pytest e Ruff** | O pytest verifica a geometria, as colisões, o desenho e a execução da demonstração. O Ruff faz a análise estática e verifica o formato do código. |
+| **Git, GitHub e SonarCloud** | O Git registra os commits por tarefa. O GitHub hospeda o repositório e os PRs. O SonarCloud verifica a qualidade das mudanças e foi usado na revisão do carregador de materiais. |
+
+As versões registradas incluem Pygame 2.6.1, pytest 9.2.0 e Ruff 0.17.5. O Pygame é a dependência de execução. pytest e Ruff fazem parte do grupo de desenvolvimento `dev`. [Versões registradas](requirements-dev.txt) · [Manifesto do pacote](pyproject.toml) · [Justificativas das escolhas iniciais](docs/pilha_tecnologica.md)
 
 ## Preparação do ambiente
 
-Use Python 3.12 ou superior. Abra um terminal na raiz do repositório e instale o pacote em um ambiente virtual.
+Para obter o projeto, clone o repositório e entre na pasta criada.
+
+```sh
+git clone https://github.com/MatheusPiassiC/retro_fps_engine.git
+cd retro_fps_engine
+```
+
+Na raiz do repositório, use Python 3.12 ou superior para criar o ambiente virtual e instalar o pacote.
 
 ```sh
 python3 -m venv .venv
@@ -16,7 +49,7 @@ python -m pip install -e '.[dev]'
 
 No Windows, crie o ambiente com `py -3.12 -m venv .venv` e ative com `.venv\Scripts\Activate.ps1` no PowerShell. Depois, use o mesmo comando de instalação. A instalação editável permite que as alterações no código do repositório sejam usadas na próxima execução.
 
-Para instalar com as versões registradas no projeto, use `python -m pip install -c requirements-dev.txt -e '.[dev]'`. As dependências e os intervalos de versões são definidos no manifesto do pacote. [requirements-dev.txt](requirements-dev.txt) · [pyproject.toml](pyproject.toml) · [Pilha tecnológica](docs/pilha_tecnologica.md)
+Para instalar com as versões registradas no projeto, use `python -m pip install -c requirements-dev.txt -e '.[dev]'`. Essa instalação foi conferida em um ambiente virtual novo no fechamento de M7. [Evidências da instalação](docs/validacao.md#40-m7-4-e-m7-5--teto-e-validação-dos-materiais)
 
 ## Como executar
 
@@ -103,9 +136,22 @@ A sala começa em `(2.5, 2.5)` voltada para leste. Em 0,1 s a 1 unidade/s, o jog
 | [`docs/`](docs/) | Planejamento, contratos do projeto e registros de validação e aprendizagem. |
 | [`pyproject.toml`](pyproject.toml) e [`requirements-dev.txt`](requirements-dev.txt) | Configuração do pacote e das ferramentas, e versões registradas para reprodução do ambiente. |
 
-## Arquivos usados no desenvolvimento com IA
+## Como foi o desenvolvimento com IA
 
-A assistência de IA foi usada para planejar tarefas, explicar algoritmos com exemplos pequenos, escrever código e testes e registrar resultados. O desenvolvedor definiu o escopo, escolheu soluções como o TOML de materiais e conferiu visualmente as entregas integradas. Estes arquivos orientaram esse trabalho e permitem acompanhar as decisões.
+As conversas com o Codex foram organizadas por tarefa. Cada conversa partia de um objetivo e reunia dúvidas sobre a implementação e observações dos testes. A IA ajudava a transformar os pedidos em planos, explicar os cálculos e preparar código, testes e documentação.
+
+1. **Definir a mudança.** O ciclo começava pela escolha do próximo resultado a demonstrar. O roadmap registrava o escopo e os critérios de aceitação com códigos como `M7-4`, a tarefa de projetar o teto.
+2. **Explicar e conferir a ideia.** A discussão dos algoritmos começava por exemplos que podiam ser calculados à mão. Um deles considera um impacto em `(4, 2.25)` numa face que vai de `y = 2` a `y = 3`. O ponto fica a um quarto da face. Em uma textura de quatro colunas, isso corresponde ao índice 1 no sentido crescente, contando a partir de zero.
+3. **Implementar e testar.** Após a aprovação do plano, a implementação seguia em uma branch da tarefa. Os exemplos numéricos orientavam os testes de coordenadas e cores. O PR reunia os resultados das verificações e o roteiro para conferir a mudança na janela.
+4. **Revisar e integrar.** A revisão humana incluía a conferência visual das mudanças na demonstração. As observações orientavam as correções. Após a aprovação, o PR era integrado à `main`. [Fluxo de desenvolvimento](docs/fluxo_desenvolvimento.md)
+
+M7 surgiu da discussão sobre usar texturas diferentes no mesmo mapa. A escolha foi configurar as imagens de parede, piso e teto em um TOML complementar e usar o `.map` para a grade. A IA detalhou as tarefas no roadmap e implementou as associações. [Decisão sobre os materiais](docs/uso_ia.md#42-registro--proposta-de-m7-para-materiais-de-parede-piso-e-teto)
+
+Na revisão dos materiais de parede, o SonarCloud apontou um problema na validação do caminho do arquivo de materiais. A IA ajustou a demonstração para validar os destinos antes da leitura e acrescentou testes para verificar a rejeição de arquivos fora dos diretórios permitidos. A correção entrou no mesmo PR que os materiais de parede. [PR #27](https://github.com/MatheusPiassiC/retro_fps_engine/pull/27)
+
+### Arquivos usados no desenvolvimento com IA
+
+As instruções, os contratos e os registros do projeto deram continuidade ao trabalho entre as conversas.
 
 | Arquivo | Para que serve e como foi usado |
 |---|---|
@@ -116,7 +162,7 @@ A assistência de IA foi usada para planejar tarefas, explicar algoritmos com ex
 | [`docs/formato_mapa.md`](docs/formato_mapa.md) | Define a grade, as coordenadas, os ângulos e o ponto inicial. Foi usado para derivar resultados de testes e manter os materiais em um arquivo complementar à geometria. |
 | [`docs/fluxo_desenvolvimento.md`](docs/fluxo_desenvolvimento.md) | Define o GitHub Flow e os códigos locais. Orientou a criação de branches sobre a `main`, a identificação dos commits e o registro da revisão em PRs. |
 | [`docs/validacao.md`](docs/validacao.md) | Registra contas, comandos, medidas e conferências. Os casos com raios, pixels e colisões permitem comparar o que era esperado com o que o código produziu. |
-| [`docs/uso_ia.md`](docs/uso_ia.md) | Mantém o histórico da colaboração. Registra o pedido, as decisões, as contribuições da IA e as revisões do desenvolvedor em cada marco. |
+| [`docs/uso_ia.md`](docs/uso_ia.md) | Mantém o histórico da colaboração. Registra os pedidos, as decisões, as contribuições da IA e os resultados das revisões em cada marco. |
 
 ## Verificação e desempenho
 
