@@ -170,6 +170,15 @@ def test_example_reports_texture_error_before_display(
             STRIPES_TABLE + '[[floors]]\ncell = [2, 1]\nmaterial = "stripes"\n' * 2,
             "repetido para (2, 1) em [[floors]]",
         ),
+        (
+            STRIPES_TABLE + '[[ceilings]]\ncell = [2, 2]\nmaterial = "stripes"\n',
+            "(2, 2) precisa ser livre",
+        ),
+        (
+            STRIPES_TABLE
+            + '[[ceilings]]\ncell = [2, 1]\nface = "north"\nmaterial = "stripes"\n',
+            "[[ceilings]] exige somente cell e material",
+        ),
     ],
 )
 def test_example_rejects_invalid_material_files_before_display(
@@ -299,6 +308,10 @@ def test_example_reuses_images_from_the_toml_and_general_texture(monkeypatch, tm
             [[floors]]
             cell = [2, 1]
             material = "alias"
+
+            [[ceilings]]
+            cell = [2, 1]
+            material = "stripes"
             """),
         encoding="utf-8",
     )
@@ -328,9 +341,10 @@ def test_example_reuses_images_from_the_toml_and_general_texture(monkeypatch, tm
     assert call["materials"].walls[(2, 2)] is call["wall_texture"]
     assert call["materials"].wall_faces[(2, 2, "north")] is call["wall_texture"]
     assert call["materials"].floors[(2, 1)] is call["wall_texture"]
+    assert call["materials"].ceilings[(2, 1)] is call["wall_texture"]
 
 
-def test_example_presents_wall_and_floor_materials_in_the_same_frame(
+def test_example_presents_all_surface_materials_in_the_same_frame(
     monkeypatch, tmp_path
 ):
     monkeypatch.setenv("SDL_VIDEODRIVER", "dummy")
@@ -348,6 +362,7 @@ def test_example_presents_wall_and_floor_materials_in_the_same_frame(
                 screen.get_at((320, 438))[:3],
                 screen.get_at((320, 400))[:3],
                 screen.get_at((320, 40))[:3],
+                screen.get_at((320, 78))[:3],
             )
         )
         flip()
@@ -362,13 +377,15 @@ def test_example_presents_wall_and_floor_materials_in_the_same_frame(
     # Na coluna 160, as linhas 199 e 180 têm profundidade de cerca de
     # 1.39 e 1.72. O piso cai em x≈2.89 e x≈3.22, ambos na linha 1 do mapa.
     # Na textura, as colunas 57 e 14 com linha 32 dão as duas cores abaixo.
+    # As linhas 0 e 19 consultam as mesmas células para o teto.
     assert sampled_colors == [
         (
             (170, 140, 80),
             (18, 90, 150),
             (101, 190, 175),
             (30, 140, 80),
-            CEILING_COLOR,
+            (235, 140, 80),
+            (101, 190, 175),
         )
     ]
     assert not pygame.display.get_init()

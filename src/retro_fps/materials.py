@@ -18,18 +18,20 @@ _WALL_FACES = get_args(WallFace)
 
 @dataclass(frozen=True, kw_only=True)
 class SceneMaterials:
-    """Associe imagens às paredes por célula ou face e ao piso por célula."""
+    """Associe imagens a paredes, piso e teto da cena."""
 
     walls: Mapping[tuple[int, int], Surface] = field(default_factory=dict)
     wall_faces: Mapping[tuple[int, int, WallFace], Surface] = field(
         default_factory=dict
     )
     floors: Mapping[tuple[int, int], Surface] = field(default_factory=dict)
+    ceilings: Mapping[tuple[int, int], Surface] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "walls", MappingProxyType(dict(self.walls)))
         object.__setattr__(self, "wall_faces", MappingProxyType(dict(self.wall_faces)))
         object.__setattr__(self, "floors", MappingProxyType(dict(self.floors)))
+        object.__setattr__(self, "ceilings", MappingProxyType(dict(self.ceilings)))
 
     def validate_for(self, world: World) -> None:
         """Confira as associações em relação à grade antes de desenhar."""
@@ -44,9 +46,12 @@ class SceneMaterials:
             if face not in _WALL_FACES:
                 raise ValueError(f"Face de parede inválida em ({x}, {y}): {face!r}.")
             validate_texture(texture)
-        for cell, texture in self.floors.items():
-            _validate_material_cell(world, cell, surface_name="piso", solid=False)
-            validate_texture(texture, surface_name="piso")
+        for surface_name, textures in (("piso", self.floors), ("teto", self.ceilings)):
+            for cell, texture in textures.items():
+                _validate_material_cell(
+                    world, cell, surface_name=surface_name, solid=False
+                )
+                validate_texture(texture, surface_name=surface_name)
 
     def wall_texture_at(self, x: int, y: int, face: WallFace) -> Surface | None:
         """Consulte primeiro a face específica e depois a parede da célula."""

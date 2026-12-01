@@ -1,6 +1,6 @@
 # Demonstração de exploração
 
-A demonstração importa o pacote instalado `retro_fps`. Ela escolhe um mapa, define as dimensões do perfil e entrega o cenário e a textura opcional a `run()`.
+A demonstração importa o pacote instalado `retro_fps`. Ela escolhe um mapa, define as dimensões do perfil e entrega o cenário e os materiais opcionais a `run()`.
 
 ## Executar
 
@@ -37,7 +37,7 @@ O PNG de 64 × 64 pixels foi criado para o projeto e reproduz as faixas usadas n
 Na raiz do repositório, abra o corredor com os materiais de exemplo.
 
 ```sh
-.venv/bin/python examples/exploration/main.py maps/corridor.map --materials maps/corridor.materials.toml
+python examples/exploration/main.py maps/corridor.map --materials maps/corridor.materials.toml
 ```
 
 No quadro inicial, a parede ao fundo tem faixas e o obstáculo à direita mostra a face norte quadriculada. Mantendo a direção inicial, segure `D` por cerca de um segundo para ficar de frente para a face oeste desse mesmo bloco. Ela usa as faixas da célula. Pressione `Escape` para fechar.
@@ -50,14 +50,22 @@ Coloque o TOML no diretório de execução, em um subdiretório dele ou na pasta
 
 ## Piso por célula — M7-3
 
-Use o mesmo comando do corredor. No centro da passagem, o piso quadriculado aparece mais perto e o piso de faixas aparece logo à frente dele. Avance, recue e gire para conferir se a transição acompanha a posição das células no mapa. Em regiões sem material, o piso usa a cor sólida.
-
-Cada entrada `[[floors]]` associa uma célula livre a um nome da tabela `[textures]`. A escolha vale para todo o piso dessa célula.
+No quadro inicial do corredor, o piso quadriculado aparece mais perto no centro da passagem e o piso de faixas aparece logo à frente dele. Cada entrada `[[floors]]` associa todo o piso de uma célula livre a um nome da tabela `[textures]`. Em regiões sem material, o piso usa a cor sólida.
 
 ```toml
 [[floors]]
 cell = [2, 1]
 material = "checker"
+```
+
+## Teto por célula — M7-4
+
+O teto da mesma célula pode usar outra imagem do catálogo. No quadro inicial, as faixas ficam acima do piso quadriculado. Mais adiante, o teto fica quadriculado sobre o piso de faixas. Cada entrada `[[ceilings]]` indica uma célula livre. Nas áreas sem material, aparece o teto azul.
+
+```toml
+[[ceilings]]
+cell = [2, 1]
+material = "stripes"
 ```
 
 ## Controles
@@ -91,10 +99,30 @@ Abra os dois mapas, um por vez, com a imagem de faixas e o perfil padrão de 320
 2. Gire com as setas e use `A` e `D` para se deslocar. As faixas devem permanecer presas à parede. No corredor, siga pela passagem superior, vire à direita no fim e percorra o caminho ao lado do obstáculo. Confira que o movimento para quando encontra uma parede.
 3. Encerre a sala com `Escape` e o corredor pelo botão de fechar. Cada janela deve devolver o controle ao terminal.
 
-Para repetir a medição de M6-4, execute o comando abaixo na raiz do repositório. Ele usa a mesma sequência de movimentos para os dois modos e informa o custo de atualização e desenho por quadro em uma superfície de 320 × 200.
+O percurso medido em M6-4 foi reaproveitado na comparação de M7-5. [Resultado original de M6-4](../../docs/validacao.md#medição-em-320--200)
+
+## Conferência de M7-5
+
+Abra o corredor com o TOML. Use o perfil padrão para comparar com a medição de 320 × 200.
+
+```sh
+python examples/exploration/main.py maps/corridor.map --materials maps/corridor.materials.toml
+```
+
+1. No quadro inicial, confira as faixas da parede ao fundo e o quadriculado à direita. No centro, o trecho de piso quadriculado fica sob as faixas do teto. Mais ao fundo, os materiais se invertem.
+2. Avance com `W`, recue com `S` e gire com as setas. As texturas devem acompanhar cada célula. A parede deve cobrir os trechos de piso e teto atrás dela. Use `A` ou `D` para observar a borda entre as imagens de lado.
+3. Avance até a parede ao fim da passagem. O movimento deve parar. Gire à direita e siga ao lado do obstáculo para conferir a mudança de material ao virar a esquina. Feche com `Escape`.
+4. Abra a sala e o corredor com os comandos abaixo. Confira as cores sólidas de parede, piso e teto, avance até a parede e tente se deslocar lateralmente. Feche pelo botão da janela.
+
+```sh
+python -m retro_fps maps/room.map
+python -m retro_fps maps/corridor.map
+```
+
+Na raiz do repositório, execute a medição para comparar cores sólidas, paredes texturizadas e as três superfícies texturizadas. O script usa o mesmo percurso por mapa e mede a atualização e o desenho em 320 × 200.
 
 ```sh
 python examples/exploration/benchmark.py
 ```
 
-O procedimento e os resultados de referência estão no registro de validação. [Medição de M6-4](../../docs/validacao.md#medição-em-320--200)
+Compare a média e o P95 com o tempo de referência de 33,3 ms por quadro. [Medição de M7-5](../../docs/validacao.md#medição-dos-materiais-em-320--200)

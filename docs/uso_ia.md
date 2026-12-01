@@ -417,3 +417,12 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Contribuição.** A IA explicou a relação entre profundidade e distância ao horizonte, implementou a amostragem do piso por célula e integrou `[[floors]]` à demonstração.
 - **Exemplo didático.** A mesma amostra em `(2.25, 3.5)` foi derivada a partir de duas posições de câmera. Na demonstração, os dois trechos de piso usam as imagens já presentes no catálogo.
 - **Verificação.** 587 testes aprovados, além de Ruff, formatação e `git diff --check`. As contas e os resultados estão no [registro de M7-3](validacao.md#39-m7-3--projeção-e-materiais-do-piso).
+
+
+## 46. Registro — M7-4 e M7-5, fechamento da entrega da disciplina
+
+- **Branch.** `feat/m7-4-5-render-ceilings-and-validate-materials`.
+- **Pedido e escopo.** Após integrar M7-3, o desenvolvedor pediu para fechar M7 como entrega da disciplina e revisar o README para quem recebe o projeto. A IA reuniu a projeção do teto e a validação em um PR e atualizou o roadmap com M0 a M7 como escopo da entrega.
+- **Contribuição.** A IA explicou a simetria entre as linhas de piso e teto, reaproveitou as direções dos raios e os limites das paredes e integrou `[[ceilings]]` ao TOML. Usou as imagens de faixas e quadriculado para conferir os planos em células vizinhas do corredor e testar amostras antes e depois do movimento.
+- **Documentação.** A IA organizou os comandos, a arquitetura, a estrutura do repositório e os arquivos usados no desenvolvimento assistido. Leu o roadmap e os contratos para implementar as tarefas e confrontou as instruções do README com a instalação editável em um ambiente novo e a execução com Pygame. [README da entrega](../README.md)
+- **Verificação.** 596 testes aprovados, além de Ruff, formatação e `git diff --check`. A IA mediu três modos nos dois mapas e registrou a média e o P95, incluindo a variação do corredor com os planos texturizados. A conferência visual na janela cabe ao desenvolvedor na revisão. [Evidências de M7-4 e M7-5](validacao.md#40-m7-4-e-m7-5--teto-e-validação-dos-materiais)

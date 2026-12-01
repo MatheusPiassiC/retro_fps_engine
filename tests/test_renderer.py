@@ -173,7 +173,31 @@ def test_floor_samples_the_same_world_point_from_two_poses(
     assert frame.get_at((4, 1))[:3] == CEILING_COLOR
 
 
-def test_floor_outside_the_grid_uses_the_background_color():
+@pytest.mark.parametrize("with_floor", [False, True])
+def test_ceiling_uses_its_own_image_at_the_mirrored_world_point(with_floor):
+    # Na imagem 9 × 5, as linhas 0 e 4 distam dois pixels do horizonte.
+    # Com FOV 90, ambas leem (2.25, 3.5), a 1.125 unidade para leste.
+    ceiling = pygame.Surface((8, 6), pygame.SRCALPHA)
+    ceiling.set_at((2, 3), (211, 91, 151, 0))
+    ground = pygame.Surface((1, 1))
+    ground.fill((91, 151, 211))
+    frame = pygame.Surface((9, 5), pygame.SRCALPHA)
+    render_scene(
+        frame,
+        World([[0] * 5 for _ in range(5)]),
+        (1.125, 3.5),
+        Camera(0, pi / 2),
+        materials=SceneMaterials(
+            ceilings={(2, 3): ceiling}, floors={(2, 3): ground} if with_floor else {}
+        ),
+    )
+    assert tuple(frame.get_at((4, 0))) == (211, 91, 151, 255)
+    assert frame.get_at((4, 4))[:3] == ((91, 151, 211) if with_floor else FLOOR_COLOR)
+    assert frame.get_at((4, 1))[:3] == CEILING_COLOR
+    assert frame.get_at((4, 2))[:3] == FLOOR_COLOR
+
+
+def test_planes_outside_the_grid_use_the_background_colors():
     frame = pygame.Surface((9, 5))
     texture = pygame.Surface((1, 1))
     texture.fill((91, 151, 211))
@@ -182,13 +206,14 @@ def test_floor_outside_the_grid_uses_the_background_color():
         World([[0]]),
         (0.5, 0.5),
         Camera(0, pi / 2),
-        materials=SceneMaterials(floors={(0, 0): texture}),
+        materials=SceneMaterials(floors={(0, 0): texture}, ceilings={(0, 0): texture}),
     )
     # Mesmo na linha mais próxima, x=0.5+1.125 fica fora da única célula.
+    assert frame.get_at((4, 0))[:3] == CEILING_COLOR
     assert frame.get_at((4, 4))[:3] == FLOOR_COLOR
 
 
-def test_wall_hides_the_floor_behind_it():
+def test_wall_hides_the_planes_behind_it():
     frame = pygame.Surface((9, 9))
     texture = pygame.Surface((1, 1))
     texture.fill((91, 151, 211))
@@ -197,10 +222,15 @@ def test_wall_hides_the_floor_behind_it():
         World([[0, 0, 1, 0]]),
         (0.875, 0.5),
         Camera(0, pi / 2),
-        materials=SceneMaterials(floors={(1, 0): texture, (3, 0): texture}),
+        materials=SceneMaterials(
+            floors={(1, 0): texture, (3, 0): texture},
+            ceilings={(1, 0): texture, (3, 0): texture},
+        ),
     )
     # A parede em x=2 está a 1.125 e projeta 4 pixels em torno do centro.
-    # Na linha 5 o ponto do piso seria x=3.125, coberto pela parede.
-    # Na linha 8 o ponto é x=1.4375, no piso visível à frente da parede.
+    # Nas linhas 3 e 5 o ponto de ambos seria x=3.125, coberto pela parede.
+    # Nas linhas 0 e 8, x=1.4375 está à frente da parede.
+    assert frame.get_at((4, 3))[:3] == WALL_X_COLOR
     assert frame.get_at((4, 5))[:3] == WALL_X_COLOR
+    assert frame.get_at((4, 0))[:3] == (91, 151, 211)
     assert frame.get_at((4, 8))[:3] == (91, 151, 211)
