@@ -6,7 +6,7 @@ Este planejamento organiza um projeto universitário de aprendizagem. Não press
 
 A referência conceitual é Wolfenstein 3D: mundo em grade, paredes verticais e exploração em primeira pessoa. A entrega mínima é uma engine reutilizável com uma demonstração de navegação. Objetivos, combate e reprodução completa do jogo de referência não são obrigatórios.
 
-Não há datas ou estimativas de horas neste planejamento. O avanço depende das evidências de conclusão. M0 a M6 estão concluídos no ambiente atual. M7 está em andamento com os materiais de parede, piso e teto. M8 e M9 são propostas de expansão, e M10 concentra a entrega acadêmica.
+O avanço depende das evidências de conclusão. M0 a M6 estão concluídos no ambiente atual. M7 fecha o escopo da entrega da disciplina com materiais de parede, piso e teto. M8, M9 e M10 registram propostas para uma etapa futura do projeto.
 
 O ciclo de trabalho será: entender uma ideia, especificar uma pequena mudança, implementar, verificar, explicar o resultado e atualizar a documentação. Esse uso de especificações será leve e incremental.
 
@@ -22,9 +22,9 @@ O ciclo de trabalho será: entender uma ideia, especificar uma pequena mudança,
 - Demonstração simples que use a engine sem duplicar seus algoritmos.
 - Testes explicados, instruções de execução e registro de aprendizado e uso de IA.
 
-### Expansão antes da entrega acadêmica
+### Ampliação do escopo
 
-A expansão começa pelas texturas de parede em M6. M7 prevê materiais diferentes no mesmo mapa e texturas de piso e teto. M8 usa sprites para testar um alvo parado e sua vida. A fase jogável de M9 terá inimigos ativos e giro horizontal pelo mouse. Os cenários e recursos visuais dessas extensões serão próprios ou terão licença de reutilização.
+A entrega da disciplina inclui as texturas de parede de M6 e os materiais de parede, piso e teto de M7. Para uma etapa futura, M8 propõe sprites e um alvo parado com indicador de vida. A fase jogável proposta em M9 inclui inimigos ativos e giro horizontal pelo mouse. Os cenários e recursos visuais dessas extensões serão próprios ou terão licença de reutilização.
 
 O deslocamento lateral foi antecipado em M3-2 por decisão do desenvolvedor, com implementação, testes e conferência manual concluídos. Uma visualização 2D de depuração pode ajudar a estudar erros durante a implementação.
 
@@ -41,12 +41,12 @@ Minimapa, editor visual e novos tipos de arma ou inimigo ficam como opções par
 | M4 | Dois mapas externos carregados e exploráveis | M3 | Obrigatória | Concluído (tag `M4`) |
 | M5 | Aplicação externa usando a engine | M4 | Obrigatória | Concluído |
 | M6 | Sala e corredor com paredes texturizadas | M5 | Extensão escolhida | Concluído |
-| M7 | Materiais variados no mesmo mapa, com piso e teto texturizados | M6 | Extensão escolhida | Em andamento |
+| M7 | Materiais variados no mesmo mapa, com piso e teto texturizados | M6 | Extensão escolhida | Em revisão |
 | M8 | Alvo parado em perspectiva, com oclusão e indicador de vida | M6 | Opcional | Proposta |
 | M9 | Fase original com inimigos, chave, porta, saída e giro pelo mouse | M8 | Opcional | Proposta |
-| M10 | Entrega validada, documentada e explicável | M6, M7 e extensões opcionais escolhidas | Obrigatória | Pendente |
+| M10 | Extensões validadas, documentadas e demonstráveis | Extensões escolhidas | Opcional | Proposta |
 
-Testes e documentação acompanham cada marco. M10 reúne essas evidências para a entrega acadêmica.
+Testes e documentação acompanham cada marco. O README apresenta o escopo até M7 e reúne os comandos para a entrega da disciplina.
 
 ## 4. M0 — Ambiente e ciclo da aplicação
 
@@ -192,7 +192,7 @@ O desenvolvedor aprovou a conferência visual dos dois mapas e integrou M6-4 à 
 
 ## 11. M7 — Materiais e texturas de parede, piso e teto
 
-Um material identifica a imagem usada por uma superfície. M7-1 e M7-2 integram texturas por parede ou face na mesma cena. M7-3 acrescenta texturas ao piso de células livres, e a projeção do teto está prevista em M7-4. A demonstração lê as associações em um TOML complementar e entrega as imagens à engine. A grade continua sendo a referência para a geometria e as colisões. [Validação do piso](validacao.md#39-m7-3--projeção-e-materiais-do-piso)
+Um material identifica a imagem usada por uma superfície. M7-1 e M7-2 integram texturas por parede ou face na mesma cena. M7-3 e M7-4 acrescentam texturas independentes ao piso e ao teto de células livres. A demonstração lê as associações em um TOML complementar e entrega as imagens à engine. A grade continua sendo a referência para a geometria e as colisões. [Validação de M7-3](validacao.md#39-m7-3--projeção-e-materiais-do-piso)
 
 Para desenhar um pixel abaixo do horizonte, o raio da câmera encontra o plano do piso. Se o ponto estiver em `(2.25, 3.5)`, a célula `(2, 3)` fornece o material. Dentro dessa célula, os deslocamentos em `x` e `y` são `0.25` e `0.5`. Em uma textura de 4 × 4 orientada pelos eixos da grade, isso corresponde à coluna 1 e à linha 2, contando a partir de zero. Acima do horizonte, o cálculo usa o plano do teto.
 
@@ -204,7 +204,7 @@ Para desenhar um pixel abaixo do horizonte, o raio da câmera encontra o plano d
 4. Projetar o teto no plano superior com seus próprios materiais. Usar o fundo de cor sólida no horizonte e fora da grade. Conferir que as paredes cobrem as partes ocultas do piso e do teto.
 5. Demonstrar os materiais em um mapa de estudo. Conferir transições entre células, alinhamento das imagens durante o giro e o deslocamento e a aparência padrão nos mapas atuais. Medir o custo a 320 × 200 usando M6-4 como referência.
 
-A entrega proposta é explorar um cenário que mostre duas texturas de parede ao mesmo tempo, além de texturas próprias do piso e do teto com variação por área. A aceitação combina testes de coordenadas e cores conhecidas com a conferência visual pelo desenvolvedor. A câmera continua a meia altura e o piso e o teto são planos.
+O corredor reúne duas texturas de parede e materiais de piso e teto que variam por área. A câmera fica a meia altura entre os dois planos. M7-5 registra o custo de desenho nos dois mapas e o roteiro para a conferência visual pelo desenvolvedor durante a revisão. [Evidências de M7-4 e M7-5](validacao.md#40-m7-4-e-m7-5--teto-e-validação-dos-materiais)
 
 ## 12. M8 — Sprites com oclusão e alvo de teste (proposta)
 
@@ -227,7 +227,7 @@ A proposta usa a engine para uma fase curta com inimigos ativos e um objetivo co
 4. Adicionar giro horizontal da câmera pelo mouse. A aplicação converte o deslocamento em ângulo com uma sensibilidade definida e a sessão aplica o giro ao estado usado no desenho e no movimento. Conferir que o mesmo deslocamento produz o mesmo giro em diferentes ritmos de quadro e que avançar segue a direção vista.
 5. Usar o combate de M8 em inimigos ativos que se movem respeitando as paredes e podem causar e receber dano. A aplicação controla o comportamento, desenha o indicador de vida do jogador e sinaliza a derrota quando a vida chega a zero. Conferir o dano durante a partida e a recuperação do estado inicial ao reiniciar.
 
-## 14. M10 — Consolidação e entrega acadêmica
+## 14. M10 — Consolidação da expansão (proposta)
 
 **Aprender:** medir desempenho, identificar limites e demonstrar funcionamento com evidências reproduzíveis.
 
@@ -238,7 +238,7 @@ A proposta usa a engine para uma fase curta com inimigos ativos e um objetivo co
 3. Medir desempenho na resolução interna proposta, registrando máquina, mapa e configuração. Usar 30 FPS como meta inicial; investigar o custo antes de adicionar dependências.
 4. Finalizar instruções de execução, controles, API mínima e limitações conhecidas.
 5. Registrar as decisões e contribuições de IA e preparar exemplos desenhados dos algoritmos incluídos na entrega.
-6. Preparar um percurso reproduzível para a apresentação, incluindo a fase original se ela tiver sido escolhida.
+6. Preparar um percurso reproduzível para apresentar as extensões escolhidas.
 
 **Entrega:** engine navegável, exemplo reutilizando o pacote e documentação coerente com o comportamento real.
 
@@ -269,5 +269,3 @@ O marco só muda para concluído após a execução das verificações e a expli
 | Colisões falharem em cantos ou travamentos | Validar volume, subpassos e limites de tempo com casos específicos |
 | Desempenho insuficiente | Medir e reduzir resolução interna antes de otimizar a matemática ou adotar bibliotecas |
 | Acúmulo de código incompreendido | Diminuir a tarefa e explicar o componente antes de prosseguir |
-
-Após a integração de M7-3, o próximo passo é M7-4, a projeção do teto. A medição de M6-4 servirá de referência para M7.

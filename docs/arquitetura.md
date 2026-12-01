@@ -321,7 +321,7 @@ A sala temporária e o corredor de estudo continuam usados nos testes anteriores
 
 ## 29. API pública e sessão implementadas em M5-1 e M5-2
 
-`retro_fps` exporta `World`, `MapData`, `MapLoadError`, `load_map` e `parse_map` para obter e consultar o cenário, `PlayerState` e `MovementCommand` para estado e entrada lógica, `MovementConfig`, `WindowConfig` e `RenderConfig` para configuração e `Session` para controlar a exploração. `run()` fica em `retro_fps.engine`, onde estão o teclado e a janela. Os exemplos de chamada estão no [README](../README.md#sessão-controlada-pela-aplicação--m5-1-e-m5-2).
+`retro_fps` exporta `World`, `MapData`, `MapLoadError`, `load_map` e `parse_map` para obter e consultar o cenário, `PlayerState` e `MovementCommand` para estado e entrada lógica, `MovementConfig`, `WindowConfig` e `RenderConfig` para configuração e `Session` para controlar a exploração. `run()` fica em `retro_fps.engine`, onde estão o teclado e a janela. [Exemplo de uso como biblioteca](../README.md#uso-como-biblioteca)
 
 `Session(world, player, *, movement_config=None, field_of_view=None, wall_texture=None, materials=None)` recebe o mundo e o estado inicial. Por padrão, usa `MovementConfig()` e campo de visão horizontal de `pi/3` radianos. Valida o campo de visão e o espaço para o círculo inicial na construção. `player` dá acesso ao estado imutável atual. As opções de textura e materiais estão descritas nas seções 31 e 32.
 
@@ -372,3 +372,12 @@ Antes de abrir o TOML e suas imagens, a demonstração resolve o caminho e compa
 A câmera está a meia unidade do piso. A escala horizontal da projeção é a altura de uma parede unitária à profundidade 1. Abaixo do horizonte, `plane_row_depth` divide metade dessa escala pela distância entre o centro do pixel e o horizonte. A profundidade obtida vale para toda a linha. Para encontrar o ponto do piso, o renderizador multiplica a direção de cada raio de coluna por essa profundidade e soma a posição da câmera.
 
 O piso matemático de cada coordenada dá a célula. A parte restante em `x` seleciona a coluna da imagem e a parte restante em `y` seleciona sua linha. O renderizador usa as próprias dimensões da imagem e amostra RGB opaco. O desenho do piso começa abaixo da parte de cada coluna coberta pela parede. Onde o plano fica visível, pontos no horizonte, fora da grade ou sem material usam a cor de fundo de M6.
+
+
+## 34. Texturas de teto implementadas em M7-4
+
+`SceneMaterials(ceilings=...)` associa células livres às superfícies Pygame usadas no teto. A coleção começa vazia por padrão, é copiada na construção e passa pelas mesmas verificações do piso. O TOML da demonstração usa `[[ceilings]]` para essa coleção. Uma célula pode ter imagens diferentes no piso e no teto.
+
+A câmera fica a meia unidade dos dois planos. Em uma imagem de altura `H`, as linhas de índice `r` e `H - 1 - r` estão à mesma distância do horizonte. Na mesma coluna, elas têm a mesma profundidade e encontram o mesmo ponto em `(x, y)` no mapa. O renderizador calcula esse ponto uma vez e usa o material correspondente a cada plano. Quando a altura é ímpar, a linha central coincide com o horizonte e preserva o preenchimento de fundo onde a parede está ausente.
+
+Cada coluna usa os limites da parede já encontrados pelo raycasting. As linhas do teto ficam acima do limite superior e as do piso abaixo do último pixel da parede. Nas áreas visíveis sem material, vale o fundo de cor sólida. [Exemplos e validação](validacao.md#40-m7-4-e-m7-5--teto-e-validação-dos-materiais)

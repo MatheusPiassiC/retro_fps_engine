@@ -88,7 +88,7 @@ A pasta `tests/` contém os primeiros testes comportamentais, introduzidos em M1
 
 As instruções de instalação com essas versões estão no README. O arquivo de versões é uma fotografia do ambiente existente; não fixa o interpretador, o sistema operacional ou todas as ferramentas de construção do pacote.
 
-**Limitações:** por decisão do desenvolvedor, não foi criada outra `.venv` nem repetida a instalação em ambiente novo nesta tarefa. A conferência de versões não comprova compatibilidade com outras máquinas ou funcionamento da engine. Não foram executados pytest, Ruff ou `pip check` nesta atualização documental, e não são atribuídos resultados a esses comandos neste registro. A repetição da instalação em ambiente limpo segue prevista na consolidação acadêmica de M10.
+**Limitações:** por decisão do desenvolvedor, não foi criada outra `.venv` nem repetida a instalação em ambiente novo nesta tarefa. A conferência de versões não comprova compatibilidade com outras máquinas ou funcionamento da engine. Não foram executados pytest, Ruff ou `pip check` nesta atualização documental, e não são atribuídos resultados a esses comandos neste registro. A instalação em ambiente limpo foi conferida posteriormente, no fechamento de M7. [Validação de M7-5](#40-m7-4-e-m7-5--teto-e-validação-dos-materiais)
 
 ## 8. M0-3 — Ciclo inicial da janela
 
@@ -652,3 +652,35 @@ O desenvolvedor confirmou a conferência visual de M6-4 e integrou a entrega à 
 - **Cobertura pela parede.** Numa imagem de 9 × 9 com a mesma escala, a parede em `x = 2` a partir de `x = 0.875` ocupa as linhas de índice 2 a 6. Na linha 5, o ponto do piso ficaria em `x = 3.125`, atrás da parede, e o pixel mantém a cor de parede. Na linha 8, o ponto fica em `x = 1.4375`, na frente, e recebe a textura.
 - **Demonstração.** Na coluna 160 do quadro inicial do corredor em 320 × 200, a linha 199 encontra piso em `x ≈ 2.89` e a linha 180 em `x ≈ 3.22`, ambas na linha 1 do mapa. Os testes conferem o quadriculado em `(2, 1)` e as faixas em `(3, 1)` no mesmo quadro que as paredes texturizadas. O teste da CLI também cobre célula sólida, campo de face inválido para piso e atribuição repetida.
 - **Resultado.** 587 testes aprovados, além de Ruff, formatação e `git diff --check`. [Roteiro visual do piso](../examples/exploration/README.md#piso-por-célula--m7-3)
+- **Integração.** O desenvolvedor integrou M7-3 à `main` em `3b6d542`. [PR #28](https://github.com/MatheusPiassiC/retro_fps_engine/pull/28)
+
+
+## 40. M7-4 e M7-5 — Teto e validação dos materiais
+
+- **Branch.** `feat/m7-4-5-render-ceilings-and-validate-materials`, criada sobre `3b6d542`. A entrega reúne o teto, a conferência de M7 e o README da disciplina.
+- **Profundidade e amostra esperadas.** Com escala 160 e altura 201, os centros das linhas 60 e 140 ficam a 40 pixels do horizonte. A meia unidade entre a câmera e cada plano dá profundidade `80 / 40 = 2`. No quadro de 9 × 5 usado no teste de desenho, a escala é 4,5 e o par de linhas 0 e 4 dá profundidade `2.25 / 2 = 1.125`. Olhando para leste de `(1.125, 3.5)`, o raio central encontra `(2.25, 3.5)` nos dois planos. O teto de 8 × 6 usa a coluna `0.25 × 8 = 2` e a linha `0.5 × 6 = 3`. O teste confere essa cor com e sem imagem no piso, o fundo no horizonte e fora da grade e a amostra RGB opaca.
+- **Cobertura pela parede.** No caso de 9 × 9, a parede em `x = 2` está a 1,125 unidade e projeta quatro pixels em torno do centro. Os raios das linhas 3 e 5 apontariam para `x = 3.125`, atrás da parede. O teste confirma que a cor de parede prevalece. Nas linhas 0 e 8, os raios encontram `x = 1.4375`, à frente da parede, e as cores dos planos ficam visíveis.
+- **Movimento na sala.** Na posição de teste `(1.25, 2.25)`, o par de linhas 0 e 4 lê `(2.375, 2.25)`. Avançar por meio segundo muda a amostra para `(2.875, 2.25)`. As imagens de 8 × 8 passam da coluna 3 à coluna 7 na mesma célula. Girar 90° à direita leva a amostra a `(1.75, 3.375)`, onde o piso é sólido e o teto tem outro material. O teste confere as cores antes e depois de cada comando.
+- **Quadro do corredor.** O teste da demonstração confere seis pixels do mesmo quadro. As duas paredes mantêm as amostras de M7-2. Na coluna interna 160, as linhas 0 e 199 encontram a célula `(2, 1)`, com faixas no teto e quadriculado no piso. O par 19 e 180 encontra `(3, 1)`, com quadriculado no teto e faixas no piso. O teste também verifica o encerramento da janela no driver `dummy`.
+- **Instalação e execução.** Uma nova `.venv` temporária com Python 3.12.3 recebeu a instalação editável com `python -m pip install -c requirements-dev.txt -e '.[dev]'`. `python -m pip check` aprovou as dependências. Com o driver `dummy`, foram conferidos os comandos do visor para a sala e o corredor, a demonstração com TOML, o perfil `large` e a escolha da imagem de parede. Cada execução apresentou um quadro nas dimensões esperadas e encerrou por evento de janela. O trecho de API do README atualizou a posição para aproximadamente `(2.6, 2.5)` e desenhou em 320 × 200.
+
+### Medição dos materiais em 320 × 200
+
+`python examples/exploration/benchmark.py` reaproveita o percurso, o aquecimento e o passo de M6-4. A ordem dos três modos gira a cada repetição. São 765 quadros medidos para cada combinação de mapa e modo. O modo com as três superfícies usa faixas nas paredes e no piso e quadriculado no teto em todas as células livres, com imagens de 64 × 64.
+
+A medição de 1 de dezembro de 2026 usou Pop!_OS 24.04 LTS em x86-64, Intel Core i5-12450H, Python 3.12.3 e Pygame 2.6.1. O tempo inclui atualização e desenho na superfície interna. A ampliação, a apresentação em janela e a espera do limitador ficam fora da medida. [Procedimento de M6-4](#medição-em-320--200)
+
+| Mapa | Modo | Quadros | Média (ms) | P95 (ms) | FPS estimados |
+|---|---|---:|---:|---:|---:|
+| `room.map` | Sólido | 765 | 1,30 | 1,48 | 768,8 |
+| `room.map` | Paredes texturizadas | 765 | 13,01 | 23,58 | 76,9 |
+| `room.map` | Paredes, piso e teto texturizados | 765 | 14,48 | 24,91 | 69,1 |
+| `corridor.map` | Sólido | 765 | 1,47 | 1,66 | 679,6 |
+| `corridor.map` | Paredes texturizadas | 765 | 21,56 | 27,18 | 46,4 |
+| `corridor.map` | Paredes, piso e teto texturizados | 765 | 31,49 | 45,65 | 31,8 |
+
+Com as três superfícies texturizadas, a média ficou abaixo da referência de 33,3 ms nos dois mapas. O P95 do corredor atingiu 45,65 ms. Ao acrescentar os planos, o custo médio subiu cerca de 1,5 ms na sala e 9,9 ms no corredor.
+
+### Resultado e conferência visual
+
+596 testes aprovados, além de Ruff, formatação e `git diff --check`. A conferência visual pelo desenvolvedor durante a revisão cobre as transições, a oclusão pelas paredes, o movimento, as colisões e o modo de cores sólidas nos mapas atuais. [Roteiro de M7-5](../examples/exploration/README.md#conferência-de-m7-5)
