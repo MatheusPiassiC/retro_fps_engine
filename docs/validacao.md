@@ -686,3 +686,20 @@ Com as três superfícies texturizadas, a média ficou abaixo da referência de 
 596 testes aprovados, além de Ruff, formatação e `git diff --check`. O roteiro cobre as transições, a oclusão pelas paredes, o movimento, as colisões e o modo de cores sólidas nos mapas atuais. [Roteiro de M7-5](../examples/exploration/README.md#conferência-de-m7-5)
 
 A conferência visual e a análise do SonarCloud foram aprovadas. O merge integrou M7 à `main` em `20eabc9`. [PR #29](https://github.com/MatheusPiassiC/retro_fps_engine/pull/29)
+
+## 41. M7-5 — Fortaleza de Basalto e perfil de apresentação
+
+- **Circuito.** As 90 células livres do mapa são conectadas à entrada e têm materiais de piso e teto. O trajeto pelo centro mede 36 unidades, percorridas em 36 segundos a 1 unidade por segundo. Quatro giros de 90 graus acrescentam quatro segundos. O ensaio chegou ao ponto inicial `(2.5, 3.5)`.
+- **Colisão.** A parede da grade começa em `y = 12`. Como o raio do jogador é 0,2, o centro precisa parar antes de `y = 11.8`. O avanço parou nesse limite por aproximação e um novo avanço manteve a posição. A passagem ao lado do salão foi atravessada durante o percurso.
+- **Janela.** O teste com o driver `dummy` usa caminhos absolutos a partir de outro diretório. Confere o primeiro quadro de 1280 × 720, duas amostras do mesmo bloco ampliado da placa, o teto no topo e o tapete na base. Em X11, o ensaio apresentou 433 quadros durante o circuito com a parada na grade e encerrou com `Escape`. As capturas da entrada, do salão e da sala de serviço mostraram as transições previstas.
+- **Verificações locais.** Passaram 597 testes, Ruff, a conferência de formatação e `git diff --check`.
+
+### Medição do circuito
+
+Em 7 de dezembro de 2026, a medição usou Pop!_OS 24.04 LTS em x86-64, Intel Core i5-12450H, Python 3.12.3 e Pygame 2.6.1. Cada uma das duas repetições aqueceu a cena por 30 quadros parados e percorreu o mesmo circuito em passos de 1/30 s. O cronômetro cobriu a atualização, o desenho em 256 × 144 e a ampliação com cópia em uma superfície de 1280 × 720 em memória.
+
+| Quadros | Média (ms) | P95 (ms) | Referência de 30 FPS (ms) |
+|---:|---:|---:|---:|
+| 2400 | 22,06 | 29,54 | 33,33 |
+
+O P95 ficou abaixo da referência na máquina medida. A conferência visual pelo desenvolvedor pode ser feita na tela que será usada ao vivo. [Comando e roteiro](../examples/exploration/README.md#fortaleza-de-basalto)

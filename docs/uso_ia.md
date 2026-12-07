@@ -435,3 +435,11 @@ Registrar contribuições relevantes e correções; não é necessário copiar i
 - **Pedido.** Detalhar as funcionalidades, as tecnologias e o processo de interação com IA no README e incluir o endereço do repositório.
 - **Contribuição.** A IA confrontou a descrição com o código, as dependências e os registros anteriores. Acrescentou o link e a clonagem, detalhou as ferramentas e documentou o ciclo de trabalho com exemplos da projeção de texturas e da revisão do carregador de materiais. [README da entrega](../README.md)
 - **Verificação.** A URL de clonagem corresponde ao remoto do repositório e os links locais apontam para os arquivos e seções esperados. Passaram 596 testes, Ruff, formatação e `git diff --check`.
+
+
+## 48. Registro — M7-5, Fortaleza de Basalto
+
+- **Branch.** `feat/m7-5-add-fortress-demo`.
+- **Pedido e decisão.** O desenvolvedor escolheu um circuito curto para a demonstração ao vivo e uma janela fixa de 1280 × 720.
+- **Contribuição.** A IA montou a grade, o roteiro e o TOML de materiais e desenhou oito texturas originais de 32 × 32 pixels com Pygame. Acrescentou o perfil `presentation` ao exemplo e conferiu quais células e imagens deveriam aparecer no quadro de abertura.
+- **Verificação.** A IA mediu o desenho e a ampliação ao longo do percurso, conferiu a colisão diante da grade e executou o ensaio de janela no ambiente local. [Evidências do circuito e da janela](validacao.md#41-m7-5--fortaleza-de-basalto-e-perfil-de-apresentação)

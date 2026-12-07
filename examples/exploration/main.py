@@ -176,9 +176,12 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument(
         "--profile",
-        choices=("default", "large"),
+        choices=("default", "large", "presentation"),
         default="default",
-        help="tamanho da janela e da imagem interna. O padrão é %(default)s.",
+        help=(
+            "tamanho da janela e da imagem interna. Use presentation para "
+            "1280 × 720. O padrão é %(default)s."
+        ),
     )
     parser.add_argument(
         "--texture",
@@ -217,7 +220,10 @@ def main(argv: list[str] | None = None) -> None:
                 f"{error}"
             )
 
-    if args.profile == "large":
+    if args.profile == "presentation":
+        window = WindowConfig(width=1280, height=720)
+        render = RenderConfig(internal_width=256, internal_height=144)
+    elif args.profile == "large":
         window = WindowConfig(width=800, height=600)
         render = RenderConfig(internal_width=400, internal_height=250)
     else:
