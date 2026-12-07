@@ -55,6 +55,10 @@ Para instalar com as versões registradas no projeto, use `python -m pip install
 
 Com o ambiente ativo e uma sessão gráfica disponível, execute um cenário por vez na raiz do repositório.
 
+### Fortaleza de Basalto para apresentação ao vivo
+
+O circuito passa por corredores de pedra, um salão com pilares e uma sala de serviço com uma grade de aço decorativa. O perfil de apresentação abre uma janela de 1280 × 720. [Comando e roteiro de um minuto](examples/exploration/README.md#fortaleza-de-basalto)
+
 ### Visor do pacote com cores sólidas
 
 ```sh
@@ -130,8 +134,8 @@ A sala começa em `(2.5, 2.5)` voltada para leste. Em 0,1 s a 1 unidade/s, o jog
 |---|---|
 | [`src/retro_fps/`](src/retro_fps/) | Pacote importável. Contém mundo e carregamento, movimento e colisões, câmera, raycasting, projeção, renderizador, sessão e executor Pygame. |
 | [`examples/exploration/`](examples/exploration/) | Aplicação externa, instruções de uso e script de medição de desempenho. |
-| [`maps/`](maps/) | Mapas da sala e do corredor, e associações de materiais do corredor. |
-| [`assets/textures/`](assets/textures/) | Imagens PNG de faixas e quadriculado usadas na demonstração. |
+| [`maps/`](maps/) | Mapas da sala, do corredor e da Fortaleza de Basalto, com seus arquivos de materiais quando aplicáveis. |
+| [`assets/textures/`](assets/textures/) | Imagens PNG de faixas, quadriculado e materiais originais da fortaleza. |
 | [`tests/`](tests/) | Testes de geometria, projeção, colisões, CLI, sessão e desenho. |
 | [`docs/`](docs/) | Planejamento, contratos do projeto e registros de validação e aprendizagem. |
 | [`pyproject.toml`](pyproject.toml) e [`requirements-dev.txt`](requirements-dev.txt) | Configuração do pacote e das ferramentas, e versões registradas para reprodução do ambiente. |

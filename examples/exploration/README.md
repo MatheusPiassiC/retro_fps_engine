@@ -18,8 +18,28 @@ O caminho do mapa é obrigatório. Você pode usar qualquer arquivo que siga o [
 |---|---:|---:|
 | `default` | 640 × 480 | 320 × 200 |
 | `large` | 800 × 600 | 400 × 250 |
+| `presentation` | 1280 × 720 | 256 × 144 |
 
 Escolha o perfil com `--profile`. `default` é usado quando a opção é omitida.
+
+## Fortaleza de Basalto
+
+O exemplo reúne corredores estreitos, um salão com pilares e materiais próprios de parede, piso e teto. Da raiz do repositório, com a `.venv` ativa, execute o comando abaixo.
+
+```sh
+python examples/exploration/main.py maps/fortress.map \
+  --materials maps/fortress.materials.toml \
+  --texture assets/textures/fortress/basalt-wall.png \
+  --profile presentation
+```
+
+A janela fixa amplia a imagem por um fator de 5. Por exemplo, um pixel vermelho do tapete ocupa um bloco de 5 × 5 pixels na janela. A engine calcula um raio para cada uma das 256 colunas internas.
+
+### Roteiro de apresentação
+
+1. Siga o tapete vinho com `W`. Observe a placa com a bússola à esquerda da entrada. Ao chegar ao salão, confira a transição da pedra para os painéis de madeira e a mudança do teto para vigas.
+2. No fim do tapete, entre os pilares, gire à direita com a seta e avance pela passagem. Na sala de serviço, siga até a grade de aço para demonstrar a colisão. A passagem ocupa células livres (`0`) da grade do mapa. A imagem de aço cobre a face de uma célula sólida (`1`).
+3. Recue com `S` até alinhar com a abertura à direita da sala. Gire à direita e siga pelo corredor de retorno. Vire à direita no fim para chegar à entrada. Pressione `Escape` para encerrar.
 
 ## Textura de parede — M6-3
 

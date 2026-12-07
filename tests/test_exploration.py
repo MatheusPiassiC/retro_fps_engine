@@ -391,6 +391,61 @@ def test_example_presents_all_surface_materials_in_the_same_frame(
     assert not pygame.display.get_init()
 
 
+def test_fortress_presents_textured_frame_and_closes_with_escape(monkeypatch, tmp_path):
+    monkeypatch.setenv("SDL_VIDEODRIVER", "dummy")
+    monkeypatch.chdir(tmp_path)
+    main = runpy.run_path(str(EXPLORATION))["main"]
+    textures = PROJECT / "assets" / "textures" / "fortress"
+    basalt = textures / "basalt-wall.png"
+    plaque = pygame.image.load(textures / "compass-plaque.png")
+    carpet = pygame.image.load(textures / "wine-carpet.png")
+    ceiling = pygame.image.load(textures / "stone-ceiling.png")
+    flip = pygame.display.flip
+    sampled_colors = []
+
+    def inspect_frame():
+        screen = pygame.display.get_surface()
+        assert screen.get_size() == (1280, 720)
+        sampled_colors.append(
+            (
+                screen.get_at((195, 360))[:3],
+                screen.get_at((199, 364))[:3],
+                screen.get_at((640, 719))[:3],
+                screen.get_at((640, 0))[:3],
+            )
+        )
+        flip()
+        pygame.event.post(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE))
+
+    monkeypatch.setattr(pygame.display, "flip", inspect_frame)
+    main(
+        [
+            str(MAPS / "fortress.map"),
+            "--materials",
+            str(MAPS / "fortress.materials.toml"),
+            "--texture",
+            str(basalt),
+            "--profile",
+            "presentation",
+        ]
+    )
+
+    # O raio da coluna 39 atinge x=5 a 2,5 unidades do início, em y≈2,50.
+    # O pixel (39, 72) lê o centro da placa e vira um bloco de 5 × 5.
+    # As extremidades da coluna 128 consultam x≈4,05 e y≈3,50 em ambos
+    # os planos. O ponto da célula (4, 3) ocupa o texel (1, 16).
+    plaque_center = plaque.get_at((16, 16))[:3]
+    assert sampled_colors == [
+        (
+            plaque_center,
+            plaque_center,
+            carpet.get_at((1, 16))[:3],
+            ceiling.get_at((1, 16))[:3],
+        )
+    ]
+    assert not pygame.display.get_init()
+
+
 @pytest.mark.parametrize("with_texture", [False, True], ids=["solid", "textured"])
 @pytest.mark.parametrize("filename", ["room.map", "corridor.map"])
 @pytest.mark.parametrize(
